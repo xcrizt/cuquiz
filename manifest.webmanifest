@@ -1,6 +1,6 @@
 {
-  "name": "cuquiz",
-  "short_name": "cuquiz",
+  "name": "Cuquiz",
+  "short_name": "Cuquiz",
   "description": "Evaluaciones en clase con tarjetas y la cámara del celular.",
   "lang": "es",
   "start_url": "./",
