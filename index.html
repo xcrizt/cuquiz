@@ -302,7 +302,7 @@ details.tune select.field{padding-right:36px;background-position:right 10px cent
 
 /* ---------- Proyector ---------- */
 .projection-shell{position:fixed;inset:0;z-index:9999;background:#fff;overflow:auto}
-.pstage{position:relative;width:100%;height:100%;min-height:560px;display:flex;flex-direction:column;padding:clamp(16px,2.2cqw,36px) clamp(18px,4cqw,64px);overflow:hidden;background:#fbfcff;color:var(--navy)}
+.pstage{position:relative;width:100%;height:100%;min-height:300px;display:flex;flex-direction:column;padding:clamp(16px,2.2cqw,36px) clamp(18px,4cqw,64px);overflow:hidden;background:#fbfcff;color:var(--navy)}
 .pstage:before,.pstage:after{content:"";position:absolute;pointer-events:none;border-radius:50%;z-index:0}
 .pstage:before{width:44cqw;height:30cqw;right:-14cqw;top:-17cqw;background:radial-gradient(closest-side,#dbe8ff,transparent);opacity:.9}
 .pstage:after{width:36cqw;height:26cqw;left:-14cqw;bottom:-15cqw;background:radial-gradient(closest-side,#dfeaff,transparent)}
@@ -341,10 +341,12 @@ details.tune select.field{padding-right:36px;background-position:right 10px cent
 .pcap svg.i{color:#fff;background:var(--blue);border-radius:50%;padding:3px;width:1.4em;height:1.4em}
 .pcount{display:inline-flex;align-items:center;gap:10px;background:#eaf1fe;border-radius:999px;padding:10px 20px;font-weight:700;font-size:clamp(13px,1.3cqw,22px);white-space:nowrap;color:var(--navy)}
 .pcount svg.i{color:var(--blue);width:1.4em;height:1.4em}
+.pfs{position:fixed;left:12px;bottom:12px;z-index:10001;display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;box-shadow:0 8px 20px #2563eb55;opacity:.92}
+.pfs svg.i{width:18px;height:18px}
 .pexit{position:fixed;bottom:12px;right:12px;z-index:10001;background:#0f172acc;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-size:12px;opacity:.15;transition:opacity .2s}
 .pexit:hover,.pexit:focus{opacity:1}
 /* Podio */
-.podium{position:relative;width:100%;height:100%;min-height:540px;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:clamp(14px,2cqw,30px) clamp(14px,3cqw,50px);background:#fbfcff}
+.podium{position:relative;width:100%;height:100%;min-height:300px;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:clamp(14px,2cqw,30px) clamp(14px,3cqw,50px);background:#fbfcff}
 .podium:before,.podium:after{content:"";position:absolute;pointer-events:none;z-index:0}
 .podium:before{right:-10cqw;top:-12cqw;width:40cqw;height:24cqw;border-radius:50%;background:radial-gradient(closest-side,#d6e5ff,transparent)}
 .podium:after{left:-12cqw;bottom:-14cqw;width:46cqw;height:26cqw;border-radius:50%;background:radial-gradient(closest-side,#d6e5ff,transparent)}
@@ -378,6 +380,14 @@ details.tune select.field{padding-right:36px;background-position:right 10px cent
 .preview-frame .scaler{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
 
 #projectionHost,.preview-frame .scaler{container-type:size}
+@container (max-height:600px){
+ .ptitle .trophy{width:min(7cqw,10cqh)}.ptitle h1{font-size:min(3.9cqw,7.5cqh);padding:.6cqh 3cqw}
+ .pgrid{margin-top:1.5cqh}.pp .crown{width:min(6.5cqw,9cqh)}
+ .pp .ani{font-size:min(10.5cqw,15cqh)}.pp.p1 .ani{font-size:min(12.5cqw,18cqh)}
+ .pp .base{height:min(6.5cqw,9cqh);font-size:min(3.6cqw,6.5cqh)}.pp.p1 .base{height:min(8cqw,11cqh)}
+ .pp .name{font-size:min(2cqw,4.4cqh);margin-top:1cqh}.pp .pts{font-size:min(2cqw,4.2cqh);margin-top:.8cqh;padding:.6cqh 1.8cqw}
+ .pfoot{margin:2cqh 0 1cqh}.pfoot>*{font-size:min(1.8cqw,3.8cqh);padding:1.4cqh 2.4cqw}
+}
 /* ---------- Responsive ---------- */
 @media(max-width:900px){.scan-grid{grid-template-columns:1fr}}
 @media(max-width:640px){
@@ -441,7 +451,7 @@ details.tune select.field{padding-right:36px;background-position:right 10px cent
 <body>
 <div id="splash" class="hide"></div>
 <div id="app"></div>
-<div id="projectionShell" class="projection-shell hide" aria-label="Vista para proyector"><div id="projectionHost" style="width:100%;height:100%"></div><button id="exitProjector" class="pexit" title="Volver al panel docente">Salir del modo proyector ✕</button></div>
+<div id="projectionShell" class="projection-shell hide" aria-label="Vista para proyector"><div id="projectionHost" style="width:100%;height:100%"></div><button id="fsBtn" class="pfs hide" title="Pantalla completa"><svg class="i" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Pantalla completa</button><button id="exitProjector" class="pexit" title="Volver al panel docente">Salir del modo proyector ✕</button></div>
 <div id="printRoot"></div>
 <div id="modalRoot"></div>
 
@@ -2089,8 +2099,15 @@ function renderProjection(){
 function refreshProjectionFromStorage(){if(!$('projectionShell').classList.contains('hide')){try{const latest=JSON.parse(store.get(KEY)||'null');if(latest?.v===2)S=Object.assign(blank(),latest)}catch(e){}renderProjection()}}
 if(projectorChannel)projectorChannel.onmessage=e=>{if(e.data?.type==='refresh')refreshProjectionFromStorage()};
 window.addEventListener('storage',e=>{if(e.key===KEY){if(!$('projectionShell').classList.contains('hide'))refreshProjectionFromStorage();else{try{S=Object.assign(blank(),JSON.parse(e.newValue))}catch(_){}}}});
-function setProjectionMode(active){$('projectionShell').classList.toggle('hide',!active);document.body.style.overflow=active?'hidden':'';if(active){stopCamera();renderProjection()}}
-function exitProjector(){if(window.opener){window.close()}else{curHash='#/proyector';try{history.replaceState(null,'',location.pathname+location.search+'#/proyector')}catch(e){}setProjectionMode(false);route()}}
+function setProjectionMode(active){$('projectionShell').classList.toggle('hide',!active);updateFsBtn();document.body.style.overflow=active?'hidden':'';if(active){stopCamera();renderProjection()}}
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fsSupported=()=>{const el=document.documentElement;return !!(el.requestFullscreen||el.webkitRequestFullscreen)};
+function enterFullscreen(){const el=document.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});const lock=()=>{try{screen.orientation?.lock?.('landscape')?.catch?.(()=>{})}catch(e){}};if(r&&r.then)r.then(lock).catch(()=>{});else lock()}catch(e){}}
+function leaveFullscreen(){try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+function updateFsBtn(){$('fsBtn').classList.toggle('hide',!fsSupported()||!!fsEl()||$('projectionShell').classList.contains('hide'))}
+document.addEventListener('fullscreenchange',updateFsBtn);document.addEventListener('webkitfullscreenchange',updateFsBtn);
+$('fsBtn').onclick=enterFullscreen;
+function exitProjector(){leaveFullscreen();if(window.opener){window.close()}else{curHash='#/proyector';try{history.replaceState(null,'',location.pathname+location.search+'#/proyector')}catch(e){}setProjectionMode(false);route()}}
 $('exitProjector').onclick=exitProjector;
 function setPodium(show){const s=cur();if(!s)return;s.showPodium=show;save();renderProjection()}
 function renderProjectorControl(){
@@ -2114,7 +2131,7 @@ function renderProjectorControl(){
   $('pReveal')&&($('pReveal').onclick=()=>{setReveal(!s.revealed?.[s.active]);draw()});
   $('podOn')&&($('podOn').onclick=()=>{setPodium(true);draw()});$('podOff')&&($('podOff').onclick=()=>{setPodium(false);draw()});
   $('openProjector').onclick=()=>{projectorWin=window.open(location.href.split('#')[0]+'#projector','cuquizProyector');$('projectorStatus').textContent=projectorWin?'Ventana abierta: muévela al proyector y pulsa F11.':'El navegador bloqueó la ventana. Permite las ventanas emergentes.'};
-  $('previewProjector').onclick=()=>go('#projector');
+  $('previewProjector').onclick=()=>{enterFullscreen();go('#projector')};
  };
  draw();
  if(projectorChannel){const h=e=>{if(e.data?.type==='refresh'&&screen==='proyector')draw()};projectorChannel.addEventListener('message',h);cleanup=()=>projectorChannel.removeEventListener('message',h)}
