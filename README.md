@@ -7,6 +7,7 @@ Evaluación por tarjetas para el aula. Cada estudiante gira su tarjeta para que 
 - Escaneo con cámara (marcadores ArUco, js-aruco2 bajo licencia MIT, incluida en `index.html`)
 - Modo proyector, mostrar respuesta y podio
 - Resultados en PDF, Excel (CSV) e imagen
+- Idiomas: español, inglés y portugués (se elige al registrarse y en Ajustes)
 
 Todo funciona en el navegador: los datos se guardan solo en el dispositivo.
 
