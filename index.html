@@ -1836,7 +1836,7 @@ function renderClasses(){
  const draw=()=>{const f=$('q').value.trim().toLowerCase();const items=S.classes.filter(c=>c.name.toLowerCase().includes(f));
   $('list').innerHTML=items.length?`<div class="cgrid">${items.map(c=>`<button class="ccard" data-go="#/clase/${c.id}"><div class="t">${ic('users')}<span>${safe(c.name)}</span></div><div class="s">Ver estudiantes · ${c.students.length}</div></button>`).join('')}</div>`:`<div class="empty"><div class="ibox lg">${ic('users')}</div>${S.classes.length?'Ninguna clase coincide con la búsqueda.':'Todavía no tienes clases. Crea la primera para registrar a tus estudiantes.'}</div>`};
  $('q').oninput=draw;draw();
- $('newClass').onclick=async()=>{const n=await promptBox('Nueva clase','Nombre de la clase','','Ej. Octavo A','Crear');if(!n)return;const c={id:uid(),name:n,students:[]};S.classes.push(c);save();go('#/clase/'+c.id)};
+ $('newClass').onclick=async()=>{const n=await promptBox('Nueva clase','Nombre de la clase','','Ej. Clase A','Crear');if(!n)return;const c={id:uid(),name:n,students:[]};S.classes.push(c);save();go('#/clase/'+c.id)};
 }
 let addMode='one';
 function renderClass(){
