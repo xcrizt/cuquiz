@@ -8,6 +8,7 @@ Evaluación por tarjetas para el aula. Cada estudiante gira su tarjeta para que 
 - Modo proyector, mostrar respuesta y podio
 - Resultados en PDF, Excel (CSV) e imagen
 - Idiomas: español, inglés y portugués (se elige al registrarse y en Ajustes)
+- Se puede instalar como app (celular y computadora) y funciona sin internet
 
 Todo funciona en el navegador: los datos se guardan solo en el dispositivo.
 
