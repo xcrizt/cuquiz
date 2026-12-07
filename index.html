@@ -30,6 +30,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .topbar h1{margin:0;font-size:28px;line-height:1.15;font-weight:800;color:var(--navy);letter-spacing:-.02em;min-width:0;overflow-wrap:anywhere}
 .topbar .sub{display:block;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:2px}
 .topbar .spacer{flex:1}
+.tb-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .back,.iconbtn{width:48px;height:48px;border-radius:14px;border:0;background:var(--soft);color:var(--blue);display:grid;place-items:center;flex:none;transition:background .15s}
 .back:hover,.iconbtn:hover{background:#dce8fd}
 .iconbtn.plain{background:transparent;color:#475569}
@@ -421,6 +422,8 @@ details.tune select.field{padding-right:36px;background-position:right 10px cent
 @media(max-width:640px){
  #app{padding:16px 16px 50px}
  .topbar h1{font-size:24px}
+ .topbar{flex-wrap:wrap;gap:12px 14px;margin-bottom:20px}.topbar h1{flex:1 1 0;font-size:22px;overflow-wrap:break-word;word-break:normal}.topbar .back{flex:none}.topbar .spacer{display:none}
+ .topbar .tb-actions{flex-basis:100%;justify-content:space-between}.topbar .tb-actions .btn{flex:none;margin-left:auto}
  .welcome{font-size:29px}.welcome-sub{font-size:18px}
  .kpis{grid-template-columns:1fr 1fr}
  .ractions{grid-template-columns:1fr}
@@ -1997,7 +2000,7 @@ let scanPrefs=Object.assign({speed:'220',res:'960',confirm:'3'},JSON.parse(store
 const marked=(qi,card)=>cur()?.responses[qi]?.[card];
 function renderScan(){
  const s=cur();if(!s){$('app').innerHTML=`${topbar('Escanear')}<div class="card empty"><div class="ibox lg">${ic('scan')}</div>No hay una evaluación activa.<div style="margin-top:14px"><button class="btn sm" data-go="#/evaluar">Iniciar evaluación</button></div></div>`;return}
- $('app').innerHTML=`${topbar(s.quizTitle,'#/',s.className,`<span class="chip green ${remote.status==='on'?'':'hide'}" id="remoteDot">● Conectado</span><button class="btn light sm" data-go="#/proyector">${ic('proj')} Proyector</button>`)}
+ $('app').innerHTML=`${topbar(s.quizTitle,'#/',s.className,`<div class="tb-actions"><span class="chip green ${remote.status==='on'?'':'hide'}" id="remoteDot">● Conectado</span><button class="btn light sm" data-go="#/proyector">${ic('proj')} Proyector</button></div>`)}
  <div class="scan-grid"><div>
   <div class="camera" id="cam"><div class="hint" id="cameraHint">● Escaneo listo</div><div class="frame"></div><button class="torch hide" id="torchBtn" aria-label="Linterna" title="Linterna"><svg class="i" viewBox="0 0 24 24"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12zM6 6h12M12 12v2"/></svg></button><video id="video" playsinline autoplay muted></video><canvas id="overlay"></canvas></div>
   <div class="camctl"><button class="btn" id="startCamera">${ic('camera')} Iniciar cámara</button><button class="btn outline" id="stopCamera">${ic('stop')} Detener</button><button class="btn outline" id="switchCamera">${ic('flip')} Cambiar</button></div>
