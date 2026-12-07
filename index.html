@@ -185,7 +185,7 @@ button.litem:hover{border-color:var(--line2);transform:translateY(-1px)}
 .qopts div{display:flex;align-items:center;gap:8px;border-radius:12px;background:#f5f7fb;padding:8px 10px;font-size:14px;min-width:0;overflow-wrap:anywhere}
 .qopts div b{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none;font-size:13px}
 .qopts div.key{background:var(--green-bg);box-shadow:inset 0 0 0 1.5px #86d9a4}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats.four{grid-template-columns:repeat(4,1fr)}@media(max-width:520px){.stats.four{grid-template-columns:1fr 1fr}}
 .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .stat strong{display:block;font-size:26px;font-weight:800;color:var(--ink);line-height:1.1}
 .stat span{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -254,6 +254,21 @@ details.tune select.field{padding-right:36px;background-position:right 10px cent
 .dd-menu button:hover{background:var(--soft2)}
 .ficon{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:800;flex:none}
 
+/* Pantalla remota */
+.field.code{text-transform:uppercase;letter-spacing:.35em;font-weight:800;font-size:22px;text-align:center;min-width:0;flex:1}
+.rstat{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+.rstat i{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #16a34a26;flex:none}
+.rstat.wait i{background:var(--amber);box-shadow:0 0 0 4px #d9770626;animation:pulse 1.4s infinite}
+.dwait .dw{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:5cqw;max-width:1300px;width:100%;margin:0 auto}
+.dw-k{margin:0;font-weight:700;color:#475569;font-size:min(2cqw,3.6cqh)}
+.dw-code{font-size:min(13cqw,24cqh);font-weight:800;letter-spacing:.12em;color:var(--blue);line-height:1.05;margin:1cqh 0 2cqh}
+.dw-help{font-size:min(2.1cqw,3.9cqh);color:var(--ink);margin:0 0 3cqh;line-height:1.35}
+.dw-st{display:inline-flex;align-items:center;gap:10px;background:#eaf1fe;border-radius:999px;padding:1.2cqh 2cqw;font-weight:700;color:var(--navy);font-size:min(1.6cqw,3.2cqh)}
+.dw-st i{width:.7em;height:.7em;border-radius:50%;background:var(--amber);animation:pulse 1.4s infinite}
+.dw-st.err i{background:var(--red);animation:none}
+.dw-qr{background:#fff;border-radius:24px;padding:2.4cqh;box-shadow:0 14px 34px #0f2a6b1f;text-align:center;justify-self:center;width:min(100%,62cqh)}
+.dw-qr svg{width:100%;height:auto;display:block}
+.dw-qr p{margin:1.2cqh 0 0;color:#475569;font-weight:600;font-size:min(1.5cqw,3cqh)}
 /* Settings */
 .switch{position:relative;width:52px;height:30px;flex:none;border:0;border-radius:999px;background:#cbd5e1;padding:0;transition:background .2s}
 .switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
@@ -1724,6 +1739,7 @@ const P={
  play:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="m10 7 5 3-5 3z"/><path d="M8 21l4-4 4 4"/>',
  check:'<path d="M20 6 9 17l-5-5"/>'
 };
+const isPhone=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<760;
 const ic=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
 const LOGO_MARK='<path d="M81 274H165.5C237 274 292.9 218.1 292.9 146.6C292.9 76.4 239.6 27 166.8 27C94 27 42 76.4 42 140.1V235C42 257.1 57.6 274 81 274Z" fill="#2563EB"/><path d="M134.3 156.35C145.429 156.35 154.45 141.799 154.45 123.85C154.45 105.9 145.429 91.3496 134.3 91.3496C123.172 91.3496 114.15 105.9 114.15 123.85C114.15 141.799 123.172 156.35 134.3 156.35Z" fill="white"/><path d="M203.851 156.35C214.98 156.35 224.001 141.799 224.001 123.85C224.001 105.9 214.98 91.3496 203.851 91.3496C192.723 91.3496 183.701 105.9 183.701 123.85C183.701 141.799 192.723 156.35 203.851 156.35Z" fill="white"/>';
 const LOGO_WORD='<g stroke="#294750" stroke-width="19.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M421.19 132.5C415.966 126.695 409.105 122.61 401.511 120.785C393.918 118.96 385.95 119.48 378.658 122.278C371.367 125.076 365.095 130.019 360.671 136.454C356.247 142.89 353.879 150.516 353.879 158.326C353.879 166.135 356.247 173.762 360.671 180.197C365.095 186.633 371.367 191.576 378.658 194.374C385.95 197.171 393.918 197.692 401.511 195.867C409.105 194.042 415.966 189.957 421.19 184.152"/><path d="M454.309 121.432V166.477C454.309 174.555 457.518 182.302 463.23 188.014C468.942 193.727 476.689 196.936 484.768 196.936C492.846 196.936 500.593 193.727 506.305 188.014C512.018 182.302 515.227 174.555 515.227 166.477V121.432"/><path d="M631.058 158.326C631.058 178.702 614.54 195.22 594.164 195.22C573.788 195.22 557.27 178.702 557.27 158.326C557.27 137.95 573.788 121.432 594.164 121.432C614.54 121.432 631.058 137.95 631.058 158.326Z"/><path d="M631.057 121.432V231.256"/><path d="M676.531 121.432V166.906C676.531 174.87 679.695 182.508 685.327 188.14C690.959 193.772 698.597 196.936 706.561 196.936C714.526 196.936 722.164 193.772 727.796 188.14C733.427 182.508 736.591 174.87 736.591 166.906V121.432"/><path d="M782.064 121.432V195.22M782.064 85.3955V87.9695"/><path d="M821.533 122.289H879.877L821.533 194.361H879.877"/></g>';
@@ -1749,11 +1765,12 @@ function load(){
  return fresh}
 let S=load();
 const projectorChannel=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('cuquiz_projector_v2'):null;let projectorWin=null;
-function save(){try{store.set(KEY,JSON.stringify(S))}catch(err){toast('No se pudo guardar: las imágenes ocupan demasiado espacio. Usa imágenes más pequeñas.');return false}if(projectorChannel)projectorChannel.postMessage({type:'refresh'});return true}
+let remote={peer:null,conn:null,code:'',status:'off',msg:'',liveKey:null,timer:null};
+function save(){try{store.set(KEY,JSON.stringify(S))}catch(err){toast('No se pudo guardar: las imágenes ocupan demasiado espacio. Usa imágenes más pequeñas.');return false}if(projectorChannel)projectorChannel.postMessage({type:'refresh'});if(remote.conn?.open)sendRemote();return true}
 const getClass=id=>S.classes.find(c=>c.id===id),getQuiz=id=>S.quizzes.find(q=>q.id===id),getSess=id=>S.sessions.find(s=>s.id===id);
 const cur=()=>getSess(S.current);
 function makeSession(c,q){return{id:uid(),classId:c.id,quizId:q.id,className:c.name,quizTitle:q.title,createdAt:Date.now(),students:c.students.map(s=>({name:s.name,card:s.card})).sort((a,b)=>a.card-b.card),questions:q.questions.map(x=>({text:x.text,opts:[...x.opts],correct:x.correct})),responses:{},active:0,showPodium:false}}
-function liveQuestion(sess,i){const q=getQuiz(sess.quizId)?.questions?.[i],snap=sess.questions[i];if(!snap)return null;return q&&q.text===snap.text?{...snap,image:q.image||'',optImages:q.optImages||[]}:{...snap,image:'',optImages:[]}}
+function liveQuestion(sess,i){if(sess._live&&sess._live.i===i&&sess.questions[i])return{...sess.questions[i],image:sess._live.image||'',optImages:sess._live.optImages||[]};const q=getQuiz(sess.quizId)?.questions?.[i],snap=sess.questions[i];if(!snap)return null;return q&&q.text===snap.text?{...snap,image:q.image||'',optImages:q.optImages||[]}:{...snap,image:'',optImages:[]}}
 function nextCard(c){const used=new Set(c.students.map(s=>s.card));for(let i=0;i<MAX_STUDENTS;i++)if(!used.has(i))return i;return -1}
 function scoresOf(sess){const total=sess.questions.length;return sess.students.map(st=>{const ans=sess.questions.map((q,j)=>sess.responses[j]?.[st.card]||'');const hits=ans.filter((a,j)=>a===sess.questions[j].correct).length;const note=total?10*hits/total:0;return{...st,ans,hits,note,pct:total?100*hits/total:0}})}
 function summaryOf(sess){const sc=scoresOf(sess),n=sc.length||1;const avg=sc.reduce((s,x)=>s+x.note,0)/n;return{sc,avg,pct:avg*10,pass:sc.filter(x=>x.note>=7).length,fail:sc.filter(x=>x.note<7).length}}
@@ -1791,12 +1808,15 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 window.addEventListener('hashchange',onNav);
 function route(){
  const h=curHash||'#/';lastRouted=h;
+ if(h==='#pantalla'){startDisplay();return}
+ if(disp.on)stopDisplay();
  if(h==='#projector'){setProjectionMode(true);return}
  if(!$('projectionShell').classList.contains('hide'))setProjectionMode(false);
  if(cleanup){cleanup();cleanup=null}
  closeModal();
  const parts=h.replace(/^#\/?/,'').split('/').filter(Boolean);
  screen=parts[0]||'';params=parts.slice(1).map(decodeURIComponent);
+ if(screen==='conectar'){remote.pending=(params[0]||'').toUpperCase();curHash='#/proyector';try{history.replaceState(null,'',location.pathname+location.search+'#/proyector')}catch(e){}screen='proyector';params=[]}
  const app=$('app');app.classList.toggle('wide',['escanear','resultado'].includes(screen));
  if(!S.profile.name){renderRegister();return}
  const R={'':renderHome,clases:renderClasses,clase:renderClass,tarjetas:renderCardsScreen,cuestionarios:renderQuizzes,cuestionario:renderQuiz,pregunta:renderEditor,evaluar:renderSetup,escanear:renderScan,proyector:renderProjectorControl,resultados:renderHistory,resultado:renderResult,ajustes:renderSettings};
@@ -1808,7 +1828,7 @@ function route(){
 function renderRegister(){
  $('app').innerHTML=`<div class="register">${logoV()}<h1>¡Vamos a conocernos!</h1><p class="lead">Antes de comenzar, cuéntanos cómo te gustaría que te llamemos.</p>
  ${storageOk?'':'<p class="msg" style="text-align:left">Este visor no permite guardar datos: tus cambios se perderán al cerrar. Descarga el archivo y ábrelo con Chrome o Edge.</p>'}<form id="regForm"><label class="lbl" for="regName">Nombre del creador</label><input id="regName" class="field" maxlength="40" placeholder="Ej. Prof. Andrea Vera" autocomplete="name" required><p class="help">Este nombre aparecerá en tu pantalla de inicio.</p>
- <div style="text-align:center;margin-top:70px"><button class="btn" style="min-width:min(100%,300px)">Continuar</button><p class="muted" style="margin-top:22px">Solo tendrás que completar este paso una vez.</p></div></form></div>`;
+ <div style="text-align:center;margin-top:70px"><button class="btn" style="min-width:min(100%,300px)">Continuar</button><p style="margin-top:18px"><a href="#pantalla" class="small" style="color:var(--blue);font-weight:700">Usar este equipo como pantalla del proyector</a></p><p class="muted" style="margin-top:14px">Solo tendrás que completar este paso una vez.</p></div></form></div>`;
  $('regForm').onsubmit=e=>{e.preventDefault();const v=$('regName').value.trim();if(!v)return;S.profile.name=v;save();go('#/')};
  setTimeout(()=>$('regName')?.focus(),400);
 }
@@ -1972,7 +1992,7 @@ let scanPrefs=Object.assign({speed:'220',res:'640',confirm:'3'},JSON.parse(store
 const marked=(qi,card)=>cur()?.responses[qi]?.[card];
 function renderScan(){
  const s=cur();if(!s){$('app').innerHTML=`${topbar('Escanear')}<div class="card empty"><div class="ibox lg">${ic('scan')}</div>No hay una evaluación activa.<div style="margin-top:14px"><button class="btn sm" data-go="#/evaluar">Iniciar evaluación</button></div></div>`;return}
- $('app').innerHTML=`${topbar(s.quizTitle,'#/',s.className,`<button class="btn light sm" data-go="#/proyector">${ic('proj')} Proyector</button>`)}
+ $('app').innerHTML=`${topbar(s.quizTitle,'#/',s.className,`<span class="chip green ${remote.status==='on'?'':'hide'}" id="remoteDot">● Conectado</span><button class="btn light sm" data-go="#/proyector">${ic('proj')} Proyector</button>`)}
  <div class="scan-grid"><div>
   <div class="camera" id="cam"><div class="hint" id="cameraHint">● Escaneo listo</div><div class="frame"></div><video id="video" playsinline autoplay muted></video><canvas id="overlay"></canvas></div>
   <div class="camctl"><button class="btn" id="startCamera">${ic('camera')} Iniciar cámara</button><button class="btn outline" id="stopCamera">${ic('stop')} Detener</button><button class="btn outline" id="switchCamera">${ic('flip')} Cambiar</button></div>
@@ -1982,13 +2002,13 @@ function renderScan(){
    <div><label for="scanResolution">Resolución de análisis</label><select id="scanResolution" class="field"><option value="640">640 px · ligera</option><option value="960">960 px · tarjetas lejanas</option></select></div>
    <div><label for="scanConfirm">Confirmar respuesta tras</label><select id="scanConfirm" class="field"><option value="2">2 lecturas iguales</option><option value="3">3 lecturas iguales (recomendado)</option><option value="4">4 lecturas iguales</option></select></div>
    <div><label>Estado del motor</label><p id="engineMetrics" class="muted small" style="margin:10px 0 0" aria-live="polite">Sin mediciones</p></div>
-   <div style="grid-column:1/-1"><label for="photo">Escanear una fotografía de las tarjetas (pruebas)</label><input type="file" id="photo" accept="image/*" class="small"></div>
-   <p class="muted small" style="grid-column:1/-1;margin:0">Los ajustes se aplican al activar la cámara. Una foto se registra con una sola lectura. Para usar la cámara del celular, abre la app desde una dirección HTTPS.</p>
+   <div class="hide"><label for="photo">Escanear una fotografía de las tarjetas (pruebas)</label><input type="file" id="photo" accept="image/*" class="small"></div>
+   <p class="muted small" style="grid-column:1/-1;margin:0">Los ajustes se aplican al activar la cámara. Para usar la cámara del celular, abre la app desde una dirección HTTPS.</p>
   </div></details>
  </div><div class="stack">
   <div class="card qcard" id="qcard"></div>
-  <div class="stats"><div class="stat blue"><strong id="answered">0</strong><span>Registrados 🔒</span></div><div class="stat"><strong id="pending">0</strong><span>Pendientes</span></div><div class="stat"><strong id="totalStudents">0</strong><span>Total</span></div>
-   <div class="stat ok"><strong id="right">0</strong><span>Correctas</span></div><div class="stat bad"><strong id="wrong">0</strong><span>Incorrectas</span></div><div class="stat"><strong id="frameDetected">0</strong><span>En cámara</span></div></div>
+  <div class="stats four"><div class="stat blue"><strong id="answered">0</strong><span>Registrados 🔒</span></div><div class="stat"><strong id="pending">0</strong><span>Pendientes</span></div>
+   <div class="stat ok"><strong id="right">0</strong><span>Correctas</span></div><div class="stat bad"><strong id="wrong">0</strong><span>Incorrectas</span></div></div>
   <div class="card"><div class="card-h"><div class="ibox">${ic('list')}</div><h3 class="grow">Registro de la pregunta</h3><button class="btn danger-ghost sm" id="resetQuestion">${ic('trash')} Borrar</button></div><div class="live" id="liveList"></div></div>
   <div class="card"><div class="card-h"><div class="ibox">${ic('edit')}</div><h3>Ingreso manual</h3></div><p class="muted small" style="margin:-8px 0 12px">Úsalo cuando una tarjeta no se reconozca. Una respuesta registrada no cambia sin desbloquearla.</p>
    <div class="manual"><select id="manualStudent" class="field" aria-label="Estudiante"></select>${ABC.map(a=>`<button class="bg-${a}" data-answer="${a}">${a}</button>`).join('')}</div></div>
@@ -2014,7 +2034,7 @@ function renderLive(){
  $('qcard').innerHTML=q?`<div class="qnav"><button class="iconbtn" id="prevQuestion" ${s.active<=0?'disabled':''} aria-label="Pregunta anterior">${ic('left')}</button><span class="chip">Pregunta ${s.active+1} de ${n}</span><button class="iconbtn" id="nextQuestion" ${s.active>=n-1?'disabled':''} aria-label="Siguiente pregunta">${ic('right')}</button></div><div class="qtitle">${safe(q.text)}</div><div class="qopts">${ABC.map((a,j)=>`<div class="${a===q.correct?'key':''}"><b class="bg-${a}">${a}</b><span>${safe(q.opts[j])||'(imagen)'}</span></div>`).join('')}</div><p class="muted small" style="margin:10px 0 0">Clave docente: <b style="color:var(--green)">${q.correct}</b> · ${s.revealed?.[s.active]?'<b style="color:var(--green)">visible en el proyector</b>. La pregunta está cerrada: la cámara ya no registra respuestas nuevas.':'no se muestra en el proyector hasta que la reveles.'}</p><button class="btn ${s.revealed?.[s.active]?'outline':'ghost'} block sm" id="revealBtn" style="margin-top:12px">${ic('eye')} ${s.revealed?.[s.active]?'Ocultar respuesta':'Mostrar respuesta en el proyector'}</button>`:'Este cuestionario no tiene preguntas.';
  $('revealBtn')&&($('revealBtn').onclick=()=>setReveal(!s.revealed?.[s.active]));$('prevQuestion')&&($('prevQuestion').onclick=()=>changeQuestion(s.active-1));$('nextQuestion')&&($('nextQuestion').onclick=()=>changeQuestion(s.active+1));
  const r=s.responses[s.active]||{},vals=Object.values(r);
- $('answered').textContent=vals.length;$('pending').textContent=Math.max(0,s.students.length-vals.length);$('totalStudents').textContent=s.students.length;
+ $('answered').textContent=vals.length;$('pending').textContent=Math.max(0,s.students.length-vals.length);
  $('right').textContent=q?vals.filter(v=>v===q.correct).length:0;$('wrong').textContent=q?vals.filter(v=>v!==q.correct).length:0;
  $('liveList').innerHTML=s.students.map(st=>{const a=r[st.card];return `<div class="lrow"><span class="n"><small>#${st.card+1}</small>${safe(st.name)}</span>${a?`<span class="ans bg-${a}" title="${a===q?.correct?'Correcta':'Incorrecta'}">${a}</span><span style="width:18px;color:${a===q?.correct?'var(--green)':'var(--red)'};font-weight:800">${a===q?.correct?'✓':'✗'}</span><button class="unlock" data-unlock="${st.card}">🔓 Desbloquear</button>`:'<span class="ans none">—</span><span class="muted small" style="width:94px;text-align:right">Pendiente</span>'}</div>`}).join('');
  document.querySelectorAll('[data-unlock]').forEach(b=>b.onclick=async()=>{const card=Number(b.dataset.unlock),st=s.students.find(x=>x.card===card);if(!await ask('¿Desbloquear respuesta?',`Se eliminará la respuesta de ${st.name} en la pregunta ${s.active+1} para que pueda volver a escanearse.`,'Desbloquear'))return;delete s.responses[s.active][card];tracking.delete(card);save();renderLive()});
@@ -2048,7 +2068,7 @@ function processImageData(imageData,w,h,ctx,fromPhoto=false){
  }
  if(newlyRegistered.length){save();renderLive();onRegistered()}
  const count=Object.keys(s.responses[s.active]||{}).length;
- $('frameDetected').textContent=seen.size;
+
  $('cameraHint').textContent=`● ${seen.size} en cámara · ${count}/${s.students.length} bloqueadas`;
  $('scanStatus').textContent=`Detectadas ahora: ${seen.size}. Registradas: ${count} de ${s.students.length}. Verde = bloqueada; amarillo = confirmando (${minReadings} lecturas).`;
  lastDuration=Math.round(performance.now()-begun);
@@ -2101,8 +2121,10 @@ function podiumHTML(sess){
  ${ranked.length?`<div class="pgrid" style="grid-template-columns:repeat(${Math.max(order.length,1)},minmax(0,1fr))">${order.map(i=>{const p=ranked[i];return `<div class="pp p${i+1}">${CROWN(crowns[i])}<div class="ani">${animals[i]}</div><div class="base">${i+1}.º</div><div class="name">${safe(p.name)}</div><div class="pts"><i>✓</i>${p.hits} / ${total}</div></div>`}).join('')}</div>`:'<div class="pempty">Primero registra estudiantes y preguntas.</div>'}
  <div class="pfoot"><span class="done"><i>✓</i>¡Evaluación completada!</span><button id="endProjection">${ic('play')}Finalizar proyección</button></div></div>`}
 function renderProjection(){
- const s=cur(),host=$('projectionHost');projectorSounds(s);
- if(s?.showPodium){host.innerHTML=podiumHTML(s);$('endProjection').onclick=exitProjector;return}
+ const s=disp.on?disp.sess:cur(),host=$('projectionHost');
+ if(disp.on&&!s){projKey=null;host.innerHTML=displayWaitHTML();return}
+ projectorSounds(s);
+ if(s?.showPodium){host.innerHTML=podiumHTML(s);$('endProjection').onclick=disp.on?()=>{}:exitProjector;if(disp.on)$('endProjection').classList.add('hide');return}
  if(!s){host.innerHTML=projectionQuestionHTML(null,0,0,0,0);return}
  const n=Object.keys(s.responses[s.active]||{}).length;
  host.innerHTML=sessionProjection(s);
@@ -2118,25 +2140,27 @@ function leaveFullscreen(){try{if(fsEl())(document.exitFullscreen||document.webk
 function updateFsBtn(){$('fsBtn').classList.toggle('hide',!fsSupported()||!!fsEl()||$('projectionShell').classList.contains('hide'))}
 document.addEventListener('fullscreenchange',updateFsBtn);document.addEventListener('webkitfullscreenchange',updateFsBtn);
 $('fsBtn').onclick=enterFullscreen;
-function exitProjector(){leaveFullscreen();if(window.opener){window.close()}else{curHash='#/proyector';try{history.replaceState(null,'',location.pathname+location.search+'#/proyector')}catch(e){}setProjectionMode(false);route()}}
+function exitProjector(){leaveFullscreen();if(disp.on){stopDisplay();go('#/');return}if(window.opener){window.close()}else{curHash='#/proyector';try{history.replaceState(null,'',location.pathname+location.search+'#/proyector')}catch(e){}setProjectionMode(false);route()}}
 $('exitProjector').onclick=exitProjector;
 function setPodium(show){const s=cur();if(!s)return;s.showPodium=show;save();renderProjection()}
 function renderProjectorControl(){
  const s=cur();
- if(!s){$('app').innerHTML=`${topbar('Proyector')}<div class="card empty"><div class="ibox lg">${ic('proj')}</div>Inicia una evaluación para proyectar sus preguntas.<div style="margin-top:14px"><button class="btn sm" data-go="#/evaluar">Iniciar evaluación</button></div></div>`;return}
+ if(!s){$('app').innerHTML=`${topbar('Proyector')}<div class="card empty"><div class="ibox lg">${ic('proj')}</div>Inicia una evaluación para proyectar sus preguntas.<div style="margin-top:14px"><button class="btn sm" data-go="#/evaluar">Iniciar evaluación</button></div></div><div id="remoteWrap" style="margin-top:16px"></div>`;remoteUI();if(remote.pending)remoteConnect(remote.pending);return}
  const draw=()=>{
   $('app').innerHTML=`${topbar('Proyector','#/',`${s.quizTitle} · ${s.className}`)}
   <div class="preview-frame" id="pvFrame"><div class="scaler" id="pvScale"></div></div>
   <div class="row" style="display:grid;grid-template-columns:1fr auto 1fr;margin-top:14px"><button class="btn outline" id="pPrev" ${s.showPodium||s.active>0?'':'disabled'}>${ic('left')} Anterior</button><span class="chip">${s.showPodium?'Podio':`Pregunta ${s.active+1} / ${s.questions.length}`}</span><button class="btn" id="pNext" ${s.showPodium?'disabled':''}>${s.active>=s.questions.length-1?'Ver podio':'Siguiente'} ${ic('right')}</button></div>
   ${s.showPodium?'':`<button class="btn ${s.revealed?.[s.active]?'outline':'ghost'} block" id="pReveal" style="margin-top:12px">${ic('eye')} ${s.revealed?.[s.active]?'Ocultar respuesta':'Mostrar respuesta y resultados'}</button>`}
   <div class="card" style="margin-top:18px"><div class="card-h"><div class="ibox">${ic('ext')}</div><h3>Pantalla de proyección</h3></div>
-   <div class="row" style="display:grid;grid-template-columns:1fr 1fr"><button class="btn" id="openProjector">${ic('ext')} Abrir ventana</button><button class="btn light" id="previewProjector">${ic('eye')} Pantalla completa aquí</button></div>
+   <div class="row" style="display:grid;grid-template-columns:${isPhone()?'1fr':'1fr 1fr'}"><button class="btn ${isPhone()?'hide':''}" id="openProjector">${ic('ext')} Abrir ventana</button><button class="btn light" id="previewProjector">${ic('eye')} Pantalla completa aquí</button></div>
    <p class="muted small" id="projectorStatus" style="margin:12px 0 0">${projectorWin&&!projectorWin.closed?'Ventana abierta: muévela al proyector y pulsa F11.':'Sin ventana abierta'}</p>
-   <p class="msg">Para usar dos pantallas, abre la ventana del proyector en <b>la misma computadora y navegador</b>, muévela a la segunda pantalla y pulsa F11. La respuesta correcta solo aparece cuando pulsas «Mostrar respuesta».</p></div>
+   <p class="msg ${isPhone()?'hide':''}">Para usar dos pantallas, abre la ventana del proyector en <b>la misma computadora y navegador</b>, muévela a la segunda pantalla y pulsa F11. La respuesta correcta solo aparece cuando pulsas «Mostrar respuesta».</p></div>
+  <div id="remoteWrap" style="margin-top:16px"></div>
   <div class="row" style="display:grid;grid-template-columns:1fr 1fr;margin-top:16px">${s.showPodium?`<button class="btn ghost" id="podOff">${ic('left')} Volver a las preguntas</button>`:`<button class="btn ghost" id="podOn">${ic('trophy')} Mostrar podio</button>`}<button class="btn light" data-go="#/escanear">${ic('scan')} Ir a escanear</button></div>`;
   $('pvScale').innerHTML=s.showPodium?podiumHTML(s):sessionProjection(s);
   $('pvScale').querySelector('#endProjection')?.setAttribute('disabled','');
   fitPreview($('app'));
+  remoteUI();
   $('pPrev').onclick=()=>{if(s.showPodium)setPodium(false);else changeQuestion(s.active-1);draw()};
   $('pNext').onclick=()=>{if(s.active>=s.questions.length-1)setPodium(true);else changeQuestion(s.active+1);draw()};
   $('pReveal')&&($('pReveal').onclick=()=>{setReveal(!s.revealed?.[s.active]);draw()});
@@ -2144,7 +2168,7 @@ function renderProjectorControl(){
   $('openProjector').onclick=()=>{projectorWin=window.open(location.href.split('#')[0]+'#projector','cuquizProyector');$('projectorStatus').textContent=projectorWin?'Ventana abierta: muévela al proyector y pulsa F11.':'El navegador bloqueó la ventana. Permite las ventanas emergentes.'};
   $('previewProjector').onclick=()=>{enterFullscreen();go('#projector')};
  };
- draw();
+ draw();if(remote.pending)remoteConnect(remote.pending);
  if(projectorChannel){const h=e=>{if(e.data?.type==='refresh'&&screen==='proyector')draw()};projectorChannel.addEventListener('message',h);cleanup=()=>projectorChannel.removeEventListener('message',h)}
 }
 
@@ -2257,9 +2281,83 @@ function onRegistered(){const s=cur();if(!s)return;const n=Object.keys(s.respons
 let projKey=null;
 function projectorSounds(s){const key=s?{id:s.id,q:s.active,rv:!!s.revealed?.[s.active],pod:!!s.showPodium}:null;const prev=projKey;projKey=key;if(!prev||!key||prev.id!==key.id)return;if(key.pod&&!prev.pod)play('fanfare');else if(!key.pod&&key.rv&&!(prev.rv&&prev.q===key.q))play('reveal')}
 
+/* ===== Pantalla en otro equipo (WebRTC, conexión directa) ===== */
+const CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',PEER_PREFIX='cuquiz-v2-';
+const peerOpts=()=>Object.assign({debug:0},window.CUQUIZ_PEER_OPTS||{});
+const libs={};
+function lib(src){return libs[src]??=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete libs[src];rej(Error('Sin conexión a internet'))};document.head.appendChild(s)})}
+const loadPeer=()=>window.Peer?Promise.resolve():lib('vendor/peerjs.min.js');
+const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>CODE_ABC[b%CODE_ABC.length]).join('');
+const TV='<svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+function remotePayload(){const s=cur();if(!s)return{none:true};const key=s.id+':'+s.active;const out={...s,_key:key};if(remote.liveKey!==key){const q=getQuiz(s.quizId)?.questions?.[s.active];out._live=q&&q.text===s.questions[s.active]?.text?{i:s.active,image:q.image||'',optImages:q.optImages||[]}:{i:s.active};remote.liveKey=key}return out}
+function sendRemote(now){clearTimeout(remote.timer);const go_=()=>{try{if(remote.conn?.open)remote.conn.send({t:'state',s:remotePayload()})}catch(e){}};if(now)go_();else remote.timer=setTimeout(go_,120)}
+function setRemote(status,msg=''){remote.status=status;remote.msg=msg;remoteUI()}
+async function remoteConnect(code){
+ code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');remote.pending=null;
+ if(code.length!==4){setRemote('off','El código tiene 4 caracteres.');return}
+ remoteDisconnect(true);remote.code=code;setRemote('connecting');
+ try{await loadPeer()}catch(e){setRemote('off','Necesitas internet para conectar otra pantalla.');return}
+ const peer=new Peer(peerOpts());remote.peer=peer;
+ const fail=m=>{if(remote.peer!==peer)return;remoteDisconnect(true);setRemote('off',m)};
+ const to=setTimeout(()=>fail('No se pudo conectar. Revisa el código y que la pantalla siga abierta.'),15000);
+ peer.on('error',e=>{clearTimeout(to);fail(e.type==='peer-unavailable'?`No se encontró la pantalla ${code}. Revisa el código.`:'No se pudo conectar. Revisa tu internet e inténtalo de nuevo.')});
+ peer.on('open',()=>{const conn=peer.connect(PEER_PREFIX+code,{reliable:true});remote.conn=conn;
+  conn.on('open',()=>{clearTimeout(to);remote.liveKey=null;try{store.set('cuquiz_last_screen',code)}catch(e){}setRemote('on');sendRemote(true);toast('Pantalla conectada')});
+  conn.on('close',()=>{if(remote.conn===conn){remoteDisconnect(true);setRemote('off','Se cerró la conexión con la pantalla.')}});
+  conn.on('error',()=>{})});
+}
+function remoteDisconnect(silent){clearTimeout(remote.timer);try{remote.conn?.close()}catch(e){}try{remote.peer?.destroy()}catch(e){}remote.conn=null;remote.peer=null;if(!silent)setRemote('off')}
+function remoteUI(){
+ const dot=$('remoteDot');if(dot)dot.classList.toggle('hide',remote.status!=='on');
+ const w=$('remoteWrap');if(!w)return;
+ const site=safe(location.host+location.pathname.replace(/index\.html$/,''));
+ const last=(()=>{try{return store.get('cuquiz_last_screen')||''}catch(e){return''}})();
+ w.innerHTML=`<div class="card"><div class="card-h"><div class="ibox">${TV}</div><h3 class="grow">Proyectar en otro equipo</h3></div>${
+  remote.status==='on'?`<div class="rstat"><i></i>Conectado a la pantalla ${safe(remote.code)}</div><p class="muted small" style="margin:8px 0 14px">La pantalla se actualiza sola mientras escaneas y cambias de pregunta.</p><button class="btn outline sm" id="rOff">Desconectar</button>`
+  :remote.status==='connecting'?`<div class="rstat wait"><i></i>Conectando con ${safe(remote.code)}…</div><button class="btn outline sm" id="rOff" style="margin-top:14px">Cancelar</button>`
+  :`<p class="muted small" style="margin:-6px 0 12px">En la computadora o TV del proyector abre <b>${site||'cuquiz'}</b> y toca <b>«Usar este equipo como pantalla»</b>. Luego escribe aquí el código que aparece.</p>
+   <form id="rForm" class="row" style="flex-wrap:nowrap"><input id="rCode" class="field code" maxlength="4" placeholder="${safe(last||'K7PM')}" value="" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Código de la pantalla"><button class="btn">Conectar</button></form>
+   ${remote.msg?`<p class="help" style="color:var(--red)">${safe(remote.msg)}</p>`:''}
+   <p class="help">Necesita internet en los dos equipos. Las preguntas y respuestas van directo de tu celular a la pantalla; no se guardan en internet.</p>
+   <button class="btn light sm" data-go="#pantalla" style="margin-top:6px">${TV} Usar este equipo como pantalla</button>`}</div>`;
+ $('rOff')&&($('rOff').onclick=()=>remoteDisconnect());
+ $('rForm')&&($('rForm').onsubmit=e=>{e.preventDefault();const v=$('rCode').value.trim()||last;remoteConnect(v)});
+}
+
+/* Lado pantalla */
+let disp={on:false,peer:null,conn:null,code:'',sess:null,lives:{},err:'',retry:null};
+async function startDisplay(){
+ if(cleanup){cleanup();cleanup=null}closeModal();stopCamera?.();
+ disp.on=true;$('app').innerHTML='';setProjectionMode(true);
+ if(disp.peer&&!disp.peer.destroyed)return;
+ try{await loadPeer()}catch(e){disp.err='Sin internet: esta función necesita conexión.';renderProjection();return}
+ let code=(()=>{try{return store.get('cuquiz_screen_code')}catch(e){return null}})()||newCode();
+ const open=c=>{disp.code=c;disp.err='';const peer=new Peer(PEER_PREFIX+c,peerOpts());disp.peer=peer;
+  peer.on('open',()=>{try{store.set('cuquiz_screen_code',c)}catch(e){}renderProjection()});
+  peer.on('error',e=>{if(disp.peer!==peer)return;if(e.type==='unavailable-id'){try{peer.destroy()}catch(_){}open(newCode());return}disp.err='Sin conexión con el servicio. Reintentando…';renderProjection();clearTimeout(disp.retry);disp.retry=setTimeout(()=>{if(disp.on&&disp.peer===peer){try{peer.destroy()}catch(_){}open(c)}},5000)});
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('connection',conn=>{conn.on('open',()=>{try{disp.conn?.close()}catch(e){}disp.conn=conn;disp.err=''});
+   conn.on('data',d=>{if(!d||d.t!=='state'||disp.conn!==conn)return;const s=d.s;if(s.none){disp.sess={id:'none',students:[],questions:[],responses:{},active:0};}else{if(s._live)disp.lives[s._key]=s._live;s._live=disp.lives[s._key]||null;disp.sess=s}renderProjection()});
+   conn.on('close',()=>{if(disp.conn===conn){disp.conn=null;disp.sess=null;renderProjection()}})});
+  renderProjection()};
+ open(code);
+}
+function stopDisplay(){disp.on=false;clearTimeout(disp.retry);try{disp.conn?.close()}catch(e){}try{disp.peer?.destroy()}catch(e){}disp.peer=null;disp.conn=null;disp.sess=null;disp.lives={}}
+function displayWaitHTML(){
+ const url=location.href.split('#')[0]+'#/conectar/'+disp.code;let qr='';
+ if(disp.code&&window.qrcode){try{const q=qrcode(0,'M');q.addData(url);q.make();qr=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}}
+ else if(disp.code)lib('vendor/qrcode.js').then(()=>{if(disp.on&&!disp.sess)renderProjection()}).catch(()=>{});
+ const ready=disp.peer&&disp.peer.open&&!disp.err;
+ return `<div class="pstage dwait"><div class="ptop">${logoH()}<span class="divider"></span><span class="live-pill"><i></i>PANTALLA</span></div>
+ <div class="dw"><div><p class="dw-k">Código de conexión</p><div class="dw-code">${ready?safe(disp.code):'····'}</div>
+ <p class="dw-help">En tu celular abre cuquiz → <b>Proyector</b> → <b>Proyectar en otro equipo</b> y escribe este código.</p>
+ <span class="dw-st ${disp.err?'err':''}"><i></i>${disp.err?safe(disp.err):ready?'Esperando al celular…':'Preparando la pantalla…'}</span></div>
+ ${ready&&qr?`<div class="dw-qr">${qr}<p>O escanéalo con la cámara del celular</p></div>`:''}</div></div>`}
+
 /* ===== Arranque ===== */
 initDetector();
 if(curHash==='#projector'){setProjectionMode(true)}
+else if(curHash==='#pantalla'){startDisplay()}
 else{const sp=$('splash');sp.innerHTML=logoV();sp.classList.remove('hide');setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)},1100);route()}
 })();
 </script>

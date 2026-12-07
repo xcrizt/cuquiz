@@ -11,3 +11,9 @@ Evaluación por tarjetas para el aula. Cada estudiante gira su tarjeta para que 
 Todo funciona en el navegador: los datos se guardan solo en el dispositivo.
 
 Creado por eduxdi.
+
+## Librerías incluidas
+
+- js-aruco2 2.0.0 (MIT): dentro de `index.html`.
+- PeerJS 1.5.5 (MIT): `vendor/peerjs.min.js`, para proyectar en otro equipo. Solo se carga cuando se usa esa función.
+- qrcode-generator 2.0.4 (MIT, Kazuhiko Arase): `vendor/qrcode.js`, para el QR de la pantalla.
