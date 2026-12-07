@@ -255,6 +255,9 @@ details.tune select.field{padding-right:36px;background-position:right 10px cent
 .ficon{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:800;flex:none}
 
 /* Settings */
+.switch{position:relative;width:52px;height:30px;flex:none;border:0;border-radius:999px;background:#cbd5e1;padding:0;transition:background .2s}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.switch.on{background:var(--blue)}.switch.on:after{transform:translateX(22px)}
 .setrow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .setrow:last-child{border-bottom:0}
 
@@ -2004,7 +2007,7 @@ function renderScan(){
  cleanup=stopCamera;
 }
 function changeQuestion(i){const s=cur();if(!s||i<0||i>=s.questions.length)return;s.active=i;s.showPodium=false;tracking.clear();save();renderLive();if($('frameDetected'))$('frameDetected').textContent='0'}
-function updateResponse(card,answer){const s=cur();if(!s||!s.questions[s.active]||!s.students.some(x=>x.card===card)||!ABC.includes(answer))return false;s.responses[s.active]??={};if(s.responses[s.active][card])return false;s.responses[s.active][card]=answer;save();renderLive();return true}
+function updateResponse(card,answer){const s=cur();if(!s||!s.questions[s.active]||!s.students.some(x=>x.card===card)||!ABC.includes(answer))return false;s.responses[s.active]??={};if(s.responses[s.active][card])return false;s.responses[s.active][card]=answer;save();renderLive();onRegistered();return true}
 function renderLive(){
  const s=cur();if(!s)return;if(!$('projectionShell').classList.contains('hide'))renderProjection();if(!$('qcard'))return;
  const q=s.questions[s.active],n=s.questions.length;
@@ -2043,7 +2046,7 @@ function processImageData(imageData,w,h,ctx,fromPhoto=false){
   ctx.fillStyle='#10263c';ctx.fillRect(x,y-22,Math.max(96,ctx.measureText(label).width+14),27);
   ctx.fillStyle=locked?'#45f2a4':'#facc15';ctx.fillText(label,x+5,y-3);
  }
- if(newlyRegistered.length){save();renderLive()}
+ if(newlyRegistered.length){save();renderLive();onRegistered()}
  const count=Object.keys(s.responses[s.active]||{}).length;
  $('frameDetected').textContent=seen.size;
  $('cameraHint').textContent=`● ${seen.size} en cámara · ${count}/${s.students.length} bloqueadas`;
@@ -2098,7 +2101,7 @@ function podiumHTML(sess){
  ${ranked.length?`<div class="pgrid" style="grid-template-columns:repeat(${Math.max(order.length,1)},minmax(0,1fr))">${order.map(i=>{const p=ranked[i];return `<div class="pp p${i+1}">${CROWN(crowns[i])}<div class="ani">${animals[i]}</div><div class="base">${i+1}.º</div><div class="name">${safe(p.name)}</div><div class="pts"><i>✓</i>${p.hits} / ${total}</div></div>`}).join('')}</div>`:'<div class="pempty">Primero registra estudiantes y preguntas.</div>'}
  <div class="pfoot"><span class="done"><i>✓</i>¡Evaluación completada!</span><button id="endProjection">${ic('play')}Finalizar proyección</button></div></div>`}
 function renderProjection(){
- const s=cur(),host=$('projectionHost');
+ const s=cur(),host=$('projectionHost');projectorSounds(s);
  if(s?.showPodium){host.innerHTML=podiumHTML(s);$('endProjection').onclick=exitProjector;return}
  if(!s){host.innerHTML=projectionQuestionHTML(null,0,0,0,0);return}
  const n=Object.keys(s.responses[s.active]||{}).length;
@@ -2107,7 +2110,7 @@ function renderProjection(){
 function refreshProjectionFromStorage(){if(!$('projectionShell').classList.contains('hide')){try{const latest=JSON.parse(store.get(KEY)||'null');if(latest?.v===2)S=Object.assign(blank(),latest)}catch(e){}renderProjection()}}
 if(projectorChannel)projectorChannel.onmessage=e=>{if(e.data?.type==='refresh')refreshProjectionFromStorage()};
 window.addEventListener('storage',e=>{if(e.key===KEY){if(!$('projectionShell').classList.contains('hide'))refreshProjectionFromStorage();else{try{S=Object.assign(blank(),JSON.parse(e.newValue))}catch(_){}}}});
-function setProjectionMode(active){$('projectionShell').classList.toggle('hide',!active);updateFsBtn();document.body.style.overflow=active?'hidden':'';if(active){stopCamera();renderProjection()}}
+function setProjectionMode(active){projKey=null;$('projectionShell').classList.toggle('hide',!active);updateFsBtn();document.body.style.overflow=active?'hidden':'';if(active){stopCamera();renderProjection()}}
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const fsSupported=()=>{const el=document.documentElement;return !!(el.requestFullscreen||el.webkitRequestFullscreen)};
 function enterFullscreen(){const el=document.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});const lock=()=>{try{screen.orientation?.lock?.('landscape')?.catch?.(()=>{})}catch(e){}};if(r&&r.then)r.then(lock).catch(()=>{});else lock()}catch(e){}}
@@ -2211,12 +2214,19 @@ function exportPng(s){const m=summaryOf(s),total=s.questions.length,rank=m.sc.sl
 function renderSettings(){
  $('app').innerHTML=`${topbar('Ajustes')}
  <form class="card" id="nameForm"><label class="lbl" for="pname">Nombre del creador</label><input id="pname" class="field" maxlength="40" value="${safe(S.profile.name)}"><p class="help">Aparece en tu pantalla de inicio y en los informes.</p><button class="btn sm" style="margin-top:12px">Guardar nombre</button></form>
+ <div class="card" style="margin-top:16px"><div class="card-h"><div class="ibox"><svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div><h3>Sonido y vibración</h3></div>
+  <div class="setrow"><div class="grow"><b>Sonidos</b><div class="muted small">Tarjeta registrada, todos respondieron, mostrar respuesta y podio.</div></div><button class="switch ${prefs.sound?'on':''}" id="swSound" role="switch" aria-checked="${prefs.sound}" aria-label="Sonidos"></button></div>
+  <div class="setrow"><div class="grow"><b>Vibración</b><div class="muted small">Vibración corta en el celular al registrar una tarjeta.</div></div><button class="switch ${prefs.vibrate?'on':''}" id="swVib" role="switch" aria-checked="${prefs.vibrate}" aria-label="Vibración"></button></div>
+  <div class="setrow" style="display:block"><b>Probar sonidos</b><div class="muted small">Escucha cómo suena cada uno.</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px"><button class="btn light sm" data-sfx="tick">Tarjeta</button><button class="btn light sm" data-sfx="done">Todos</button><button class="btn light sm" data-sfx="reveal">Respuesta</button><button class="btn light sm" data-sfx="fanfare">Podio</button></div></div></div>
  <div class="card" style="margin-top:16px"><div class="card-h"><div class="ibox">${ic('save')}</div><h3>Copia de seguridad</h3></div>
   <p class="muted small" style="margin:-6px 0 8px">Tus clases, cuestionarios y resultados se guardan solo en este navegador. No se envían a ningún servidor. Guarda una copia antes de borrar los datos del navegador o para pasarlos a otra computadora.</p>
   <div class="setrow"><div class="grow"><b>Guardar copia</b><div class="muted small">Descarga un archivo .json con todo.</div></div><button class="btn light sm" id="exportBackup">${ic('download')} Exportar</button></div>
   <div class="setrow"><div class="grow"><b>Restaurar copia</b><div class="muted small">Reemplaza los datos actuales por los del archivo.</div></div><label class="btn light sm" style="cursor:pointer">${ic('upload')} Importar<input type="file" id="importBackup" accept="application/json" class="sr"></label></div>
   <div class="setrow"><div class="grow"><b style="color:var(--red)">Borrar todos los datos</b><div class="muted small">Elimina clases, cuestionarios y resultados de este dispositivo.</div></div><button class="btn danger-ghost sm" id="wipe">${ic('trash')} Borrar</button></div></div>
  <p class="muted small" style="text-align:center;margin-top:26px">cuquiz · versión 2.0 · creado por eduxdi</p>`;
+ $('swSound').onclick=e=>{prefs.sound=!prefs.sound;savePrefs();e.currentTarget.classList.toggle('on',prefs.sound);e.currentTarget.setAttribute('aria-checked',prefs.sound);if(prefs.sound)play('tick')};
+ $('swVib').onclick=e=>{prefs.vibrate=!prefs.vibrate;savePrefs();e.currentTarget.classList.toggle('on',prefs.vibrate);e.currentTarget.setAttribute('aria-checked',prefs.vibrate);buzz(40)};
+ document.querySelectorAll('[data-sfx]').forEach(b=>b.onclick=()=>{const n=b.dataset.sfx;if(!prefs.sound){toast('Activa los sonidos para escucharlos');return}sfx[n]();if(n==='tick')buzz(35);if(n==='done')buzz([60,80,60])});
  $('nameForm').onsubmit=e=>{e.preventDefault();const v=$('pname').value.trim();if(!v)return;S.profile.name=v;save();toast('Nombre guardado')};
  $('exportBackup').onclick=()=>download('cuquiz_respaldo_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S,null,1),'application/json');
  $('importBackup').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{let data=JSON.parse(await f.text());
@@ -2227,6 +2237,25 @@ function renderSettings(){
    if(!await ask('¿Restaurar copia?','Esto reemplazará tus clases, cuestionarios y resultados actuales.','Restaurar',true))return;S=Object.assign(blank(),data);if(!S.profile.name)S.profile.name='Creador';save();toast('Copia restaurada');go('#/')}catch(err){toast('Error: '+err.message)}e.target.value=''};
  $('wipe').onclick=async()=>{if(!await ask('¿Borrar todo?','Se eliminarán todas tus clases, cuestionarios y resultados de este dispositivo. No se puede deshacer.','Borrar todo',true))return;S=blank();save();go('#/')};
 }
+
+/* ===== Sonido y vibración (generados, sin archivos) ===== */
+let prefs=Object.assign({sound:true,vibrate:true},(()=>{try{return JSON.parse(store.get('cuquiz_prefs')||'{}')}catch(e){return{}}})());
+const savePrefs=()=>{try{store.set('cuquiz_prefs',JSON.stringify(prefs))}catch(e){}};
+let actx=null;
+function audio(){if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C()}if(actx.state==='suspended')actx.resume().catch(()=>{});return actx}
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{if(prefs.sound)audio()},{capture:true,passive:true}));
+function tone(freq,start,dur,{type='sine',vol=.18,slide=0}={}){const a=audio();if(!a)return;const t=a.currentTime+start,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(freq*slide,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+const sfx={
+ tick(){tone(1320,0,.09,{vol:.12})},
+ done(){tone(880,0,.18,{vol:.16});tone(1320,.16,.32,{vol:.16})},
+ reveal(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.28,{type:'triangle',vol:.16}))},
+ fanfare(){[[523,0,.16],[659,.16,.16],[784,.32,.16],[1047,.5,.55],[784,.5,.55],[1319,.5,.7]].forEach(([f,s,d])=>tone(f,s,d,{type:'triangle',vol:.14}))}
+};
+function play(name){if(prefs.sound)try{sfx[name]()}catch(e){}}
+function buzz(pattern){if(prefs.vibrate&&navigator.vibrate)try{navigator.vibrate(pattern)}catch(e){}}
+function onRegistered(){const s=cur();if(!s)return;const n=Object.keys(s.responses[s.active]||{}).length;if(n>=s.students.length&&s.students.length){play('done');buzz([60,80,60])}else{play('tick');buzz(35)}}
+let projKey=null;
+function projectorSounds(s){const key=s?{id:s.id,q:s.active,rv:!!s.revealed?.[s.active],pod:!!s.showPodium}:null;const prev=projKey;projKey=key;if(!prev||!key||prev.id!==key.id)return;if(key.pod&&!prev.pod)play('fanfare');else if(!key.pod&&key.rv&&!(prev.rv&&prev.q===key.q))play('reveal')}
 
 /* ===== Arranque ===== */
 initDetector();
