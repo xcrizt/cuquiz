@@ -380,7 +380,15 @@ details.tune select.field{padding-right:36px;background-position:right 10px cent
 .preview-frame .scaler{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
 
 #projectionHost,.preview-frame .scaler{container-type:size}
-@container (max-height:600px){
+@container (max-height:700px){
+ .pstage{padding:2.4cqh 3cqw}
+ .ptop .logo-h{height:min(4cqw,8cqh)}.live-pill,.qbadge{font-size:min(1.4cqw,3.4cqh);padding:1cqh 1.6cqw}.ptop .divider{height:6cqh}
+ .pcontent{gap:2cqh;margin-top:1.5cqh}
+ .pcontent:not(.noimg){grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .pcontent:not(.noimg) .pimg,.has-optimg .pimg{height:24cqh;grid-column:1;align-self:center}.pcontent:not(.noimg) .pq{grid-column:2;align-self:center}.pcontent .pans{grid-column:1/-1;max-height:none}
+ .pq,.pq.long{font-size:min(3cqw,6.5cqh);padding:2cqh 2cqw;border-radius:16px}.pq.xlong{font-size:min(2cqw,4.6cqh)}
+ .pchoice{font-size:min(2.4cqw,6.4cqh);padding:1.4cqh 1.2cqw;gap:1.4cqw}.pchoice .pl{width:min(5cqw,11cqh);height:min(5cqw,11cqh)}
+ .pbottom{margin-top:2cqh}.pcap,.pcount{font-size:min(1.2cqw,3.4cqh)}.pcount{padding:1cqh 1.6cqw}
  .ptitle .trophy{width:min(7cqw,10cqh)}.ptitle h1{font-size:min(3.9cqw,7.5cqh);padding:.6cqh 3cqw}
  .pgrid{margin-top:1.5cqh}.pp .crown{width:min(6.5cqw,9cqh)}
  .pp .ani{font-size:min(10.5cqw,15cqh)}.pp.p1 .ani{font-size:min(12.5cqw,18cqh)}
