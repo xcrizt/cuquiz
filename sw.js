@@ -1,6 +1,6 @@
-// cuquiz: funciona sin internet. Las páginas se buscan primero en la red (para recibir mejoras) y si no hay conexión se usan las guardadas.
-const CACHE='cuquiz-v2';
-const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./vendor/peerjs.min.js','./vendor/qrcode.js'];
+// cuquiz: funciona sin internet. Abre al instante con la copia guardada y, por detrás, descarga la versión nueva para la próxima vez.
+const CACHE='cuquiz-v3';
+const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-192.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./vendor/peerjs.min.js','./vendor/qrcode.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
@@ -8,9 +8,12 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url),same=u.origin===location.origin,font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if(!same&&!font)return;
   if(r.mode==='navigate'){
-    const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp))}return res});
-    // Si la red tarda más de 4 s (wifi lento del colegio), abre la copia guardada.
-    e.respondWith(new Promise(ok=>{let done=false;const fin=x=>{if(!done&&x){done=true;ok(x)}};const t=setTimeout(()=>caches.match('./index.html').then(fin),4000);net.then(x=>{clearTimeout(t);fin(x)}).catch(()=>caches.match('./index.html').then(x=>fin(x||Response.error())))}));
+    const app=new URL('./',self.registration.scope).pathname,p=u.pathname;
+    if(p!==app&&p!==app+'index.html')return;
+    const net=fetch(r).then(res=>{if(!res.ok)return res;const cp=res.clone();return caches.open(CACHE).then(c=>c.put('./index.html',cp)).then(()=>res,()=>res)});
+    e.waitUntil(net.catch(()=>{}));
+    // Abre al instante la copia guardada; la versión nueva queda lista para la próxima vez. Sin copia, se usa la red.
+    e.respondWith(caches.match('./index.html').then(hit=>hit||net).catch(()=>net));
     return;
   }
   e.respondWith(caches.match(r).then(hit=>{
