@@ -7,6 +7,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url),same=u.origin===location.origin,font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if(!same&&!font)return;
+  if(same&&u.pathname.includes('/prueba/'))return; // versión de prueba: siempre desde la red, no toca la copia guardada
   if(r.mode==='navigate'){
     const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp))}return res});
     // Si la red tarda más de 4 s (wifi lento del colegio), abre la copia guardada.
