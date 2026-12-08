@@ -443,6 +443,63 @@ details.tune select.field{padding-right:36px;background-position:right 10px cent
 .apill.p-P{background:var(--green-bg);color:#15803d}.apill.p-T{background:#fef3e2;color:#b45309}
 .apill.p-J{background:var(--soft);color:var(--blue)}.apill.p-A{background:var(--red-bg);color:#be123c}
 @media(max-width:520px){.apill{min-width:0;padding:6px 10px}}
+/* ---------- Termómetro emocional (acento cálido) ---------- */
+:root{--warm:#F97316;--warm-d:#EA580C;--warm-bg:#FFF1E3}
+.tile.wide.warm .chev{color:var(--warm)}
+.ibox.warm{background:var(--warm-bg);color:var(--warm)}
+.tile .ibox.warm svg.i{color:var(--warm);width:26px;height:26px;stroke-width:2.2}
+.btn.warm{background:var(--warm)}.btn.warm:hover{background:var(--warm-d)}
+.hero.warm{background:linear-gradient(135deg,#F97316 0%,#F59E0B 100%);box-shadow:0 14px 34px #f9731638}.hero.warm p{color:#fff4e0;margin:0}
+.pick.warm.on{border-color:var(--warm);background:#fff8f1;box-shadow:0 0 0 3px #f9731618}
+.pick.warm.on .radio{border-color:var(--warm)}.pick.warm.on .radio:after{background:var(--warm)}
+.chip.warm{background:var(--warm-bg);color:#c2410c}
+#moodN{flex:none;width:auto}
+.kpi.w{background:var(--warm-bg)}.kpi.w span{color:#c2410c}
+svg.face{display:block;width:100%;height:auto;flex:none}
+svg.face.mface-s{width:30px}.litem .ibox svg.face.mface-s{width:38px}.kpi svg.face.mface-s{width:30px}
+.mlegend-h{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px;position:relative;z-index:1}
+.mlegend-h div{background:#ffffff2e;border-radius:16px;padding:10px 4px 8px;text-align:center}
+.mlegend-h svg.face{width:46px;margin:0 auto 4px}
+.mlegend-h b{display:block;font-size:18px;font-weight:800;line-height:1.1}.mlegend-h span{font-size:13px;font-weight:700;color:#fff4e0}
+.mlegend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px}
+.mlegend div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text);text-align:center}
+.mlegend svg.face{width:40px}.mlegend b{color:var(--ink)}
+.mrow{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:7px 0}
+.mrow .mf{width:42px}
+.mrow .ml{font-weight:700;color:var(--ink);display:flex;gap:8px;align-items:center}
+.mrow .ml i{font-style:normal;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 7px}
+.mrow .mt{height:10px;border-radius:99px;background:#eef2f7;overflow:hidden;margin-top:6px}.mrow .mt div{height:100%;border-radius:99px;transition:width .4s}
+.mrow .mc{text-align:right;font-weight:800;color:var(--navy);font-size:19px;min-width:48px;line-height:1.1}.mrow .mc small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.mhint{margin:10px 0 0;background:var(--warm-bg);color:#9a3412;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:600}
+.mbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#eef2f7;gap:2px;margin-top:8px}.mbar i{display:block;height:100%;font-style:normal}
+.mpriv summary{cursor:pointer;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px;list-style:none}.mpriv summary::-webkit-details-marker{display:none}
+.mpriv summary svg.i{color:var(--warm)}
+.mpill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink)}.mpill svg.face.mface-s{width:24px}
+.mday{display:grid;grid-template-columns:70px 1fr 52px;gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;text-align:left}
+.mday:last-child{border-bottom:0}.mday:hover{background:#fafbfd}
+.mday .d{font-weight:700;color:var(--ink);font-size:14px}
+.mbar:has(i:not(:empty)){height:24px;border-radius:8px}.mbar i:not(:empty){display:grid;place-items:center;color:#3b2410;font-size:12px;font-weight:800;overflow:hidden}
+.mday .mbar{margin:0}
+.mday .n{font-size:13px;color:var(--muted);font-weight:700;text-align:right}
+.mkey{display:flex;flex-wrap:wrap;gap:6px 14px;margin:-4px 0 8px;font-size:13px;font-weight:600;color:#475569}.mkey span{display:inline-flex;align-items:center;gap:6px}.mkey i{width:12px;height:12px;border-radius:4px}
+/* Proyección del termómetro */
+.live-pill.warm{background:var(--warm-bg);color:#9a3412}.live-pill.warm i{background:var(--warm);animation:none;box-shadow:none}
+.mstage:before{background:radial-gradient(closest-side,#ffe4c7,transparent)}.mstage:after{background:radial-gradient(closest-side,#ffefd6,transparent)}
+.mq{position:relative;z-index:1;text-align:center;margin:clamp(8px,2.6cqh,32px) 0 0;font-size:min(4.4cqw,8cqh);font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.1}
+.mgrid{position:relative;z-index:1;flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.2cqw,40px);max-width:1500px;width:100%;margin:clamp(8px,2.6cqh,30px) auto 0}
+.mcol{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqh;background:#fff;border-radius:clamp(16px,1.8cqw,30px);box-shadow:0 10px 30px #0f2a6b12;border:2px solid #f3e6d8;padding:2.4cqh 1cqw}
+.mface{position:relative;width:min(14cqw,30cqh)}
+.mletter{position:absolute;right:-8%;bottom:-6%;width:36%;aspect-ratio:1;border-radius:28%;display:grid;place-items:center;color:#fff;font-size:min(3.4cqw,6.6cqh);font-weight:800;box-shadow:0 0 0 min(.45cqw,.8cqh) #fff}
+.mlabel{font-size:min(3cqw,6cqh);font-weight:800;color:var(--navy);line-height:1.1}
+.mgrid.show .mcol{justify-content:flex-end}
+.mgrid.show .mface{width:min(7.5cqw,14cqh);order:3}.mgrid.show .mletter{font-size:min(1.9cqw,3.6cqh)}
+.mgrid.show .mlabel{order:4;font-size:min(2.2cqw,4.4cqh)}
+.mnum{order:1;text-align:center;line-height:1}.mnum b{display:block;font-size:min(4.4cqw,8.5cqh);font-weight:800;color:var(--navy)}.mnum small{font-size:min(1.7cqw,3.3cqh);font-weight:700;color:var(--muted)}
+.mmeter{order:2;flex:1;min-height:0;width:34%;background:#f3f4f6;border-radius:999px;display:flex;align-items:flex-end;overflow:hidden;box-shadow:inset 0 2px 6px #0f2a6b12}
+.mmeter div{width:100%;border-radius:999px;animation:mgrow .9s cubic-bezier(.2,.9,.3,1)}
+@keyframes mgrow{from{height:0}}
+.pbar.warm div{background:var(--warm)}
+.mstage .pcap svg.i{background:var(--warm)}.mstage .pcount svg.i{color:var(--warm)}.mstage .pcount{background:var(--warm-bg)}
 /* ---------- Responsive ---------- */
 @media(max-width:900px){.scan-grid{grid-template-columns:1fr}}
 @media(max-width:640px){
@@ -1769,6 +1826,7 @@ const P={
  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
  play:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="m10 7 5 3-5 3z"/><path d="M8 21l4-4 4 4"/>',
  check:'<path d="M20 6 9 17l-5-5"/>',
+ thermo:'<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/><path d="M11.5 18.5v-6"/>',
  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
 };
 const isPhone=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<760;
@@ -1789,6 +1847,7 @@ const I18N={"en":{"Mi clase":"My class","Mi cuestionario":"My quiz","No se pudo 
 const I18N_DEMO={"en":{"¿Cuál es el planeta más cercano al Sol?":"Which planet is closest to the Sun?","Venus":"Venus","Mercurio":"Mercury","Marte":"Mars","Júpiter":"Jupiter","¿Qué palabra es un sustantivo?":"Which word is a noun?","Correr":"Run","Hermoso":"Beautiful","Biblioteca":"Library","Rápidamente":"Quickly","¿Cuánto es 6 × 4?":"What is 6 × 4?"},"pt":{"¿Cuál es el planeta más cercano al Sol?":"Qual é o planeta mais próximo do Sol?","Venus":"Vênus","Mercurio":"Mercúrio","Marte":"Marte","Júpiter":"Júpiter","¿Qué palabra es un sustantivo?":"Qual palavra é um substantivo?","Correr":"Correr","Hermoso":"Bonito","Biblioteca":"Biblioteca","Rápidamente":"Rapidamente","¿Cuánto es 6 × 4?":"Quanto é 6 × 4?"}};
 const I18N_RE=[["^¡Bienvenido, (.+)!$","Welcome, $1!","Bem-vindo, $1!"],["^Mis clases \\((\\d+)\\)$","My classes ($1)","Minhas turmas ($1)"],["^Mis cuestionarios \\((\\d+)\\)$","My quizzes ($1)","Meus questionários ($1)"],["^Lista de estudiantes \\((\\d+)\\)$","Student list ($1)","Lista de alunos ($1)"],["^Cada estudiante recibe un número de tarjeta fijo\\. Quedan (\\d+) tarjetas disponibles\\.$","Each student gets a fixed card number. $1 cards left.","Cada aluno recebe um número de cartão fixo. Restam $1 cartões disponíveis."],["^Solo quedan (\\d+) tarjetas disponibles \\(máximo 40\\)\\.$","Only $1 cards left (maximum 40).","Restam só $1 cartões disponíveis (máximo 40)."],["^(\\d+) estudiantes agregados$","$1 students added","$1 alunos adicionados"],["^(\\d+) estudiantes?$","$1 student(s)","$1 aluno(s)"],["^(\\d+) preguntas?$","$1 question(s)","$1 pergunta(s)"],["^Se quitará a (.+)\\. Su tarjeta #(\\d+) quedará libre para un nuevo estudiante\\. Los resultados ya guardados no cambian\\.$","$1 will be removed. Card #$2 will be free for a new student. Saved results don't change.","$1 será removido. O cartão #$2 ficará livre para um novo aluno. Os resultados já salvos não mudam."],["^Se eliminará «(.+)» y su lista de estudiantes\\. Los resultados guardados se conservan\\.$","“$1” and its student list will be deleted. Saved results are kept.","“$1” e sua lista de alunos serão excluídos. Os resultados salvos são mantidos."],["^Se eliminará «(.+)» con sus preguntas\\. Los resultados guardados se conservan\\.$","“$1” and its questions will be deleted. Saved results are kept.","“$1” e suas perguntas serão excluídos. Os resultados salvos são mantidos."],["^Añadir imagen a la opción ([A-D])$","Add image to option $1","Adicionar imagem à opção $1"],["^Opción ([A-D])$","Option $1","Opção $1"],["^Marcar ([A-D]) como correcta$","Mark $1 as correct","Marcar $1 como correta"],["^Completa la opción ([A-D]) \\(texto o imagen\\)\\.$","Fill in option $1 (text or image).","Preencha a opção $1 (texto ou imagem)."],["^La clase «(.+)» no tiene estudiantes\\.$","The class “$1” has no students.","A turma “$1” não tem alunos."],["^El cuestionario «(.+)» no tiene preguntas\\.$","The quiz “$1” has no questions.","O questionário “$1” não tem perguntas."],["^Se borrarán TODAS las respuestas de la pregunta (\\d+)\\.$","ALL answers to question $1 will be cleared.","TODAS as respostas da pergunta $1 serão apagadas."],["^Se eliminará la respuesta de (.+) en la pregunta (\\d+) para que pueda volver a escanearse\\.$","$1's answer to question $2 will be removed so it can be scanned again.","A resposta de $1 na pergunta $2 será removida para que possa ser lida novamente."],["^(.*)Pregunta (\\d+) de (\\d+)$","$1Question $2 of $3","$1Pergunta $2 de $3"],["^Pregunta (\\d+) / (\\d+)$","Question $1 / $2","Pergunta $1 / $2"],["^· (\\d+) de (\\d+) acertaron(.*)$","· $1 of $2 got it right$3","· $1 de $2 acertaram$3"],["^(\\d+) de (\\d+) respuestas$","$1 of $2 answers","$1 de $2 respostas"],["^● (\\d+) en cámara · (\\d+)/(\\d+) bloqueadas$","● $1 on camera · $2/$3 locked","● $1 na câmera · $2/$3 travadas"],["^Detectadas ahora: (\\d+)\\. Registradas: (\\d+) de (\\d+)\\. Verde = bloqueada; amarillo = confirmando \\((\\d+) lecturas\\)\\.$","Detected now: $1. Recorded: $2 of $3. Green = locked; yellow = confirming ($4 reads).","Detectados agora: $1. Registrados: $2 de $3. Verde = travado; amarelo = confirmando ($4 leituras)."],["^Último análisis: (\\d+) ms · (\\d+) visibles$","Last analysis: $1 ms · $2 visible","Última análise: $1 ms · $2 visíveis"],["^Error detectando patrones: (.*)$","Error detecting patterns: $1","Erro ao detectar padrões: $1"],["^No se pudo abrir la cámara: (.*)\\. Abre la app en una dirección HTTPS y concede permiso\\.$","Couldn't open the camera: $1. Open the app from an HTTPS address and grant permission.","Não foi possível abrir a câmera: $1. Abra o app a partir de um endereço HTTPS e conceda permissão."],["^Error del motor: (.*)$","Engine error: $1","Erro do motor: $1"],["^Error: (.*)$","Error: $1","Erro: $1"],["^Conectando con (.+)…$","Connecting to $1…","Conectando a $1…"],["^Conectado a la pantalla (.+)$","Connected to screen $1","Conectado à tela $1"],["^No se encontró la pantalla (.+)\\. Revisa el código\\.$","Screen $1 wasn't found. Check the code.","A tela $1 não foi encontrada. Verifique o código."],["^Clave: (.+)\\. Una pregunta sin respuesta cuenta como incorrecta\\. Generado con cuquiz\\.$","Key: $1. An unanswered question counts as incorrect. Made with cuquiz.","Gabarito: $1. Uma pergunta sem resposta conta como incorreta. Gerado com cuquiz."],["^Generado con cuquiz · (.*)$","Made with cuquiz · $1","Gerado com cuquiz · $1"],["^Pregunta (\\d+)$","Question $1","Pergunta $1"],["^Tarjeta #(\\d+)$","Card #$1","Cartão #$1"],["^Imprimir (\\d+) tarjetas?$","Print $1 card(s)","Imprimir $1 cartão(ões)"],["^Ver estudiantes · (\\d+)$","View students · $1","Ver alunos · $1"]].map(([a,en,pt])=>[new RegExp(a),{en,pt}]);
 Object.assign(I18N.en,{"Asistencia": "Attendance", "Pasa lista escaneando las tarjetas": "Take attendance by scanning the cards", "Pasar lista": "Take attendance", "Los estudiantes levantan su tarjeta y la cámara marca quién está presente.": "Students raise their card and the camera marks who is here.", "Elige la clase": "Choose the class", "Continuar la lista de hoy": "Continue today's attendance", "Pasar lista hoy": "Take today's attendance", "Reporte de la clase": "Class report", "Listas recientes": "Recent attendance", "Aquí aparecerán las listas que tomes.": "The attendance you take will appear here.", "Las tarjetas escaneadas se marcan como": "Scanned cards are marked as", "Presente": "Present", "Atraso": "Late", "Justificada": "Excused", "Ausente": "Absent", "Presentes": "Present", "Atrasos": "Late", "Justificadas": "Excused", "Ausentes": "Absent", "Cualquier lado de la tarjeta sirve. Activa la cámara y pide que levanten sus tarjetas.": "Any side of the card works. Turn on the camera and ask them to raise their cards.", "Lista de la clase": "Class list", "Toca el estado de un estudiante para cambiarlo a mano.": "Tap a student's status to change it by hand.", "Terminar lista": "Finish attendance", "Marcar a todos presentes": "Mark everyone present", "Ver reporte de la clase": "View class report", "Eliminar esta lista": "Delete this attendance", "¿Marcar a todos presentes?": "Mark everyone present?", "Los estudiantes sin marca quedarán como presentes. Luego puedes cambiar a quien falte.": "Unmarked students will be set as present. Then you can change whoever is missing.", "Marcar": "Mark", "¿Eliminar lista?": "Delete attendance?", "Se borrará la asistencia de este día. No se puede deshacer.": "This day's attendance will be deleted. This can't be undone.", "Cámara activa. Pide que levanten sus tarjetas.": "Camera on. Ask them to raise their cards.", "La clase no tiene estudiantes.": "The class has no students.", "Reporte de asistencia": "Attendance report", "Días registrados": "Days recorded", "Asistencia promedio": "Average attendance", "Ausencias": "Absences", "Por estudiante": "By student", "Excel (CSV)": "Excel (CSV)", "La asistencia cuenta presentes y atrasos. En rojo, quienes están por debajo del 80 %.": "Attendance counts present and late. In red, students below 80%.", "Días": "Days", "Esta clase todavía no tiene listas.": "This class has no attendance yet."});Object.assign(I18N.pt,{"Asistencia": "Presença", "Pasa lista escaneando las tarjetas": "Faça a chamada escaneando os cartões", "Pasar lista": "Fazer a chamada", "Los estudiantes levantan su tarjeta y la cámara marca quién está presente.": "Os alunos levantam o cartão e a câmera marca quem está presente.", "Elige la clase": "Escolha a turma", "Continuar la lista de hoy": "Continuar a chamada de hoje", "Pasar lista hoy": "Fazer a chamada de hoje", "Reporte de la clase": "Relatório da turma", "Listas recientes": "Chamadas recentes", "Aquí aparecerán las listas que tomes.": "As chamadas que você fizer aparecerão aqui.", "Las tarjetas escaneadas se marcan como": "Os cartões escaneados são marcados como", "Presente": "Presente", "Atraso": "Atrasado", "Justificada": "Justificada", "Ausente": "Ausente", "Presentes": "Presentes", "Atrasos": "Atrasos", "Justificadas": "Justificadas", "Ausentes": "Ausentes", "Cualquier lado de la tarjeta sirve. Activa la cámara y pide que levanten sus tarjetas.": "Qualquer lado do cartão serve. Ative a câmera e peça que levantem os cartões.", "Lista de la clase": "Lista da turma", "Toca el estado de un estudiante para cambiarlo a mano.": "Toque no status de um aluno para mudá-lo manualmente.", "Terminar lista": "Concluir chamada", "Marcar a todos presentes": "Marcar todos como presentes", "Ver reporte de la clase": "Ver relatório da turma", "Eliminar esta lista": "Excluir esta chamada", "¿Marcar a todos presentes?": "Marcar todos como presentes?", "Los estudiantes sin marca quedarán como presentes. Luego puedes cambiar a quien falte.": "Os alunos sem marcação ficarão como presentes. Depois você pode mudar quem faltou.", "Marcar": "Marcar", "¿Eliminar lista?": "Excluir chamada?", "Se borrará la asistencia de este día. No se puede deshacer.": "A chamada deste dia será excluída. Não é possível desfazer.", "Cámara activa. Pide que levanten sus tarjetas.": "Câmera ativa. Peça que levantem os cartões.", "La clase no tiene estudiantes.": "A turma não tem alunos.", "Reporte de asistencia": "Relatório de presença", "Días registrados": "Dias registrados", "Asistencia promedio": "Presença média", "Ausencias": "Faltas", "Por estudiante": "Por aluno", "Excel (CSV)": "Excel (CSV)", "La asistencia cuenta presentes y atrasos. En rojo, quienes están por debajo del 80 %.": "A presença conta presentes e atrasados. Em vermelho, quem está abaixo de 80%.", "Días": "Dias", "Esta clase todavía no tiene listas.": "Esta turma ainda não tem chamadas."});I18N_RE.push(...[["^Lista guardada: (\\d+) de (\\d+) presentes$", "Attendance saved: $1 of $2 present", "Chamada salva: $1 de $2 presentes"], ["^Marcado: (.+)$", "Marked: $1", "Marcado: $1"], ["^En cámara: (\\d+)\\. Marcados: (\\d+) de (\\d+)\\. Verde = marcado; amarillo = confirmando\\.$", "On camera: $1. Marked: $2 of $3. Green = marked; yellow = confirming.", "Na câmera: $1. Marcados: $2 de $3. Verde = marcado; amarelo = confirmando."], ["^● (\\d+) en cámara · (\\d+)/(\\d+) presentes$", "● $1 on camera · $2/$3 present", "● $1 na câmera · $2/$3 presentes"], ["^(\\d+) presentes? · (\\d+) atrasos? · (\\d+) ausentes?$", "$1 present · $2 late · $3 absent", "$1 presente(s) · $2 atraso(s) · $3 ausente(s)"]].map(([a,en,pt])=>[new RegExp(a),{en,pt}]));
+Object.assign(I18N.en,{"Termómetro emocional": "Mood thermometer", "¿Cómo llega la clase hoy?": "How is the class feeling today?", "¿Cómo llegamos hoy?": "How are we feeling today?", "Cada estudiante levanta su tarjeta con la letra de cómo se siente. La clase ve el resultado sin nombres.": "Each student raises their card with the letter for how they feel. The class sees the result without names.", "Feliz": "Happy", "Normal": "Okay", "Cansado": "Tired", "Triste": "Sad", "Continuar el termómetro de hoy": "Continue today's check-in", "Empezar el termómetro de hoy": "Start today's check-in", "Historial de la clase": "Class history", "Recientes": "Recent", "Aquí aparecerán los termómetros que hagas.": "Your check-ins will appear here.", "La letra que queda arriba es cómo se siente cada estudiante. En la cámara solo aparece el número de tarjeta, nunca la respuesta.": "The letter on top is how each student feels. The camera view only shows the card number, never the answer.", "Clima de la clase": "Class mood", "Mostrar resultado en el proyector": "Show result on the projector", "Ocultar resultado": "Hide result", "Mientras escaneas, el proyector solo muestra cuántos respondieron. El resultado aparece cuando tú lo muestras.": "While you scan, the projector only shows how many have answered. The result appears when you show it.", "Ver respuestas por estudiante": "See answers by student", "Solo tú": "Only you", "Solo se ve en esta pantalla y nunca se proyecta. Úsalo para acercarte con cuidado a quien lo necesite.": "Only shown on this screen and never projected. Use it to gently check in with anyone who needs it.", "Terminar": "Finish", "Volver a empezar": "Start over", "Eliminar este termómetro": "Delete this check-in", "¿Volver a empezar?": "Start over?", "Se borrarán las respuestas de hoy para escanear de nuevo.": "Today's answers will be cleared so you can scan again.", "Borrar respuestas": "Clear answers", "¿Eliminar termómetro?": "Delete check-in?", "Se borrará el termómetro de este día. No se puede deshacer.": "This day's check-in will be deleted. This can't be undone.", "Todavía no hay respuestas. Activa la cámara y pide que levanten sus tarjetas.": "No answers yet. Turn on the camera and ask them to raise their cards.", "TERMÓMETRO EMOCIONAL": "MOOD THERMOMETER", "¿Cómo te sientes hoy?": "How do you feel today?", "Levanta tu tarjeta con la letra de cómo te sientes hacia arriba. Nadie verá tu nombre.": "Raise your card with the letter for how you feel on top. Nobody will see your name.", "Gracias por compartir cómo te sientes. Hoy nos cuidamos entre todos.": "Thanks for sharing how you feel. Today we look after each other.", "Hay cansancio en la clase: una pausa activa nos vendría bien.": "The class is tired: an active break would help.", "¡La clase llega con buena energía!": "The class has great energy today!", "Gracias por compartir cómo te sientes.": "Thanks for sharing how you feel.", "Historial del termómetro": "Check-in history", "Participación": "Participation", "Feliz o normal": "Happy or okay", "Sin datos": "No data", "Clima general": "Overall mood", "Todavía no hay respuestas.": "No answers yet.", "Día a día": "Day by day", "Los datos son anónimos en el proyector. Ver la tendencia ayuda a planificar pausas, juegos o conversaciones.": "Data is anonymous on the projector. Seeing the trend helps you plan breaks, games or conversations.", "Esta clase todavía no tiene termómetros.": "This class has no check-ins yet.", "Hacer el termómetro": "Do the check-in", "Fecha": "Date", "Respondieron": "Answered", "Estudiantes": "Students"});Object.assign(I18N.pt,{"Termómetro emocional": "Termômetro emocional", "¿Cómo llega la clase hoy?": "Como a turma chega hoje?", "¿Cómo llegamos hoy?": "Como chegamos hoje?", "Cada estudiante levanta su tarjeta con la letra de cómo se siente. La clase ve el resultado sin nombres.": "Cada aluno levanta o cartão com a letra de como se sente. A turma vê o resultado sem nomes.", "Feliz": "Feliz", "Normal": "Normal", "Cansado": "Cansado", "Triste": "Triste", "Continuar el termómetro de hoy": "Continuar o termômetro de hoje", "Empezar el termómetro de hoy": "Começar o termômetro de hoje", "Historial de la clase": "Histórico da turma", "Recientes": "Recentes", "Aquí aparecerán los termómetros que hagas.": "Os termômetros que você fizer aparecerão aqui.", "La letra que queda arriba es cómo se siente cada estudiante. En la cámara solo aparece el número de tarjeta, nunca la respuesta.": "A letra que fica em cima é como cada aluno se sente. Na câmera aparece só o número do cartão, nunca a resposta.", "Clima de la clase": "Clima da turma", "Mostrar resultado en el proyector": "Mostrar resultado no projetor", "Ocultar resultado": "Ocultar resultado", "Mientras escaneas, el proyector solo muestra cuántos respondieron. El resultado aparece cuando tú lo muestras.": "Enquanto você escaneia, o projetor mostra só quantos responderam. O resultado aparece quando você o mostra.", "Ver respuestas por estudiante": "Ver respostas por aluno", "Solo tú": "Só você", "Solo se ve en esta pantalla y nunca se proyecta. Úsalo para acercarte con cuidado a quien lo necesite.": "Só aparece nesta tela e nunca é projetado. Use para se aproximar com cuidado de quem precisar.", "Terminar": "Concluir", "Volver a empezar": "Recomeçar", "Eliminar este termómetro": "Excluir este termômetro", "¿Volver a empezar?": "Recomeçar?", "Se borrarán las respuestas de hoy para escanear de nuevo.": "As respostas de hoje serão apagadas para escanear de novo.", "Borrar respuestas": "Apagar respostas", "¿Eliminar termómetro?": "Excluir termômetro?", "Se borrará el termómetro de este día. No se puede deshacer.": "O termômetro deste dia será excluído. Não é possível desfazer.", "Todavía no hay respuestas. Activa la cámara y pide que levanten sus tarjetas.": "Ainda não há respostas. Ative a câmera e peça que levantem os cartões.", "TERMÓMETRO EMOCIONAL": "TERMÔMETRO EMOCIONAL", "¿Cómo te sientes hoy?": "Como você se sente hoje?", "Levanta tu tarjeta con la letra de cómo te sientes hacia arriba. Nadie verá tu nombre.": "Levante seu cartão com a letra de como você se sente para cima. Ninguém verá seu nome.", "Gracias por compartir cómo te sientes. Hoy nos cuidamos entre todos.": "Obrigado por compartilhar como você se sente. Hoje cuidamos uns dos outros.", "Hay cansancio en la clase: una pausa activa nos vendría bien.": "A turma está cansada: uma pausa ativa cairia bem.", "¡La clase llega con buena energía!": "A turma chega com boa energia!", "Gracias por compartir cómo te sientes.": "Obrigado por compartilhar como você se sente.", "Historial del termómetro": "Histórico do termômetro", "Participación": "Participação", "Feliz o normal": "Feliz ou normal", "Sin datos": "Sem dados", "Clima general": "Clima geral", "Todavía no hay respuestas.": "Ainda não há respostas.", "Día a día": "Dia a dia", "Los datos son anónimos en el proyector. Ver la tendencia ayuda a planificar pausas, juegos o conversaciones.": "Os dados são anônimos no projetor. Ver a tendência ajuda a planejar pausas, jogos ou conversas.", "Esta clase todavía no tiene termómetros.": "Esta turma ainda não tem termômetros.", "Hacer el termómetro": "Fazer o termômetro", "Fecha": "Data", "Respondieron": "Responderam", "Estudiantes": "Alunos"});I18N_RE.push(...[["^● (\\d+) en cámara · (\\d+)/(\\d+) respondieron$", "● $1 on camera · $2/$3 answered", "● $1 na câmera · $2/$3 responderam"],["^En cámara: (\\d+)\\. Respondieron: (\\d+) de (\\d+)\\. Verde = registrada; amarillo = confirmando\\.$", "On camera: $1. Answered: $2 of $3. Green = recorded; yellow = confirming.", "Na câmera: $1. Responderam: $2 de $3. Verde = registrado; amarelo = confirmando."],["^(\\d+) de (\\d+) respondieron$", "$1 of $2 answered", "$1 de $2 responderam"],["^Termómetro guardado: (\\d+) de (\\d+) respondieron$", "Check-in saved: $1 of $2 answered", "Termômetro salvo: $1 de $2 responderam"],["^Hoy hay (\\d+) con ánimo triste\\. Si puedes, acércate a conversar en privado\\.$", "$1 feeling sad today. If you can, check in with them privately.", "Hoje há $1 com ânimo triste. Se puder, converse em particular."]].map(([a,en,pt])=>[new RegExp(a),{en,pt}]));
 let LANG=(()=>{const v=store.get('cuquiz_lang');if(LANGS[v])return v;try{if(JSON.parse(store.get(KEY)||'null')?.profile?.name)return 'es'}catch(e){}const n=String(navigator.language||'es').slice(0,2).toLowerCase();return LANGS[n]?n:'es'})();
 const trCache=new Map();
 function tr(s){if(LANG==='es'||!s)return s;const k=String(s).trim();if(!k)return s;const ck=LANG+'\u0001'+k;let r=trCache.get(ck);if(r===undefined){r=I18N[LANG][k];if(r===undefined){r=null;for(const[re,o]of I18N_RE){if(re.test(k)){r=k.replace(re,o[LANG]);break}}}if(trCache.size>4000)trCache.clear();trCache.set(ck,r)}return r==null?s:(k===s?r:s.replace(k,()=>r))}
@@ -1804,7 +1863,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if
 window.addEventListener('storage',e=>{if(e.key==='cuquiz_lang'&&LANGS[e.newValue]&&e.newValue!==LANG)applyLang(e.newValue,false)});
 applyLang(LANG,false);
 window.cuquizTr=(x,l)=>{const o=LANG;LANG=l;try{return t(x)}finally{LANG=o}};
-const blank=()=>({v:2,profile:{name:''},classes:[],quizzes:[],sessions:[],attendance:[],current:null,last:{}});
+const blank=()=>({v:2,profile:{name:''},classes:[],quizzes:[],sessions:[],attendance:[],moods:[],projView:null,current:null,last:{}});
 function load(){
  try{const s=JSON.parse(store.get(KEY)||'null');if(s&&s.v===2)return Object.assign(blank(),s)}catch(e){}
  const fresh=blank();
@@ -1874,9 +1933,10 @@ function route(){
  const parts=h.replace(/^#\/?/,'').split('/').filter(Boolean);
  screen=parts[0]||'';params=parts.slice(1).map(decodeURIComponent);
  if(screen==='conectar'){remote.pending=(params[0]||'').toUpperCase();curHash='#/proyector';try{history.replaceState(null,'',location.pathname+location.search+'#/proyector')}catch(e){}screen='proyector';params=[]}
- const app=$('app');app.classList.toggle('wide',['escanear','resultado','lista'].includes(screen));
+ const app=$('app');app.classList.toggle('wide',['escanear','resultado','lista','clima'].includes(screen));
+ if(screen!=='clima'&&S.projView){S.projView=null;save()}
  if(!S.profile.name){renderRegister();return}
- const R={'':renderHome,clases:renderClasses,clase:renderClass,tarjetas:renderCardsScreen,cuestionarios:renderQuizzes,cuestionario:renderQuiz,pregunta:renderEditor,evaluar:renderSetup,escanear:renderScan,proyector:renderProjectorControl,resultados:renderHistory,resultado:renderResult,ajustes:renderSettings,asistencia:renderAttendance,lista:renderAttScan,'reporte-asistencia':renderAttReport};
+ const R={'':renderHome,clases:renderClasses,clase:renderClass,tarjetas:renderCardsScreen,cuestionarios:renderQuizzes,cuestionario:renderQuiz,pregunta:renderEditor,evaluar:renderSetup,escanear:renderScan,proyector:renderProjectorControl,resultados:renderHistory,resultado:renderResult,ajustes:renderSettings,asistencia:renderAttendance,lista:renderAttScan,'reporte-asistencia':renderAttReport,termometro:renderMood,clima:renderMoodScan,'historial-clima':renderMoodHistory};
  (R[screen]||renderHome)();
  window.scrollTo(0,0);
 }
@@ -1903,6 +1963,7 @@ function renderHome(){
   <button class="tile" data-go="#/resultados">${ic('chart')}<b>Resultados</b></button>
   <button class="tile" data-go="#/proyector">${ic('proj')}<b>Proyector</b></button>
   <button class="tile wide green" data-go="#/asistencia"><div class="ibox green">${ic('check')}</div><div class="grow"><b>Asistencia</b><span>Pasa lista escaneando las tarjetas</span></div>${ic('right','chev')}</button>
+  <button class="tile wide warm" data-go="#/termometro"><div class="ibox warm">${ic('thermo')}</div><div class="grow"><b>Termómetro emocional</b><span>¿Cómo llega la clase hoy?</span></div>${ic('right','chev')}</button>
  </div>`;
 }
 
@@ -2136,8 +2197,8 @@ function processImageData(imageData,w,h,ctx,fromPhoto=false){
 }
 async function startCamera(){
  if(!detector&&!initDetector()){$('scanStatus').textContent=libMsg;return}
- const att=screen==='lista';
- if(att){if(!attCur()?.students.length){toast('La clase no tiene estudiantes.');return}}else{const s=cur();if(!s||!s.questions.length||!s.students.length){toast('La evaluación necesita estudiantes y preguntas.');return}}
+ const att=screen==='lista',mood=screen==='clima';
+ if(att||mood){if(!(att?attCur():moodCur())?.students.length){toast('La clase no tiene estudiantes.');return}}else{const s=cur();if(!s||!s.questions.length||!s.students.length){toast('La evaluación necesita estudiantes y preguntas.');return}}
  stopCamera();
  try{
   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
@@ -2154,11 +2215,11 @@ async function startCamera(){
    loopId=requestAnimationFrame(tick);
    if(busy||ts-lastFrame<(Number($('scanSpeed')?.value)||220)||v.readyState<2||document.hidden)return;
    lastFrame=ts;busy=true;
-   try{scanCtx.drawImage(v,0,0,scanCanvas.width,scanCanvas.height);(att?processAttendance:processImageData)(scanCtx.getImageData(0,0,scanCanvas.width,scanCanvas.height),o.width,o.height,ctx)}
+   try{scanCtx.drawImage(v,0,0,scanCanvas.width,scanCanvas.height);(att?processAttendance:mood?processMood:processImageData)(scanCtx.getImageData(0,0,scanCanvas.width,scanCanvas.height),o.width,o.height,ctx)}
    finally{busy=false}
   };
   loopId=requestAnimationFrame(tick);
-  $('scanStatus').textContent=att?'Cámara activa. Pide que levanten sus tarjetas.':'Cámara activa. Apunta a las tarjetas.';
+  $('scanStatus').textContent=att||mood?'Cámara activa. Pide que levanten sus tarjetas.':'Cámara activa. Apunta a las tarjetas.';
  }catch(e){$('scanStatus').textContent='No se pudo abrir la cámara: '+e.message+'. Abre la app en una dirección HTTPS y concede permiso.'}
 }
 function stopCamera(){tracking.clear();$('torchBtn')?.classList.add('hide');if(loopId)cancelAnimationFrame(loopId);loopId=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if($('video'))$('video').srcObject=null;$('cam')?.classList.remove('live')}
@@ -2184,6 +2245,7 @@ function podiumHTML(sess){
  ${ranked.length?`<div class="pgrid" style="grid-template-columns:repeat(${Math.max(order.length,1)},minmax(0,1fr))">${order.map(i=>{const p=ranked[i];return `<div class="pp p${i+1}">${CROWN(crowns[i])}<div class="ani">${animals[i]}</div><div class="base">${i+1}.º</div><div class="name">${safe(p.name)}</div><div class="pts"><i>✓</i>${p.hits} / ${total}</div></div>`}).join('')}</div>`:'<div class="pempty">Primero registra estudiantes y preguntas.</div>'}
  <div class="pfoot"><span class="done"><i>✓</i>¡Evaluación completada!</span><button id="endProjection">${ic('play')}Finalizar proyección</button></div></div>`}
 function renderProjection(){
+ const mv=disp.on?disp.sess?.mood:moodView();if(mv){projKey=null;moodSounds(mv);$('projectionHost').innerHTML=moodProjectionHTML(mv);return}
  const s=disp.on?disp.sess:cur(),host=$('projectionHost');
  if(disp.on&&!s){projKey=null;host.innerHTML=displayWaitHTML();return}
  projectorSounds(s);
@@ -2203,7 +2265,7 @@ function leaveFullscreen(){try{if(fsEl())(document.exitFullscreen||document.webk
 function updateFsBtn(){$('fsBtn').classList.toggle('hide',!fsSupported()||!!fsEl()||$('projectionShell').classList.contains('hide'))}
 document.addEventListener('fullscreenchange',updateFsBtn);document.addEventListener('webkitfullscreenchange',updateFsBtn);
 $('fsBtn').onclick=enterFullscreen;
-function exitProjector(){leaveFullscreen();if(disp.on){stopDisplay();go('#/');return}if(window.opener){window.close()}else{curHash='#/proyector';try{history.replaceState(null,'',location.pathname+location.search+'#/proyector')}catch(e){}setProjectionMode(false);route()}}
+function exitProjector(){leaveFullscreen();if(disp.on){stopDisplay();go('#/');return}if(window.opener){window.close()}else{const back=S.projView?.t==='mood'?'#/clima/'+S.projView.id:'#/proyector';curHash=back;try{history.replaceState(null,'',location.pathname+location.search+back)}catch(e){}setProjectionMode(false);route()}}
 $('exitProjector').onclick=exitProjector;
 function setPodium(show){const s=cur();if(!s)return;s.showPodium=show;save();renderProjection()}
 function renderProjectorControl(){
@@ -2404,6 +2466,140 @@ function renderAttReport(){
   download(('cuquiz_'+{es:'asistencia',en:'attendance',pt:'presenca'}[LANG]+'_'+name).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_').slice(0,60)+'.csv','﻿'+out.map(r=>r.map(esc).join(';')).join('\r\n'),'text/csv;charset=utf-8');toast('Archivo para Excel descargado')});
 }
 
+/* ===== Termómetro emocional ===== */
+const MOOD_K=['A','B','C','D'],MOOD_CONFIRM=3;
+const MOODS={A:{l:'Feliz',c:'#FBBF24',d:'#D97706'},B:{l:'Normal',c:'#FB923C',d:'#EA580C'},C:{l:'Cansado',c:'#A78BFA',d:'#7C3AED'},D:{l:'Triste',c:'#60A5FA',d:'#2563EB'}};
+const FACE={
+ A:'<path d="M27 44q8-9 16 0M57 44q8-9 16 0"/><path d="M28 58h44q-3 22-22 22t-22-22z" fill="#3b2410"/><circle cx="24" cy="60" r="6" fill="#f97316" stroke="none" opacity=".35"/><circle cx="76" cy="60" r="6" fill="#f97316" stroke="none" opacity=".35"/>',
+ B:'<circle cx="35" cy="42" r="4.5" fill="#3b2410" stroke="none"/><circle cx="65" cy="42" r="4.5" fill="#3b2410" stroke="none"/><path d="M33 63q17 9 34 0"/>',
+ C:'<path d="M26 44q9 6 18 0M56 44q9 6 18 0"/><path d="M38 68q6-4 12 0t12 0"/><path d="M72 13h11l-11 11h11" stroke-width="3.5"/>',
+ D:'<circle cx="36" cy="46" r="4.5" fill="#3b2410" stroke="none"/><circle cx="64" cy="46" r="4.5" fill="#3b2410" stroke="none"/><path d="M26 36l13-6M74 36l-13-6"/><path d="M34 72q16-14 32 0"/><path d="M71 54q5 9 0 12q-5-3 0-12z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="2"/>'
+};
+const face=(k,cls='')=>`<svg class="face ${cls}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="${MOODS[k].c}"/><circle cx="50" cy="50" r="44.5" fill="none" stroke="#00000018" stroke-width="3"/><g fill="none" stroke="#3b2410" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${FACE[k]}</g></svg>`;
+let moodId=null;
+const moodCur=()=>S.moods.find(m=>m.id===moodId);
+function moodCount(m){const r={A:0,B:0,C:0,D:0};Object.values(m.votes||{}).forEach(v=>{if(r[v]!=null)r[v]++});return r}
+const moodN=m=>Object.keys(m.votes||{}).length;
+const moodTop=r=>{let b=null;MOOD_K.forEach(k=>{if(r[k]&&(!b||r[k]>r[b]))b=k});return b};
+function newMood(c){const m={id:uid(),classId:c.id,className:c.name,date:todayKey(),createdAt:Date.now(),students:c.students.map(s=>({name:s.name,card:s.card})).sort((x,y)=>x.card-y.card),votes:{},shown:false};S.moods.push(m);return m}
+const moodLite=m=>({id:m.id,className:m.className,date:m.date,total:m.students.length,r:moodCount(m),n:moodN(m),shown:!!m.shown});
+function moodView(){const v=S.projView;if(v?.t!=='mood')return null;const m=S.moods.find(x=>x.id===v.id);return m?moodLite(m):null}
+function moodMsg(r,n){if(!n)return'';if(r.D/n>=.25)return'Gracias por compartir cómo te sientes. Hoy nos cuidamos entre todos.';if(r.C/n>=.35)return'Hay cansancio en la clase: una pausa activa nos vendría bien.';if((r.A+r.B)/n>=.6)return'¡La clase llega con buena energía!';return'Gracias por compartir cómo te sientes.'}
+const moodBar=(r,labels=false)=>`<div class="mbar">${MOOD_K.some(k=>r[k])?MOOD_K.map(k=>r[k]?`<i style="flex:${r[k]};background:${MOODS[k].c}" title="${MOODS[k].l}">${labels?r[k]:''}</i>`:'').join(''):''}</div>`;
+const moodKey=()=>`<div class="mkey">${MOOD_K.map(k=>`<span><i style="background:${MOODS[k].c}"></i>${MOODS[k].l}</span>`).join('')}</div>`;
+let moodSnd=null;
+function moodSounds(v){const prev=moodSnd;moodSnd={id:v.id,shown:v.shown};if(prev&&prev.id===v.id&&v.shown&&!prev.shown)play('reveal')}
+function moodProjectionHTML(m){
+ const show=m.shown&&m.n>0,max=Math.max(1,...MOOD_K.map(k=>m.r[k]));
+ return `<div class="pstage mstage"><div class="ptop">${logoH()}<span class="divider"></span><span class="live-pill warm"><i></i>TERMÓMETRO EMOCIONAL</span><span class="qbadge">${ic('users')}${safe(m.className)}</span></div>
+ <h1 class="mq">¿Cómo te sientes hoy?</h1>
+ <div class="mgrid ${show?'show':''}">${MOOD_K.map(k=>`<div class="mcol"><div class="mface">${face(k)}<b class="mletter" style="background:${MOODS[k].d}">${k}</b></div><div class="mlabel">${MOODS[k].l}</div>${show?`<div class="mmeter"><div style="height:${100*m.r[k]/max}%;background:${MOODS[k].c};${m.r[k]?'min-height:6%':''}"></div></div><div class="mnum"><b>${m.r[k]}</b><small>${Math.round(100*m.r[k]/m.n)} %</small></div>`:''}</div>`).join('')}</div>
+ <div class="pbottom"><div class="left"><div class="pbar warm"><div style="width:${m.total?Math.min(100,100*m.n/m.total):0}%"></div></div><div class="pcap">${ic('info')}${show?safe(moodMsg(m.r,m.n)):'Levanta tu tarjeta con la letra de cómo te sientes hacia arriba. Nadie verá tu nombre.'}</div></div><div class="pcount">${ic('users')}${m.n} de ${m.total} respondieron</div></div></div>`}
+
+function renderMood(){
+ let cid=S.last.moodClassId;if(!getClass(cid))cid=S.classes[0]?.id;
+ const draw=()=>{const c=getClass(cid),today=c&&S.moods.find(m=>m.classId===c.id&&m.date===todayKey());
+  const recent=S.moods.slice().sort((a,b)=>b.createdAt-a.createdAt).slice(0,8);
+  $('app').innerHTML=`${topbar('Termómetro emocional')}
+  <div class="hero warm">${ic('thermo')}<h2>¿Cómo llegamos hoy?</h2><p>Cada estudiante levanta su tarjeta con la letra de cómo se siente. La clase ve el resultado sin nombres.</p>
+   <div class="mlegend-h">${MOOD_K.map(k=>`<div>${face(k)}<b>${k}</b><span>${MOODS[k].l}</span></div>`).join('')}</div></div>
+  <h2 class="sec">Elige la clase</h2><div class="stack">${S.classes.length?S.classes.map(x=>`<button class="pick warm ${x.id===cid?'on':''}" data-c="${x.id}"><div class="radio"></div><div class="grow"><b style="color:var(--ink)">${safe(x.name)}</b><div class="muted small">${x.students.length} estudiante${x.students.length===1?'':'s'}</div></div>${ic('users')}</button>`).join(''):`<div class="card empty">No tienes clases todavía.<div style="margin-top:12px"><button class="btn light sm" data-go="#/clases">Crear una clase</button></div></div>`}</div>
+  ${c&&!c.students.length?`<p class="msg">La clase «${safe(c.name)}» no tiene estudiantes. <a href="#/clase/${c.id}">Agrégalos aquí</a>.</p>`:''}
+  <button class="btn warm block" id="moodGo" style="margin-top:22px" ${c&&c.students.length?'':'disabled'}>${ic('scan')} ${today?'Continuar el termómetro de hoy':'Empezar el termómetro de hoy'}</button>
+  ${c?`<button class="btn outline block" style="margin-top:10px" data-go="#/historial-clima/${c.id}">${ic('chart')} Historial de la clase</button>`:''}
+  <h2 class="sec">Recientes</h2><div class="stack">${recent.length?recent.map(m=>{const r=moodCount(m),top=moodTop(r);return `<button class="litem" data-go="#/clima/${m.id}"><div class="ibox warm">${top?face(top,'mface-s'):ic('thermo')}</div><div class="grow"><div class="tt">${safe(m.className)}</div><div class="ss">${safe(attDate(m.date))}</div>${moodBar(r)}</div><span class="chip warm">${moodN(m)}/${m.students.length}</span>${ic('right','chev')}</button>`}).join(''):`<div class="empty"><div class="ibox lg warm">${ic('thermo')}</div>Aquí aparecerán los termómetros que hagas.</div>`}</div>`;
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cid=b.dataset.c;S.last.moodClassId=cid;save();draw()});
+  $('moodGo').onclick=()=>{const cc=getClass(cid);if(!cc)return;const m=S.moods.find(x=>x.classId===cc.id&&x.date===todayKey())||newMood(cc);S.last.moodClassId=cc.id;if(save())go('#/clima/'+m.id)}};
+ draw();
+}
+
+function renderMoodScan(){
+ const m=S.moods.find(x=>x.id===params[0]);if(!m){go('#/termometro');return}
+ moodId=m.id;S.projView={t:'mood',id:m.id};save();
+ $('app').innerHTML=`${topbar('Termómetro emocional','#/termometro',m.className+' · '+attDate(m.date),`<div class="tb-actions"><span class="chip green ${remote.status==='on'?'':'hide'}" id="remoteDot">● Conectado</span><button class="btn light sm" id="moodMenu">${ic('more')} Opciones</button></div>`)}
+ <div class="scan-grid"><div>
+  <div class="camera" id="cam"><div class="hint" id="cameraHint">● Escaneo listo</div><div class="frame"></div><button class="torch hide" id="torchBtn" aria-label="Linterna" title="Linterna"><svg class="i" viewBox="0 0 24 24"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12zM6 6h12M12 12v2"/></svg></button><video id="video" playsinline autoplay muted></video><canvas id="overlay"></canvas></div>
+  <div class="camctl"><button class="btn warm" id="startCamera">${ic('camera')} Iniciar cámara</button><button class="btn outline" id="stopCamera">${ic('stop')} Detener</button><button class="btn outline" id="switchCamera">${ic('flip')} Cambiar</button></div>
+  <div id="scanStatus" class="msg">${detector?'La letra que queda arriba es cómo se siente cada estudiante. En la cámara solo aparece el número de tarjeta, nunca la respuesta.':safe(libMsg)}</div>
+  <div class="card mlegend" style="margin-top:12px">${MOOD_K.map(k=>`<div>${face(k)}<span><b>${k}</b> ${MOODS[k].l}</span></div>`).join('')}</div>
+ </div><div class="stack">
+  <div class="card"><div class="card-h"><div class="ibox warm">${ic('thermo')}</div><h3 class="grow">Clima de la clase</h3><span class="chip warm" id="moodN"></span></div><div id="moodSum"></div></div>
+  <div class="card"><div class="card-h"><div class="ibox warm">${ic('proj')}</div><h3 class="grow">Proyector</h3></div>
+   <div class="preview-frame"><div class="scaler" id="pvScale"></div></div>
+   <button class="btn warm block" id="moodShow" style="margin-top:12px"></button>
+   <div class="row" style="display:grid;grid-template-columns:${isPhone()?'1fr':'1fr 1fr'};margin-top:10px"><button class="btn outline ${isPhone()?'hide':''}" id="openProjector">${ic('ext')} Abrir ventana</button><button class="btn light" id="previewProjector">${ic('eye')} Pantalla completa aquí</button></div>
+   <p class="muted small" id="projectorStatus" style="margin:10px 0 0">Mientras escaneas, el proyector solo muestra cuántos respondieron. El resultado aparece cuando tú lo muestras.</p></div>
+  <div id="remoteWrap"></div>
+  <details class="card mpriv"><summary>${ic('eye')}<span class="grow">Ver respuestas por estudiante</span><span class="chip gray">Solo tú</span></summary><p class="muted small" style="margin:10px 0 12px">Solo se ve en esta pantalla y nunca se proyecta. Úsalo para acercarte con cuidado a quien lo necesite.</p><div class="live" id="moodList"></div></details>
+  <button class="btn warm block" id="moodDone">${ic('check')} Terminar</button>
+ </div></div>`;
+ fitPreview($('app'));remoteUI();if(remote.pending)remoteConnect(remote.pending);
+ $('startCamera').onclick=startCamera;$('stopCamera').onclick=stopCamera;$('switchCamera').onclick=()=>{facing=facing==='environment'?'user':'environment';startCamera()};
+ $('moodShow').onclick=()=>{m.shown=!m.shown;save();drawMood()};
+ $('openProjector').onclick=()=>{projectorWin=window.open(location.href.split('#')[0]+'#projector','cuquizProyector');$('projectorStatus').textContent=projectorWin?'Ventana abierta: muévela al proyector y pulsa F11.':'El navegador bloqueó la ventana. Permite las ventanas emergentes.'};
+ $('previewProjector').onclick=()=>{enterFullscreen();go('#projector')};
+ $('moodDone').onclick=()=>{stopCamera();toast(`Termómetro guardado: ${moodN(m)} de ${m.students.length} respondieron`);go('#/historial-clima/'+m.classId)};
+ $('moodMenu').onclick=async()=>{const v=await sheet(m.className,[{label:'Volver a empezar',icon:'refresh',v:'reset'},{label:'Historial de la clase',icon:'chart',v:'hist'},{label:'Eliminar este termómetro',icon:'trash',v:'del',red:true}]);
+  if(v==='reset'){if(!await ask('¿Volver a empezar?','Se borrarán las respuestas de hoy para escanear de nuevo.','Borrar respuestas',true))return;m.votes={};m.shown=false;tracking.clear();save();drawMood()}
+  if(v==='hist'){stopCamera();go('#/historial-clima/'+m.classId)}
+  if(v==='del'){if(!await ask('¿Eliminar termómetro?','Se borrará el termómetro de este día. No se puede deshacer.','Eliminar',true))return;stopCamera();S.moods=S.moods.filter(x=>x.id!==m.id);S.projView=null;save();go('#/termometro')}};
+ drawMood();
+ const h=e=>{if(e.data?.type==='refresh'&&screen==='clima'&&!moodBusy)drawMood()};projectorChannel?.addEventListener('message',h);
+ cleanup=()=>{stopCamera();moodId=null;projectorChannel?.removeEventListener('message',h)};
+}
+let moodBusy=false;
+function drawMood(){
+ const m=moodCur();if(!m||!$('moodSum'))return;const r=moodCount(m),n=moodN(m),tot=m.students.length;
+ $('moodN').textContent=`${n}/${tot}`;
+ $('moodSum').innerHTML=MOOD_K.map(k=>`<div class="mrow"><div class="mf">${face(k)}</div><div><div class="ml"><i style="background:${MOODS[k].d}">${k}</i>${MOODS[k].l}</div><div class="mt"><div style="width:${n?100*r[k]/n:0}%;background:${MOODS[k].c}"></div></div></div><div class="mc">${r[k]}<small>${n?Math.round(100*r[k]/n):0} %</small></div></div>`).join('')
+  +(r.D?`<p class="mhint">Hoy hay ${r.D} con ánimo triste. Si puedes, acércate a conversar en privado.</p>`:'')
+  +(n?'':`<p class="muted small" style="margin:8px 0 0">Todavía no hay respuestas. Activa la cámara y pide que levanten sus tarjetas.</p>`);
+ $('pvScale').innerHTML=moodProjectionHTML(moodLite(m));
+ $('moodShow').innerHTML=`${ic('eye')} ${m.shown?'Ocultar resultado':'Mostrar resultado en el proyector'}`;$('moodShow').className='btn block '+(m.shown?'outline':'warm');
+ $('moodList').innerHTML=m.students.map(st=>{const v=m.votes[st.card];return `<div class="lrow"><span class="n"><small>#${st.card+1}</small>${safe(st.name)}</span>${v?`<span class="mpill">${face(v,'mface-s')}${MOODS[v].l}</span><button class="unlock" data-mclr="${st.card}">Borrar</button>`:'<span class="muted small">Pendiente</span>'}</div>`}).join('');
+ document.querySelectorAll('[data-mclr]').forEach(b=>b.onclick=()=>{const card=+b.dataset.mclr;delete m.votes[card];tracking.delete(card);moodBusy=true;save();moodBusy=false;drawMood()});
+}
+function processMood(imageData,w,h,ctx){
+ if(!detector)return;const m=moodCur();if(!m)return;
+ let markers=[];enhanceContrast(imageData);
+ try{markers=detector.detect(imageData)}catch(e){$('scanStatus').textContent='Error detectando patrones: '+e.message;return}
+ ctx.clearRect(0,0,w,h);ctx.lineWidth=Math.max(3,w/300);ctx.font=`bold ${Math.max(14,Math.round(w/48))}px system-ui`;
+ const cards=new Set(m.students.map(x=>x.card)),seen=new Set(),fresh=[];
+ for(const mk of markers){
+  if(!Number.isInteger(mk.id)||!cards.has(mk.id)||seen.has(mk.id))continue;seen.add(mk.id);
+  const cand=answerFromCorners(mk.corners),prev=tracking.get(mk.id);
+  const streak=prev&&prev.answer===cand&&prev.lastRun>=scanRuns-2?prev.streak+1:1;tracking.set(mk.id,{answer:cand,streak,lastRun:scanRuns});
+  if(!m.votes[mk.id]&&streak>=MOOD_CONFIRM&&MOODS[cand]){m.votes[mk.id]=cand;fresh.push(mk.id)}
+  const done=!!m.votes[mk.id];
+  ctx.strokeStyle=done?'#31e78b':'#facc15';ctx.beginPath();mk.corners.forEach((p,j)=>j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();
+  const x=Math.max(2,Math.min(w-80,Math.min(...mk.corners.map(p=>p.x)))),y=Math.max(23,Math.min(...mk.corners.map(p=>p.y))-7),label=`#${mk.id+1} ${done?'✓':'…'}`;
+  ctx.fillStyle='#10263c';ctx.fillRect(x,y-22,Math.max(60,ctx.measureText(label).width+14),27);ctx.fillStyle=done?'#45f2a4':'#facc15';ctx.fillText(label,x+5,y-3);
+ }
+ const n=moodN(m),tot=m.students.length;
+ if(fresh.length){moodBusy=true;save();moodBusy=false;drawMood();if(n>=tot){play('done');buzz([60,80,60])}else{play('tick');buzz(35)}}
+ $('cameraHint').textContent=`● ${seen.size} en cámara · ${n}/${tot} respondieron`;
+ $('scanStatus').textContent=`En cámara: ${seen.size}. Respondieron: ${n} de ${tot}. Verde = registrada; amarillo = confirmando.`;
+ scanRuns++;
+}
+
+function renderMoodHistory(){
+ const cid=params[0],c=getClass(cid),list=S.moods.filter(m=>m.classId===cid).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.createdAt-b.createdAt);
+ const name=c?.name||list[0]?.className;if(!name){go('#/termometro');return}
+ const tot={A:0,B:0,C:0,D:0};let n=0,part=0,partN=0;list.forEach(m=>{const r=moodCount(m),k=moodN(m);MOOD_K.forEach(x=>tot[x]+=r[x]);n+=k;if(m.students.length){part+=k/m.students.length;partN++}});
+ const top=moodTop(tot);
+ $('app').innerHTML=`${topbar('Historial del termómetro','#/termometro',name)}
+ ${list.length?`<div class="kpis"><div class="kpi w"><b>${list.length}</b><span>Días registrados</span></div><div class="kpi"><b>${fmt(partN?100*part/partN:0)} %</b><span>Participación</span></div><div class="kpi g"><b>${fmt(n?100*(tot.A+tot.B)/n:0)} %</b><span>Feliz o normal</span></div><div class="kpi w"><b>${top?face(top,'mface-s'):'—'}</b><span>${top?MOODS[top].l:'Sin datos'}</span></div></div>
+ <div class="card" style="margin-top:16px"><div class="card-h"><div class="ibox warm">${ic('thermo')}</div><h3 class="grow">Clima general</h3></div>${moodKey()}${moodBar(tot,true)}${n?'':'<p class="muted small" style="margin:12px 0 0">Todavía no hay respuestas.</p>'}</div>
+ <div class="card" style="margin-top:16px"><div class="card-h"><div class="ibox warm">${ic('cal')}</div><h3 class="grow">Día a día</h3><button class="btn light sm" id="moodCsv">${ic('download')} Excel (CSV)</button></div>
+  ${moodKey()}<div>${list.slice().reverse().map(m=>{const r=moodCount(m);return `<button class="mday" data-go="#/clima/${m.id}"><span class="d">${safe(attDateShort(m.date))}</span>${moodBar(r,true)}<span class="n">${moodN(m)}/${m.students.length}</span></button>`}).join('')}</div>
+  <p class="muted small" style="margin:12px 0 0">Los datos son anónimos en el proyector. Ver la tendencia ayuda a planificar pausas, juegos o conversaciones.</p></div>`
+ :`<div class="card empty"><div class="ibox lg warm">${ic('thermo')}</div>Esta clase todavía no tiene termómetros.<div style="margin-top:14px"><button class="btn warm sm" data-go="#/termometro">Hacer el termómetro</button></div></div>`}`;
+ $('moodCsv')&&($('moodCsv').onclick=()=>{
+  const out=[[t('Fecha'),...MOOD_K.map(k=>t(MOODS[k].l)),t('Respondieron'),t('Estudiantes')],...list.map(m=>{const r=moodCount(m);return[m.date,...MOOD_K.map(k=>r[k]),moodN(m),m.students.length]})];
+  const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  download(('cuquiz_'+{es:'termometro',en:'mood',pt:'termometro'}[LANG]+'_'+name).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_').slice(0,60)+'.csv','﻿'+out.map(r=>r.map(esc).join(';')).join('\r\n'),'text/csv;charset=utf-8');toast('Archivo para Excel descargado')});
+}
+
 let installEvt=null;
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -2476,7 +2672,7 @@ function lib(src){return libs[src]??=new Promise((res,rej)=>{const s=document.cr
 const loadPeer=()=>window.Peer?Promise.resolve():lib('../vendor/peerjs.min.js');
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>CODE_ABC[b%CODE_ABC.length]).join('');
 const TV='<svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
-function remotePayload(){const s=cur();if(!s)return{none:true};const key=s.id+':'+s.active;const out={...s,_key:key};if(remote.liveKey!==key){const q=getQuiz(s.quizId)?.questions?.[s.active];out._live=q&&q.text===s.questions[s.active]?.text?{i:s.active,image:q.image||'',optImages:q.optImages||[]}:{i:s.active};remote.liveKey=key}return out}
+function remotePayload(){const mv=moodView();if(mv)return{mood:mv,_key:'mood:'+mv.id};const s=cur();if(!s)return{none:true};const key=s.id+':'+s.active;const out={...s,_key:key};if(remote.liveKey!==key){const q=getQuiz(s.quizId)?.questions?.[s.active];out._live=q&&q.text===s.questions[s.active]?.text?{i:s.active,image:q.image||'',optImages:q.optImages||[]}:{i:s.active};remote.liveKey=key}return out}
 function sendRemote(now){clearTimeout(remote.timer);const go_=()=>{try{if(remote.conn?.open)remote.conn.send({t:'state',s:remotePayload(),lang:LANG})}catch(e){}};if(now)go_();else remote.timer=setTimeout(go_,120)}
 function setRemote(status,msg=''){remote.status=status;remote.msg=msg;remoteUI()}
 async function remoteConnect(code){
