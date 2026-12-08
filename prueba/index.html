@@ -828,16 +828,21 @@ body.print-parent .pr-sign+.pr-foot{margin-top:auto}
 .wh-chip:hover{box-shadow:inset 0 0 0 1.5px #c4b5fd}
 .wh-chip.out{background:#f1f5f9;color:#64748b;text-decoration:line-through;text-decoration-color:#94a3b880}
 .wh-chip.out svg.i{color:#7C3AED}
-.wh-x{display:none}
-.wh.big{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 30% 20%,#312e81 0%,#1e1b4b 55%,#0f0a2e 100%);padding:3vh 3vw;display:flex;flex-direction:column;overflow:hidden}
+.wh-head{display:none}
+.wh.big{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 28% 22%,#1e4fd8 0%,#123a9c 38%,#0d2a6b 70%,#0a1f52 100%);padding:3vh 3vw;display:flex;flex-direction:column;overflow:hidden}
 .wh.big>.topbar,.wh.big .wh-lists,.wh.big .wh-side .wh-opt{display:none}
 .wh.big .wh-stage{flex:1;grid-template-columns:auto minmax(0,1fr);gap:4vw;min-height:0}
 .wh.big .wh-wheel{width:min(88vh,56vw);max-width:none}
-.wh.big .wh-win{background:#ffffff14;border-color:#ffffff26;box-shadow:none;min-height:30vh}
-.wh.big .wh-win .lb,.wh.big .wh-win .full{color:#c7d2fe}
+.wh.big .wh-hub{font-size:calc(min(88vh,56vw)*.042)}
+.wh.big .wh-win{background:#ffffff17;border-color:#ffffff30;box-shadow:none;min-height:30vh;backdrop-filter:blur(4px)}
+.wh.big .wh-win .lb,.wh.big .wh-win .full{color:#cfe0ff}
 .wh.big .wh-win .nm{font-size:min(9vw,12vh);color:#fff!important;text-shadow:0 4px 24px #0006}
-.wh.big .wh-ptr{border-top-color:#fff}.wh.big .wh-ptr:after{background:#1e1b4b}
-.wh.big .wh-x{display:flex;position:absolute;top:2vh;right:2vw;z-index:3}
+.wh.big .wh-ptr{border-top-color:#fff}.wh.big .wh-ptr:after{background:#0d2a6b}
+.wh.big .wh-head{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:10px}
+.wh-logo{justify-self:center;display:inline-flex;align-items:center;background:#fff;border-radius:999px;padding:7px 16px;box-shadow:0 6px 18px #0003}
+.wh-logo-svg{height:clamp(22px,3.6vh,34px);width:auto;display:block}
+.wh.big .wh-x{width:48px;height:48px;justify-self:end;background:#fff;color:var(--blue);border-radius:14px}
+.wh.big .wh-side{justify-content:center;gap:2.2vh;max-width:620px;width:100%;justify-self:center}
 .wh.big .wh-side .btn.outline{background:#ffffff1c;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff40}
 @media (max-width:760px){.wh-stage{grid-template-columns:1fr}.wh-wheel{max-width:440px}}
 @media (max-width:760px) and (orientation:portrait){.wh.big .wh-stage{grid-template-columns:1fr;align-content:center}.wh.big .wh-wheel{width:min(90vw,58vh)}.wh.big .wh-win{min-height:0}}
@@ -3279,10 +3284,10 @@ function drawWheel(cv,items,rot){
  items.forEach((it,i)=>{const a0=-Math.PI/2+rot+i*seg;
   g.beginPath();g.moveTo(R,R);g.arc(R,R,r,a0,a0+seg);g.closePath();g.fillStyle=it.color;g.fill();
   if(n>1){g.strokeStyle='#ffffffcc';g.lineWidth=Math.max(1,W*.004);g.stroke()}
-  g.save();g.translate(R,R);g.rotate(a0+seg/2);g.textAlign='right';g.textBaseline='middle';
+  g.save();g.translate(R,R);g.rotate(a0+seg/2);g.textAlign='center';g.textBaseline='middle';
   g.fillStyle=it.color==='#EAB308'||it.color==='#F59E0B'?'#1e1b4b':'#fff';g.font=`800 ${fs}px ${font}`;
-  const max=r*.66;let t=it.label;while(t.length>2&&g.measureText(t).width>max)t=t.slice(0,-1);if(t!==it.label)t=t.slice(0,-1)+'…';
-  g.shadowColor='#0003';g.shadowBlur=W*.006;g.fillText(t,r*.93,0);g.restore()});
+  const hub=r*.27,max=Math.min(r*.62,n>2?1e9:r*.62);let t=it.label;while(t.length>2&&g.measureText(t).width>max)t=t.slice(0,-1);if(t!==it.label)t=t.slice(0,-1)+'…';
+  g.shadowColor='#0003';g.shadowBlur=W*.006;g.fillText(t,n===1?0:(hub+r*.95)/2,n===1?-r*.5:0);g.restore()});
  g.beginPath();g.arc(R,R,r,0,Math.PI*2);g.lineWidth=W*.018;g.strokeStyle='#fff';g.stroke();
  const dots=Math.max(12,Math.min(36,n*2));for(let i=0;i<dots;i++){const a=i/dots*Math.PI*2;g.beginPath();g.arc(R+Math.cos(a)*(R*.968),R+Math.sin(a)*(R*.968),W*.006,0,Math.PI*2);g.fillStyle=i%2?'#fde68a':'#fff';g.fill()}
 }
@@ -3295,9 +3300,8 @@ function renderWheel(){
  if(prefs.wheelAuto===undefined)prefs.wheelAuto=true;
  let spinning=false,winner=null,big=false,raf=0;
  $('app').innerHTML=`<div class="wh" id="wh">${topbar('Ruleta','#/clase/'+c.id,c.name,`<button class="btn sm light" id="whBig">${ic('proj')} Proyectar</button>`)}
- <button class="iconbtn wh-x" id="whClose" aria-label="Cerrar">${ic('x')}</button>
- <div class="wh-stage"><div class="wh-wheel"><div class="wh-ptr"></div><canvas id="whCv" role="img" aria-label="Ruleta"></canvas><button class="wh-hub" id="whHub">GIRAR</button></div>
- <div class="wh-side"><div class="wh-win" id="whWin"></div><button class="btn block wh-go" id="whGo">${ic('wheel')} Girar la ruleta</button><div class="wh-row" id="whAct"></div>
+  <div class="wh-stage"><div class="wh-wheel"><div class="wh-ptr"></div><canvas id="whCv" role="img" aria-label="Ruleta"></canvas><button class="wh-hub" id="whHub">GIRAR</button></div>
+ <div class="wh-side"><div class="wh-head"><span></span><span class="wh-logo">${logoH('wh-logo-svg')}</span><button class="iconbtn wh-x" id="whClose" aria-label="Cerrar">${ic('x')}</button></div><div class="wh-win" id="whWin"></div><button class="btn block wh-go" id="whGo">${ic('wheel')} Girar la ruleta</button><div class="wh-row" id="whAct"></div>
  <div class="card wh-opt" style="padding:14px 16px"><div class="setrow" style="padding:0"><div class="grow"><b style="color:var(--ink)">Quitar al elegido</b><div class="muted small">Sale de la ruleta después de cada giro para que participen todos.</div></div><button class="switch ${prefs.wheelAuto?'on':''}" id="whAuto" role="switch" aria-checked="${!!prefs.wheelAuto}" aria-label="Quitar al elegido"></button></div></div></div></div>
  <div class="wh-lists" id="whLists"></div></div>`;
  const cv=$('whCv');
