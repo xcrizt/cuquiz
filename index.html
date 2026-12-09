@@ -930,6 +930,28 @@ details.pn-topic[open] summary{margin-bottom:8px}
 .savebar{position:sticky;bottom:0;z-index:5;margin:18px -4px 0;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#f6f8fc00,#f6f8fc 30%)}
 .litem>.grow{min-width:0}.litem>.chip{flex:none}
 @media(max-width:520px){.litem{gap:10px;padding:12px}.litem>.ibox{width:40px;height:40px;flex:none}.litem>.chip{font-size:12px;padding:4px 8px}.litem .tt{overflow-wrap:normal;word-break:normal}}
+
+/* v3: computadora (barra lateral) */
+#bnav .sblogo,#bnav button[data-go="#/ajustes"]{display:none}
+.homegrid{display:block}
+@media(min-width:1024px){
+ #bnav{left:0;top:0;bottom:0;transform:none;width:232px;max-width:none;display:flex;flex-direction:column;gap:4px;padding:22px 14px;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;background:#fff}
+ #bnav .sblogo{display:block;padding:4px 10px 22px}#bnav .sblogo .logo-h{height:40px;width:auto}
+ #bnav button{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:15px;color:#475569;border-radius:14px}
+ #bnav button:hover{background:#f2f6fd}
+ #bnav button.on{background:#eaf1ff;color:var(--blue)}#bnav button.on span{background:none;color:var(--blue);padding:0}
+ #bnav button[data-go="#/ajustes"]{display:flex;margin-top:auto}
+ body.has-bnav{padding-left:232px}
+ body.has-bnav #app{padding-bottom:60px;max-width:1000px}
+ body.has-bnav #app.wide{max-width:1240px}
+ body.has-bnav .brandbar .logo-h{visibility:hidden}
+ body.has-bnav .brandbar{margin-bottom:14px}body.has-bnav .brandbar .iconbtn{display:none}
+ .homegrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}
+ .homegrid .hcol>.sec:first-child{margin-top:0}
+ .homegrid .acts6{grid-template-columns:repeat(3,1fr)}
+ .homegrid .act{min-height:124px}
+}
+@media(min-width:1024px){body.has-bnav .brandbar{display:none}body.has-bnav .hello{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -2336,10 +2358,10 @@ function route(){
 
 
 /* ===== v3: navegación inferior y clase de hoy ===== */
-const NAV=[['','home','Inicio'],['clases','users','Clases'],['cuestionarios','clip','Cuestionarios'],['resultados','chart','Resultados']];
-const NAV_OF={'':'',clases:'clases',clase:'clases',tarjetas:'clases',equipos:'clases',cuestionarios:'cuestionarios',cuestionario:'cuestionarios',resultados:'resultados',resultado:'resultados',progreso:'resultados',ajustes:'',asistencia:'',termometro:'',batalla:'',inclusion:'',proyector:'',evaluar:'',encuesta:'','reporte-asistencia':'','historial-clima':''};
+const NAV=[['','home','Inicio'],['clases','users','Clases'],['cuestionarios','clip','Cuestionarios'],['resultados','chart','Resultados'],['ajustes','gear','Ajustes']];
+const NAV_OF={'':'',clases:'clases',clase:'clases',tarjetas:'clases',equipos:'clases',cuestionarios:'cuestionarios',cuestionario:'cuestionarios',resultados:'resultados',resultado:'resultados',progreso:'resultados',ajustes:'ajustes',asistencia:'',termometro:'',batalla:'',inclusion:'',proyector:'',evaluar:'',encuesta:'','reporte-asistencia':'','historial-clima':''};
 function drawNav(){const n=$('bnav');if(!n)return;const on=S.profile.name&&(screen in NAV_OF);n.classList.toggle('hide',!on);document.body.classList.toggle('has-bnav',!!on);if(!on)return;
- const t=NAV_OF[screen];n.innerHTML=NAV.map(([k,i,l])=>`<button data-go="#/${k}" class="${k===t?'on':''}" ${k===t?'aria-current="page"':''}>${ic(i)}<span>${l}</span></button>`).join('')}
+ const t=NAV_OF[screen];n.innerHTML=`<div class="sblogo">${logoH()}</div>`+NAV.map(([k,i,l])=>`<button data-go="#/${k}" class="${k===t?'on':''}" ${k===t?'aria-current="page"':''}>${ic(i)}<span>${l}</span></button>`).join('')}
 function todayClass(){return getClass(S.last.classId)||S.classes[0]||null}
 function setToday(id){Object.assign(S.last,{classId:id,attClassId:id,moodClassId:id,battleClassId:id});save()}
 function pickClassModal(cur){return new Promise(res=>{const m=modal(`<h3>Clase de hoy</h3><p class="muted small" style="margin:6px 0 0">Todas las actividades usarán esta clase.</p><div class="stack" style="margin-top:12px">${S.classes.map(x=>`<button class="pick ${x.id===cur?'on':''}" data-pc="${x.id}"><div class="radio"></div><div class="grow"><b style="color:var(--ink)">${safe(x.name)}</b><div class="muted small">${x.students.length} estudiante${x.students.length===1?'':'s'}</div></div>${ic('users')}</button>`).join('')}</div><button class="btn outline block" style="margin-top:12px" data-c>Cancelar</button>`);
@@ -2366,6 +2388,7 @@ function renderHome(){
  const tc=c?.id||'';
  $('app').innerHTML=`<div class="brandbar">${logoH()}<button class="iconbtn plain" data-go="#/ajustes" aria-label="Ajustes">${ic('gear')}</button></div>
  <div class="hello"><h1>¡Hola, ${safe(S.profile.name)}!</h1></div>
+ <div class="homegrid"><div class="hcol">
  ${c?`<button class="today" id="todayBtn"><div class="ibox">${ic('users')}</div><div class="grow"><div class="k">Clase de hoy</div><b>${safe(c.name)}</b><div class="muted small">${c.students.length} estudiante${c.students.length===1?'':'s'}</div></div><span class="chg">${S.classes.length>1?'Cambiar':'Ver'}</span></button>`:''}
  ${guide?`<div class="card"><div class="card-h"><div class="ibox">${ic('info')}</div><h3>Primeros pasos</h3></div><div class="steps">
   ${st(hasSt,1,'Crea tu clase','Escribe o pega la lista de estudiantes.',c?'#/clase/'+c.id:'#/clases')}
@@ -2375,6 +2398,7 @@ function renderHome(){
  </div></div>`:''}
  <div class="hero compact" style="${guide?'margin-top:14px':''}">${ic('scan')}<h2>Iniciar evaluación</h2><p>Escanea las respuestas de tus estudiantes en tiempo real.</p><button class="btn white block" data-go="#/evaluar">Comenzar</button></div>
  ${resumable}
+ </div><div class="hcol">
  <h2 class="sec">Actividades de clase</h2>
  <div class="acts6">
   <button class="act" data-go="#/asistencia"><div class="ibox green">${ic('check')}</div>Asistencia</button>
@@ -2383,7 +2407,7 @@ function renderHome(){
   <button class="act" data-go="${tc?'#/encuesta/'+tc:'#/encuesta'}"><div class="ibox">${ic('pie')}</div>Encuesta</button>
   <button class="act" data-go="#/batalla"><div class="ibox rose">${ic('flag')}</div>Batalla</button>
   <button class="act" data-go="${tc?'#/tarjetas/'+tc:'#/clases'}"><div class="ibox">${ic('print')}</div>Tarjetas</button>
- </div>`;
+ </div></div></div>`;
  $('todayBtn')&&($('todayBtn').onclick=async()=>{if(S.classes.length<2){go('#/clase/'+c.id);return}const id=await pickClassModal(c.id);if(id){setToday(id);renderHome()}});
 }
 
