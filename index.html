@@ -3543,6 +3543,7 @@ if(ensureSids(true))save();
 initDetector();
 if(curHash==='#projector'){setProjectionMode(true)}
 else if(curHash==='#pantalla'){startDisplay()}
+else if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){$('splash').remove();route()}
 else{const sp=$('splash');sp.innerHTML=logoV();sp.classList.remove('hide');setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)},1100);route()}
 })();
 </script>
