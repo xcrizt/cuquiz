@@ -7,10 +7,10 @@ const A=window.CQ;if(!A)return;
 
 /* ---------- Textos ---------- */
 const TX={
-es:{heroT:'Jefe final',heroP:'Toda la clase une fuerzas contra un monstruo. Cada respuesta correcta es un golpe. No cambia notas, progreso ni informes.',lvl:'Nivel {0}',quiz:'2. Elige el cuestionario',noQuiz:'Necesitas un cuestionario con preguntas de opción múltiple o verdadero/falso.',mkQuiz:'Crear un cuestionario',nq:'{0} preguntas',nq1:'1 pregunta',opts:'3. Opciones',time:'Tiempo por pregunta',none:'Sin límite',bomb:'Pregunta bomba 💣',bombD:'Una pregunta sorpresa vale el doble y tiene 20 segundos.',rand:'Orden aleatorio',randD:'Las preguntas salen mezcladas.',proj:'Proyectar',openWin:'Abrir ventana del proyector',winHelp:'Muévela al proyector y pulsa F11. El juego se ve ahí en vivo.',start:'¡Comenzar misión!',needSt:'La clase necesita estudiantes con tarjeta.',safe:'🔒 Nada de esta partida se guarda en notas, progreso ni informes para padres.',
+es:{heroT:'Jefe final',heroP:'Toda la clase contra un monstruo. Cada respuesta correcta es un golpe.',lvl:'Nivel {0}',quiz:'2. Elige el cuestionario',noQuiz:'Necesitas un cuestionario con preguntas de opción múltiple o verdadero/falso.',mkQuiz:'Crear un cuestionario',nq:'{0} preguntas',nq1:'1 pregunta',opts:'3. Opciones',time:'Tiempo por pregunta',none:'Sin límite',bomb:'Pregunta bomba 💣',bombD:'Una pregunta sorpresa vale el doble y tiene 20 segundos.',rand:'Orden aleatorio',randD:'Las preguntas salen mezcladas.',proj:'Proyectar',openWin:'Abrir ventana del proyector',winHelp:'Muévela al proyector y pulsa F11. El juego se ve ahí en vivo.',start:'¡Comenzar misión!',needSt:'La clase necesita estudiantes con tarjeta.',safe:'🔒 Nada de esta partida se guarda en notas, progreso ni informes para padres.',
 mission:'MISIÓN',heroes:'{0} héroes',qs:'{0} preguntas',life:'Vida {0}',go:'¡A la batalla!',wait:'Esperando al docente…',q:'Pregunta {0} / {1}',ready:'{0} de {1} listos',raise:'¡Levanten sus tarjetas!',atk:'¡Atacar!',next:'Siguiente',exit:'Salir',cam:'Cámara',manual:'Manual',screen:'Proyector',
 exitQ:'¿Salir del juego?',exitT:'La partida termina aquí. No se guarda nada.',bombT:'¡PREGUNTA BOMBA!',bombS:'Daño ×2 · 20 segundos',rage:'¡EL JEFE ESTÁ FURIOSO!',rageS:'Le queda menos de la mitad de vida',ctr:'¡CONTRAATAQUE!',ctrS:'Menos de la mitad acertó: pierden un corazón',crit:'¡CRÍTICO!',combo:'COMBO',
-hits:'{0} de {1} acertaron',hits1:'1 de {0} acertó',dmg:'−{0} de vida',noHit:'¡Nadie acertó! El jefe se ríe…',fire:'En racha',top:'Héroes con más daño',feed:'¡Ataque de la clase!',ans:'Respuesta correcta',
+hits:'{0} de {1} acertaron',hits1:'1 de {0} acertó',dmg:'−{0} de vida',noHit:'¡Nadie acertó! El jefe se ríe…',fire:'En racha',boss:'3. Elige al jefe',rnd:'Al azar',rndN:'Jefe sorpresa',won:'Vencidos por esta clase: {0} de 5',beaten:'Vencido',opts4:'4. Opciones',projO:'Proyectar (opcional)',music:'Música',dmgL:'daño al jefe',top:'Héroes con más daño',feed:'¡Ataque de la clase!',ans:'Respuesta correcta',
 win:'¡CLASE VICTORIOSA!',winS:'Derrotaron a {0}. ¡Trabajo en equipo!',lose:'¡EL JEFE ESCAPÓ!',loseS:'Le quitaron el {0} % de la vida. ¡Revancha la próxima clase!',loseH:'Se quedaron sin corazones. ¡Revancha la próxima clase!',
 mvp:'MVP · más daño',best:'Mejor racha',total:'Daño total',acc:'Aciertos',again:'Jugar otra vez',nextBoss:'Próximo reto: {0} · Nivel {1}',same:'El mismo jefe los espera para la revancha',
 manT:'Ingreso manual',manP:'Para una tarjeta que la cámara no reconoce.',taken:'Ese estudiante ya respondió.',allIn:'¡Todos respondieron!',noCam:'Sin cámara: usa el ingreso manual.',
@@ -19,10 +19,10 @@ b1:'Dragón del Olvido',s1:'Su aliento borra la memoria de quien lo respira. ¡D
 b2:'Gólem de las Dudas',s2:'Está hecho de preguntas sin responder. Cada acierto le arranca una piedra.',
 b3:'Kraken del Desorden',s3:'Revuelve los cuadernos y esconde las respuestas en el fondo del mar. ¡A ordenar el océano!',
 b4:'Rey Bostezo',s4:'Quiere que la clase se aburra para siempre. ¡Solo la atención de todos puede vencerlo!'},
-en:{heroT:'Final boss',heroP:'The whole class teams up against a monster. Every correct answer is a hit. Grades, progress and reports don\'t change.',lvl:'Level {0}',quiz:'2. Choose the quiz',noQuiz:'You need a quiz with multiple-choice or true/false questions.',mkQuiz:'Create a quiz',nq:'{0} questions',nq1:'1 question',opts:'3. Options',time:'Time per question',none:'No limit',bomb:'Bomb question 💣',bombD:'A surprise question deals double damage and has 20 seconds.',rand:'Random order',randD:'Questions come up shuffled.',proj:'Project',openWin:'Open projector window',winHelp:'Move it to the projector and press F11. The game shows there live.',start:'Start mission!',needSt:'The class needs students with cards.',safe:'🔒 Nothing from this game is saved to grades, progress or parent reports.',
+en:{heroT:'Final boss',heroP:'The whole class against a monster. Every correct answer is a hit.',lvl:'Level {0}',quiz:'2. Choose the quiz',noQuiz:'You need a quiz with multiple-choice or true/false questions.',mkQuiz:'Create a quiz',nq:'{0} questions',nq1:'1 question',opts:'3. Options',time:'Time per question',none:'No limit',bomb:'Bomb question 💣',bombD:'A surprise question deals double damage and has 20 seconds.',rand:'Random order',randD:'Questions come up shuffled.',proj:'Project',openWin:'Open projector window',winHelp:'Move it to the projector and press F11. The game shows there live.',start:'Start mission!',needSt:'The class needs students with cards.',safe:'🔒 Nothing from this game is saved to grades, progress or parent reports.',
 mission:'MISSION',heroes:'{0} heroes',qs:'{0} questions',life:'Health {0}',go:'To battle!',wait:'Waiting for the teacher…',q:'Question {0} / {1}',ready:'{0} of {1} ready',raise:'Raise your cards!',atk:'Attack!',next:'Next',exit:'Exit',cam:'Camera',manual:'Manual',screen:'Projector',
 exitQ:'Exit the game?',exitT:'The game ends here. Nothing is saved.',bombT:'BOMB QUESTION!',bombS:'Damage ×2 · 20 seconds',rage:'THE BOSS IS FURIOUS!',rageS:'Less than half of its health left',ctr:'COUNTERATTACK!',ctrS:'Less than half got it right: you lose a heart',crit:'CRITICAL!',combo:'COMBO',
-hits:'{0} of {1} got it right',hits1:'1 of {0} got it right',dmg:'−{0} health',noHit:'Nobody got it! The boss laughs…',fire:'On fire',top:'Top damage heroes',feed:'Class attack!',ans:'Correct answer',
+hits:'{0} of {1} got it right',hits1:'1 of {0} got it right',dmg:'−{0} health',noHit:'Nobody got it! The boss laughs…',fire:'On fire',boss:'3. Choose the boss',rnd:'Random',rndN:'Mystery boss',won:'Beaten by this class: {0} of 5',beaten:'Beaten',opts4:'4. Options',projO:'Project (optional)',music:'Music',dmgL:'damage to the boss',top:'Top damage heroes',feed:'Class attack!',ans:'Correct answer',
 win:'CLASS VICTORIOUS!',winS:'You defeated {0}. Great teamwork!',lose:'THE BOSS ESCAPED!',loseS:'You took {0} % of its health. Rematch next class!',loseH:'You ran out of hearts. Rematch next class!',
 mvp:'MVP · most damage',best:'Best streak',total:'Total damage',acc:'Correct',again:'Play again',nextBoss:'Next challenge: {0} · Level {1}',same:'The same boss awaits your rematch',
 manT:'Manual entry',manP:'For a card the camera doesn\'t recognize.',taken:'That student already answered.',allIn:'Everyone answered!',noCam:'No camera: use manual entry.',
@@ -31,10 +31,10 @@ b1:'Dragon of Forgetting',s1:'Its breath erases the memory of anyone who breathe
 b2:'Golem of Doubts',s2:'It is made of unanswered questions. Every correct answer knocks off a stone.',
 b3:'Kraken of Chaos',s3:'It scrambles notebooks and hides the answers at the bottom of the sea. Let\'s tidy up the ocean!',
 b4:'King Yawn',s4:'It wants the class to be bored forever. Only everyone\'s attention can beat it!'},
-pt:{heroT:'Chefão final',heroP:'A turma toda une forças contra um monstro. Cada resposta certa é um golpe. Não muda notas, progresso nem relatórios.',lvl:'Nível {0}',quiz:'2. Escolha o questionário',noQuiz:'Você precisa de um questionário com perguntas de múltipla escolha ou verdadeiro/falso.',mkQuiz:'Criar um questionário',nq:'{0} perguntas',nq1:'1 pergunta',opts:'3. Opções',time:'Tempo por pergunta',none:'Sem limite',bomb:'Pergunta bomba 💣',bombD:'Uma pergunta surpresa vale o dobro e tem 20 segundos.',rand:'Ordem aleatória',randD:'As perguntas saem embaralhadas.',proj:'Projetar',openWin:'Abrir janela do projetor',winHelp:'Leve-a ao projetor e pressione F11. O jogo aparece lá ao vivo.',start:'Começar missão!',needSt:'A turma precisa de alunos com cartão.',safe:'🔒 Nada desta partida é salvo em notas, progresso ou relatórios para os pais.',
+pt:{heroT:'Chefão final',heroP:'A turma toda contra um monstro. Cada resposta certa é um golpe.',lvl:'Nível {0}',quiz:'2. Escolha o questionário',noQuiz:'Você precisa de um questionário com perguntas de múltipla escolha ou verdadeiro/falso.',mkQuiz:'Criar um questionário',nq:'{0} perguntas',nq1:'1 pergunta',opts:'3. Opções',time:'Tempo por pergunta',none:'Sem limite',bomb:'Pergunta bomba 💣',bombD:'Uma pergunta surpresa vale o dobro e tem 20 segundos.',rand:'Ordem aleatória',randD:'As perguntas saem embaralhadas.',proj:'Projetar',openWin:'Abrir janela do projetor',winHelp:'Leve-a ao projetor e pressione F11. O jogo aparece lá ao vivo.',start:'Começar missão!',needSt:'A turma precisa de alunos com cartão.',safe:'🔒 Nada desta partida é salvo em notas, progresso ou relatórios para os pais.',
 mission:'MISSÃO',heroes:'{0} heróis',qs:'{0} perguntas',life:'Vida {0}',go:'À batalha!',wait:'Aguardando o professor…',q:'Pergunta {0} / {1}',ready:'{0} de {1} prontos',raise:'Levantem seus cartões!',atk:'Atacar!',next:'Próxima',exit:'Sair',cam:'Câmera',manual:'Manual',screen:'Projetor',
 exitQ:'Sair do jogo?',exitT:'A partida termina aqui. Nada é salvo.',bombT:'PERGUNTA BOMBA!',bombS:'Dano ×2 · 20 segundos',rage:'O CHEFÃO ESTÁ FURIOSO!',rageS:'Resta menos da metade da vida',ctr:'CONTRA-ATAQUE!',ctrS:'Menos da metade acertou: vocês perdem um coração',crit:'CRÍTICO!',combo:'COMBO',
-hits:'{0} de {1} acertaram',hits1:'1 de {0} acertou',dmg:'−{0} de vida',noHit:'Ninguém acertou! O chefão ri…',fire:'Em chamas',top:'Heróis com mais dano',feed:'Ataque da turma!',ans:'Resposta correta',
+hits:'{0} de {1} acertaram',hits1:'1 de {0} acertou',dmg:'−{0} de vida',noHit:'Ninguém acertou! O chefão ri…',fire:'Em chamas',boss:'3. Escolha o chefão',rnd:'Aleatório',rndN:'Chefão surpresa',won:'Vencidos por esta turma: {0} de 5',beaten:'Vencido',opts4:'4. Opções',projO:'Projetar (opcional)',music:'Música',dmgL:'dano ao chefão',top:'Heróis com mais dano',feed:'Ataque da turma!',ans:'Resposta correta',
 win:'TURMA VITORIOSA!',winS:'Vocês derrotaram {0}. Que trabalho em equipe!',lose:'O CHEFÃO ESCAPOU!',loseS:'Vocês tiraram {0} % da vida dele. Revanche na próxima aula!',loseH:'Vocês ficaram sem corações. Revanche na próxima aula!',
 mvp:'MVP · mais dano',best:'Melhor sequência',total:'Dano total',acc:'Acertos',again:'Jogar de novo',nextBoss:'Próximo desafio: {0} · Nível {1}',same:'O mesmo chefão espera a revanche',
 manT:'Entrada manual',manP:'Para um cartão que a câmera não reconhece.',taken:'Esse aluno já respondeu.',allIn:'Todos responderam!',noCam:'Sem câmera: use a entrada manual.',
@@ -52,6 +52,9 @@ const LSK='cuquiz_game';
 const ls=()=>{try{return JSON.parse(localStorage.getItem(LSK)||'{}')||{}}catch(e){return{}}};
 const lsSet=f=>{try{const d=ls();f(d);localStorage.setItem(LSK,JSON.stringify(d))}catch(e){}};
 const lvOf=cid=>Math.max(1,+(ls().lv||{})[cid]||1);
+const wonOf=cid=>(ls().won||{})[cid]||{};
+const nextBoss=(cid,from=-1)=>{const w=wonOf(cid);for(let k=1;k<=5;k++){const i=(from+k+5)%5;if(!w[i])return i}return (from+1+5)%5};
+const bossSel=cid=>{const v=(ls().boss||{})[cid];return v==='r'||(v>=0&&v<5)?v:nextBoss(cid)};
 
 /* ---------- Jefes dibujados con código ---------- */
 const BOSSES=[
@@ -305,7 +308,7 @@ const CSS=`
 .gm-cam .cn{position:absolute;z-index:2;left:6px;bottom:6px;background:#0b0820cc;color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px}
 .gm-cam .off{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff9;text-align:center;padding:6px}
 .gm-cam.live .off{display:none}
-.gm-btns{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+.gm-btns{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
 .gm-bt{min-height:48px;padding:0 18px;border-radius:999px;border:0;font-weight:800;font-size:15px;background:#ffffff1f;color:#fff;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .gm-bt:disabled{opacity:.35}
 .gm-bt svg.i{width:20px;height:20px}
@@ -313,13 +316,24 @@ const CSS=`
 .gm-bt.pri:active{transform:translateY(2px);box-shadow:0 2px 0 #9d174d}
 .gm-bt.ic{width:48px;padding:0;justify-content:center}
 .gm-bt.on{background:#4ade80;color:#052e16}
-@media(max-width:520px){.gm-cam{width:96px}.gm-bt{padding:0 14px;font-size:14px}.gm-bt .tx{display:none}.gm-bt.pri .tx{display:inline}.gm-bt.pri{padding:0 18px}}
+@media(max-width:520px){.gm-ctl{gap:6px;padding-left:8px;padding-right:8px}.gm-btns{gap:6px}.gm-cam{width:84px}.gm-bt{min-height:44px;padding:0 12px;font-size:14px}.gm-bt.ic{width:44px}.gm-bt .tx{display:none}.gm-bt.pri .tx{display:inline}.gm-bt.pri{padding:0 18px}}
 /* pantalla de preparación */
 .gmhero{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;border-radius:24px;padding:18px 20px;color:#fff;background:radial-gradient(circle at 15% 80%,#7c3aed88,transparent 55%),linear-gradient(120deg,#1e1b4b,#4c1d95 60%,#7e22ce);box-shadow:0 14px 32px #4c1d9540}
 .gmhero .hb{width:118px;height:118px;flex:none}.gmhero .hb svg{width:100%;height:100%;overflow:visible}
 .gmhero .k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#facc15;color:#422006;padding:4px 10px;border-radius:99px}
 .gmhero h2{margin:8px 0 4px;font-size:22px;font-weight:900;line-height:1.1}.gmhero p{margin:0;font-size:13.5px;opacity:.85;line-height:1.4}
 @media(max-width:480px){.gmhero{flex-direction:column;text-align:center}.gmhero .hb{width:130px;height:130px}}
+.gmhero .hb{position:relative}.gmhero .hb.mys svg{filter:brightness(0) drop-shadow(0 0 10px #a78bfa)}.gmhero .hb.mys b{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;font-weight:900;color:#facc15;text-shadow:0 3px 0 #0008}
+.gmbosses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.gmbosses{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.gmb{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:18px;border:1.5px solid var(--line);background:#fff;box-shadow:var(--shadow);text-align:center}
+.gmb.on{border-color:#7c3aed;background:#f5f0ff;box-shadow:0 0 0 3px #7c3aed33}
+.gmb .bi{width:64px;height:64px;display:grid;place-items:center}.gmb .bi svg{width:100%;height:100%;overflow:visible}.gmb .bi.rq{font-size:40px}
+.gmb .bn{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.gmb .bw{position:absolute;top:6px;right:6px;font-size:11px;font-weight:800;background:#fef3c7;color:#92400e;border-radius:99px;padding:2px 7px}
+.gmwon{margin:10px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.gmproj{margin-top:16px}.gmproj .card{box-shadow:none;border:1px solid var(--line)}
+.seg4.gmt button{font-size:15px;white-space:nowrap;padding:0 4px}
 .gmsafe{margin:14px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 .btn.gmgo{background:linear-gradient(90deg,#f97316,#db2777);box-shadow:0 5px 0 #9d174d;font-size:19px;min-height:58px}
 .btn.gmgo:hover{background:linear-gradient(90deg,#ea580c,#be185d)}
@@ -345,7 +359,16 @@ function confetti(cv,mode,x0=.5,y0=.5){
 class View{
  constructor(host,ctl){this.host=host;this.ctl=ctl;this.g=null;this.tok=0;this.anim=false;this.tEnd=0;this.lastSec=-1;this.imgs={};
   this.iv=setInterval(()=>this.tick(),200)}
- destroy(){clearInterval(this.iv);this.tok++;if(this.root?.isConnected)this.root.remove();this.root=null}
+ destroy(){this.stopMusic();clearInterval(this.iv);this.tok++;if(this.root?.isConnected)this.root.remove();this.root=null}
+ canPlay(){return A.prefs.sound&&!(this.ctl&&A.extOpen())}
+ setMusic(on,fast){this.musFast=fast;if(on&&this.canPlay()){if(!this.mus)this.startMusic()}else if(this.mus)this.stopMusic()}
+ startMusic(){const a=A.audio();if(!a)return;const g=a.createGain();g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(.055,a.currentTime+2);g.connect(a.destination);this.mus={g,step:0,t:a.currentTime+.15};this.musT=setInterval(()=>this.musTick(),90)}
+ stopMusic(){clearInterval(this.musT);const m=this.mus;this.mus=null;if(!m)return;const a=A.audio();if(!a)return;const t=a.currentTime;m.g.gain.cancelScheduledValues(t);m.g.gain.setValueAtTime(m.g.gain.value,t);m.g.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>{try{m.g.disconnect()}catch(e){}},900)}
+ musTick(){const a=A.audio(),m=this.mus;if(!a||!m)return;const d=60/(this.musFast?136:112)/2;if(m.t<a.currentTime)m.t=a.currentTime+.05;
+  while(m.t<a.currentTime+.35){const s=m.step,bar=s>>3,i=s&7,r=[45,41,43,40][bar],ch=bar?[0,4,7]:[0,3,7],hz=n=>440*2**((n-69)/12);
+   this.mnote(hz(r+[0,0,12,0,0,12,0,7][i]),m.t,d*.9,'triangle',.9);this.mnote(hz(r+24+ch[[0,1,2,1,0,1,2,1][i]]),m.t,d*.55,'square',.16);
+   if(i%4===0)this.mnote(70,m.t,.18,'sine',1,.45);m.t+=d;m.step=(s+1)%32}}
+ mnote(f,t,d,type,v,slide){const a=A.audio(),m=this.mus;if(!a||!m)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(m.g);o.start(t);o.stop(t+d+.03)}
  snd(n,...a){if(!A.prefs.sound)return;if(this.ctl&&A.extOpen())return;try{SFX[n](...a)}catch(e){}}
  q(sel){return this.root.querySelector(sel)}
  mount(){
@@ -365,6 +388,7 @@ class View{
   const key=g.run+':'+g.qi;if('img' in g.q)this.imgs[key]={img:g.q.img,oi:g.q.oi||[]};
   if(this.bi!==g.bi){this.bi=g.bi;this.boss.innerHTML=bossSVG(g.bi);this.q('.gm-plate').innerHTML=`${esc(T('b'+(g.bi%5)))}<span>${esc(T('lvl',g.lv))}</span>`}
   this.boss.classList.toggle('rage',!!g.rage&&!(this.anim&&g.atk?.rage));
+  this.setMusic(!!g.mu&&/^(ask|atk|res|bomb)$/.test(g.ph),!!g.rage);
   this.q('.gm-qn').textContent=T('q',g.qi+1,g.nq);
   this.q('.gm-btag').innerHTML=g.bomb&&g.ph!=='intro'?`<span class="gm-bomb-tag">💣 ×2</span>`:'';
   if(!this.anim){this.hearts(g.he);this.setHP(g.hp,g.mx)}
@@ -396,7 +420,7 @@ class View{
   if(nw&&!fresh&&!this.ctl)this.snd('pop')}
  resInfo(g){
   const a=g.atk;if(!a)return;const inf=this.q('.gm-info'),sum=a.from-a.to;
-  inf.innerHTML=`<div class="gm-big"><div class="ok"><b>✓ ${a.ok}</b><small>${esc(a.ok===1?T('hits1',a.n):T('hits',a.ok,a.n))}</small></div><div class="dm"><b>${sum?'−'+fmtN(sum):'0'}</b><small>${esc(T('dmg',fmtN(sum)).replace(/^−\S+\s*/,''))}</small></div></div>
+  inf.innerHTML=`<div class="gm-big"><div class="ok"><b>✓ ${a.ok}</b><small>${esc(a.ok===1?T('hits1',a.n):T('hits',a.ok,a.n))}</small></div><div class="dm"><b>${sum?'−'+fmtN(sum):'0'}</b><small>${esc(T('dmgL'))}</small></div></div>
    ${a.ok?'':`<div class="gm-st">😈 ${esc(T('noHit'))}</div>`}
    ${g.fire.length?`<div class="gm-st">🔥 ${esc(T('fire'))}</div><div class="gm-chips">${g.fire.map(([c,k])=>`<span class="gm-chip fire">🔥 ${esc(this.name(c))} ×${k}</span>`).join('')}</div>`:''}
    ${g.top?.length?`<div class="gm-st">🏅 ${esc(T('top'))}</div><div class="gm-top5">${g.top.map(([c,d],i)=>`<div><i>${['🥇','🥈','🥉','4','5'][i]}</i><span>${esc(this.name(c))}</span><b>${fmtN(d)}</b></div>`).join('')}</div>`:''}`}
@@ -477,7 +501,7 @@ let G=null,view=null,camOn=false;
 const later=(fn,ms)=>{const run=G?.run;const id=setTimeout(()=>{if(G&&G.run===run)fn()},ms);G?.timers.push(id);return id};
 function build(withImg){
  const q=G.qs[G.qi],L=A.qL(q),rv=G.ph==='atk'||G.ph==='res'||G.ph==='end';
- const out={v:1,run:G.run,ph:G.ph,lv:G.lv,bi:G.bi,hp:G.hp,mx:G.mx,he:G.he,qi:G.qi,nq:G.nq,bomb:G.qi===G.bombQi,rage:G.rage,
+ const out={v:1,mu:G.mu,run:G.run,ph:G.ph,lv:G.lv,bi:G.bi,hp:G.hp,mx:G.mx,he:G.he,qi:G.qi,nq:G.nq,bomb:G.qi===G.bombQi,rage:G.rage,
   q:{t:A.t(q.text||''),o:L.map((_,j)=>A.t(q.opts?.[j]||'')),c:rv?q.correct:null},
   st:G.st,ans:G.order.slice(),lm:G.ph==='ask'&&G.tEnd?Math.max(0,G.tEnd-Date.now()):null,tt:G.tt,atk:G.atk,end:G.end||null,
   top:Object.entries(G.dmg).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([c,d])=>[+c,d]),
@@ -524,8 +548,8 @@ function attack(){
  later(()=>{if(G.hp<=0||G.he<=0||G.qi>=G.nq-1)finish();else{G.ph='res';push()}},durOf(G.atk))}
 function finish(){
  const win=G.hp<=0,top=(o)=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0];const dm=top(G.dmg),bs=top(G.bestSt);
- G.end={win,mvp:dm?[+dm[0],dm[1]]:null,best:bs&&bs[1]>=2?[+bs[0],bs[1]]:null,dmg:G.mx-G.hp,acc:G.seen?Math.round(100*G.corr/G.seen):0,why:win?'':G.he<=0?'he':'q',next:win?{bi:G.lv%5,lv:G.lv+1}:null};
- if(win){const cid=G.cid,nl=G.lv+1;lsSet(d=>{d.lv=d.lv||{};d.lv[cid]=nl})}
+ G.end={win,mvp:dm?[+dm[0],dm[1]]:null,best:bs&&bs[1]>=2?[+bs[0],bs[1]]:null,dmg:G.mx-G.hp,acc:G.seen?Math.round(100*G.corr/G.seen):0,why:win?'':G.he<=0?'he':'q',next:null};
+ if(win){const cid=G.cid,nl=G.lv+1,bi=G.bi;lsSet(d=>{d.lv=d.lv||{};d.lv[cid]=nl;d.won=d.won||{};d.won[cid]=d.won[cid]||{};d.won[cid][bi]=(d.won[cid][bi]||0)+1});const nb=nextBoss(cid,bi);lsSet(d=>{d.boss=d.boss||{};if(d.boss[cid]!=='r')d.boss[cid]=nb});G.end.next={bi:nb,lv:nl}}
  G.ph='end';push();A.stopCamera();camOn=false;drawCtl()}
 function nextQ(){if(!G||G.ph!=='res')return;G.qi++;if(G.qi===G.bombQi){G.ph='bomb';G.atk=null;push();later(beginAsk,2700)}else beginAsk()}
 
@@ -533,7 +557,7 @@ function newGame(c,q,o){
  const qs0=q.questions.filter(A.isGraded),qs=o.rand?A.shuffled(qs0):qs0.slice();
  const st=c.students.slice().sort((a,b)=>a.card-b.card).map(s=>({c:s.card,n:short(s.name)}));
  const lv=lvOf(c.id),k=.65+.12*Math.min(lv-1,6),N=st.length,Q=qs.length,mx=Math.max(3,Math.round(N*Q*k));
- return{run:Math.floor(Math.random()*1e9),cid:c.id,qid:q.id,o,lv,bi:(lv-1)%5,k,st,byCard:new Set(st.map(s=>s.c)),qs,nq:Q,qi:0,ph:'intro',hp:mx,mx,he:3,
+ return{run:Math.floor(Math.random()*1e9),cid:c.id,qid:q.id,o,lv,bi:o.bi==='r'||o.bi==null?Math.floor(Math.random()*5):+o.bi,k,mu:ls().music!==false,st,byCard:new Set(st.map(s=>s.c)),qs,nq:Q,qi:0,ph:'intro',hp:mx,mx,he:3,
   resp:{},order:[],L:[],streak:{},bestSt:{},dmg:{},corr:0,seen:0,played:0,bombQi:o.bomb&&Q>=2?1+Math.floor(Math.random()*(Q-1)):-1,time:+o.time||0,tt:0,tEnd:0,atk:null,aid:0,rage:false,track:new Map(),runs:0,timers:[]}}
 function onHello(e){if(e.data?.type==='gameHello'&&G)push()}
 let clock=null;
@@ -543,7 +567,7 @@ function play(c,q,o){
  const root=document.createElement('div');root.id='gameRoot';root.className='gm-wrap';root.setAttribute('translate','no');
  root.innerHTML=`<div id="gmStage" style="flex:1;min-height:0;position:relative"></div><div class="gm-ctl"><div class="gm-cam" id="cam" title="${esc(T('cam'))}"><video id="video" playsinline autoplay muted></video><canvas id="overlay"></canvas><span class="off">📷 ${esc(T('cam'))}</span><span class="cn" id="gmCn"></span></div><div class="gm-btns" id="gmBtns"></div></div>`;
  document.body.appendChild(root);
- $('cam').onclick=()=>$('cam').classList.toggle('big');
+ $('cam').onclick=()=>{if(!$('cam').classList.contains('live')&&G?.ph==='ask'){camOn=true;A.startCamera();return}$('cam').classList.toggle('big')};
  view=new View($('gmStage'),true);
  A.projectorChannel?.addEventListener('message',onHello);
  clock=setInterval(()=>{if(G&&G.ph==='ask'&&G.tEnd&&Date.now()>=G.tEnd)attack()},250);
@@ -562,13 +586,13 @@ function manual(){
  if(!G||G.ph!=='ask')return;const left=G.st.filter(s=>!G.resp[s.c]);
  const m=A.modal(`<h3>${esc(T('manT'))}</h3><p class="muted small" style="margin:6px 0 12px">${esc(T('manP'))}</p><div class="manual" style="display:grid;grid-template-columns:1fr repeat(${G.L.length},48px);gap:8px"><select class="field" id="gmMs">${left.map(s=>`<option value="${s.c}">${s.c+1}. ${esc(s.n)}</option>`).join('')}</select>${G.L.map(a=>`<button class="bg-${a}" data-ma="${a}">${a}</button>`).join('')}</div><div class="acts"><button class="btn outline" data-x>${esc(A.tr('Cerrar'))}</button></div>`);
  m.querySelector('[data-x]').onclick=A.closeModal;
- m.querySelectorAll('[data-ma]').forEach(b=>b.onclick=()=>{const c=+m.querySelector('#gmMs').value;if(register(c,b.dataset.ma)){A.closeModal();A.toast('✓ '+(G.st.find(s=>s.c===c)?.n||''))}else A.toast(T('taken'))})}
+ m.querySelectorAll('[data-ma]').forEach(b=>b.onclick=()=>{const c=+m.querySelector('#gmMs').value;if(register(c,b.dataset.ma))A.closeModal();else A.toast(T('taken'))})}
 const I={x:A.ic('x'),cam:A.ic('camera'),hand:A.ic('edit'),next:A.ic('right'),proj:A.ic('proj'),again:A.ic('refresh')};
 function drawCtl(){
  const b=$('gmBtns');if(!b||!G)return;const ph=G.ph;let h='';
  h+=`<button class="gm-bt ic" id="gmX" aria-label="${esc(T('exit'))}" title="${esc(T('exit'))}">${I.x}</button>`;
  if(!A.isPhone())h+=`<button class="gm-bt ic" id="gmP" aria-label="${esc(T('openWin'))}" title="${esc(T('openWin'))}">${I.proj}</button>`;
- if(ph==='ask'||ph==='res'||ph==='bomb'||ph==='atk')h+=`<button class="gm-bt ic ${camOn?'on':''}" id="gmC" aria-label="${esc(T('cam'))}" title="${esc(T('cam'))}">${I.cam}</button>`;
+ h+=`<button class="gm-bt ic ${G.mu?'on':''}" id="gmMu" aria-label="${esc(T('music'))}" title="${esc(T('music'))}">${G.mu?'🎵':'🔇'}</button>`;
  if(ph==='ask')h+=`<button class="gm-bt" id="gmM">${I.hand}<span class="tx">${esc(T('manual'))}</span></button>`;
  h+=`<span style="flex:1"></span>`;
  if(ph==='intro')h+=`<button class="gm-bt pri" id="gmGo">⚔️ <span class="tx">${esc(T('go'))}</span></button>`;
@@ -579,44 +603,51 @@ function drawCtl(){
  b.innerHTML=h;
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('gmX',exitGame);on('gmP',()=>{if(!A.openProjector())A.toast(A.tr('El navegador bloqueó la ventana. Permite las ventanas emergentes.'));else A.toast(T('winHelp'))});
- on('gmC',()=>{if(camOn){A.stopCamera();camOn=false}else{camOn=true;A.startCamera()}drawCtl()});
  on('gmM',manual);on('gmA',attack);on('gmN',nextQ);
  on('gmGo',()=>{if(G.ph==='intro'){G.qi=0;beginAsk()}});
- on('gmR',()=>{const c=A.getClass(G.cid),q=A.getQuiz(G.qid),o=G.o;if(c&&q)play(c,q,o)});
+ on('gmR',()=>{const c=A.getClass(G.cid),q=A.getQuiz(G.qid),o={...G.o,bi:bossSel(G.cid)};if(c&&q)play(c,q,o)});
+ on('gmMu',()=>{G.mu=!G.mu;lsSet(d=>{d.music=G.mu});push()});
  const cn=$('gmCn');if(cn)cn.textContent=ph==='ask'?`${G.order.length}/${G.st.length}`:''}
 
 /* ---------- Pantalla de preparación ---------- */
 function setup(){
  injectCSS();const S=A.S,saved=ls();
- let cid=A.todayClass()?.id,o=Object.assign({time:30,bomb:true,rand:false},saved.opt||{});
+ let cid=A.todayClass()?.id,o=Object.assign({time:30,bomb:true,rand:false},saved.opt||{});delete o.bi;
  const okQ=q=>q.questions.some(A.isGraded);
  let qid=saved.quiz;if(!A.getQuiz(qid)||!okQ(A.getQuiz(qid)))qid=(A.getQuiz(S.last.quizId)&&okQ(A.getQuiz(S.last.quizId)))?S.last.quizId:S.quizzes.find(okQ)?.id;
+ let bsel=bossSel(cid),projOpen=false;
  const draw=()=>{
   if(A.screen!=='juego')return;
-  const c=A.getClass(cid),q=A.getQuiz(qid),lv=c?lvOf(c.id):1,bi=(lv-1)%5,qs=S.quizzes.filter(okQ);
+  const c=A.getClass(cid),q=A.getQuiz(qid),lv=c?lvOf(c.id):1,qs=S.quizzes.filter(okQ),won=c?wonOf(c.id):{},nWon=Object.keys(won).length,rnd=bsel==='r';
   const ready=c&&c.students.length&&q&&okQ(q);
   const sw=(id,on,t,d)=>`<div class="setrow"><div class="grow"><b style="color:var(--ink)">${esc(t)}</b><div class="muted small">${esc(d)}</div></div><button class="switch ${on?'on':''}" id="${id}" role="switch" aria-checked="${on}" aria-label="${esc(t)}"></button></div>`;
   A.$('app').innerHTML=`${A.topbar('Modo Juego','#/')}
-  <div class="gmhero" translate="no"><div class="hb gb">${bossSVG(bi)}</div><div><span class="k">${esc(T('heroT'))} · ${esc(T('lvl',lv))}</span><h2>${esc(T('b'+bi))}</h2><p>${esc(T('heroP'))}</p></div></div>
+  <div class="gmhero" translate="no"><div class="hb gb ${rnd?'mys':''}">${bossSVG(rnd?0:bsel)}${rnd?'<b>?</b>':''}</div><div><span class="k">${esc(T('heroT'))} · ${esc(T('lvl',lv))}</span><h2>${esc(rnd?T('rndN'):T('b'+bsel))}</h2><p>${esc(T('heroP'))}</p></div></div>
   ${A.classSel(cid,'','1. Clase')}
   ${c&&!c.students.length?`<p class="msg">${esc(T('needSt'))}</p>`:''}
   <h2 class="sec" translate="no">${esc(T('quiz'))}</h2><div class="stack" translate="no">${qs.length?qs.map(x=>{const n=x.questions.filter(A.isGraded).length;return `<button class="pick ${x.id===qid?'on':''}" data-q="${x.id}"><div class="radio"></div><div class="grow"><b style="color:var(--ink)">${esc(x.title)}</b><div class="muted small">${esc(n===1?T('nq1'):T('nq',n))}</div></div>${A.ic('clip')}</button>`}).join(''):`<div class="card empty">${esc(T('noQuiz'))}<div style="margin-top:12px"><button class="btn light sm" data-go="#/cuestionarios">${esc(T('mkQuiz'))}</button></div></div>`}</div>
-  <h2 class="sec" translate="no">${esc(T('opts'))}</h2>
+  <h2 class="sec" translate="no">${esc(T('boss'))}</h2>
+  <div class="gmbosses" translate="no">${[0,1,2,3,4].map(i=>`<button class="gmb ${bsel===i?'on':''}" data-b="${i}"><span class="bi gb">${bossSVG(i)}</span><span class="bn">${esc(T('b'+i))}</span>${won[i]?`<span class="bw">🏆${won[i]>1?' ×'+won[i]:''}</span>`:''}</button>`).join('')}<button class="gmb ${rnd?'on':''}" data-b="r"><span class="bi rq">🎲</span><span class="bn">${esc(T('rnd'))}</span></button></div>
+  <p class="gmwon" translate="no">🏆 ${esc(T('won',nWon))}</p>
+  <h2 class="sec" translate="no">${esc(T('opts4'))}</h2>
   <div class="card" translate="no" style="padding-top:6px;padding-bottom:6px">
-   <div style="padding:12px 0 14px;border-bottom:1px solid var(--line)"><b style="color:var(--ink);display:block;margin-bottom:10px">⏱️ ${esc(T('time'))}</b><div class="seg seg4">${[0,20,30,45].map(v=>`<button type="button" data-t="${v}" class="${+o.time===v?'on':''}">${v?v+' s':esc(T('none'))}</button>`).join('')}</div></div>
+   <div style="padding:12px 0 14px;border-bottom:1px solid var(--line)"><b style="color:var(--ink);display:block;margin-bottom:10px">⏱️ ${esc(T('time'))}</b><div class="seg seg4 gmt">${[0,20,30,45].map(v=>`<button type="button" data-t="${v}" class="${+o.time===v?'on':''}">${v?v+' s':esc(T('none'))}</button>`).join('')}</div></div>
    ${sw('gmSwB',o.bomb,T('bomb'),T('bombD'))}${sw('gmSwR',o.rand,T('rand'),T('randD'))}
   </div>
-  ${A.isPhone()?'':`<div class="card" style="margin-top:16px" translate="no"><div class="card-h"><div class="ibox">${A.ic('ext')}</div><h3 class="grow">${esc(T('proj'))}</h3><button class="btn light sm" id="gmWin">${A.ic('ext')} ${esc(T('openWin'))}</button></div><p class="muted small" style="margin:0">${esc(T('winHelp'))}</p></div>`}
-  <div id="remoteWrap" style="margin-top:16px"></div>
-  <button class="btn block gmgo" id="gmStart" style="margin-top:24px" ${ready?'':'disabled'} translate="no">🎮 ${esc(T('start'))}</button>
+  <details class="tune gmproj" id="gmProj" ${projOpen?'open':''} translate="no"><summary>${A.ic('proj')} ${esc(T('projO'))}</summary><div style="padding:0 16px 16px">
+   ${A.isPhone()?'':`<button class="btn light block sm" id="gmWin">${A.ic('ext')} ${esc(T('openWin'))}</button><p class="muted small" style="margin:8px 0 0;text-align:center">${esc(T('winHelp'))}</p>`}
+   <div id="remoteWrap" style="margin-top:12px"></div></div></details>
+  <button class="btn block gmgo" id="gmStart" style="margin-top:22px" ${ready?'':'disabled'} translate="no">🎮 ${esc(T('start'))}</button>
   <p class="gmsafe" translate="no">${esc(T('safe'))}</p>`;
-  A.wireClassSel(cid,id=>{cid=id;draw()});
+  A.wireClassSel(cid,id=>{cid=id;bsel=bossSel(cid);draw()});
   document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qid=b.dataset.q;draw()});
+  document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{bsel=b.dataset.b==='r'?'r':+b.dataset.b;if(c)lsSet(d=>{d.boss=d.boss||{};d.boss[c.id]=bsel});draw()});
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{o.time=+b.dataset.t;draw()});
   $('gmSwB').onclick=()=>{o.bomb=!o.bomb;draw()};$('gmSwR').onclick=()=>{o.rand=!o.rand;draw()};
+  $('gmProj').ontoggle=e=>{projOpen=e.target.open};
   $('gmWin')&&($('gmWin').onclick=()=>{if(!A.openProjector())A.toast(A.tr('El navegador bloqueó la ventana. Permite las ventanas emergentes.'))});
   A.remoteUI();
-  $('gmStart').onclick=()=>{if(!ready)return;lsSet(d=>{d.opt=o;d.quiz=qid});A.enterFullscreen();play(c,q,o)};
+  $('gmStart').onclick=()=>{if(!ready)return;lsSet(d=>{d.opt=o;d.quiz=qid});A.enterFullscreen();play(c,q,{...o,bi:bsel})};
  };
  draw();
 }
