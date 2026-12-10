@@ -61,7 +61,7 @@ const BOSSES=[
  {c:['#ccfbf1','#14b8a6','#134e4a'],eye:'#f472b6',n:3,tent:1},
  {c:['#ffedd5','#f97316','#9a3412'],eye:'#7c3aed',n:2,crown:1,arms:1}];
 let svgN=0;
-function bossSVG(i){
+function bossSVG(i,ko){
  const b=BOSSES[((i%5)+5)%5],g='gbg'+(++svgN),[c0,c1,c2]=b.c;let s='';
  s+=`<svg viewBox="-12 -14 224 228" aria-hidden="true"><defs><radialGradient id="${g}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${c0}"/><stop offset=".5" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>`;
  s+=`<ellipse class="sh" cx="100" cy="200" rx="64" ry="9" fill="#000" opacity=".4"/><g class="bd">`;
@@ -75,6 +75,8 @@ function bossSVG(i){
  s+=`<ellipse cx="100" cy="150" rx="46" ry="30" fill="#fff" opacity=".14"/>`;
  if(b.crown)s+=`<path d="M60 36 68 4l16 18L100 0l16 22L132 4l8 32Z" fill="#facc15" stroke="#a16207" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="24" r="4.5" fill="#ef4444"/><circle cx="74" cy="26" r="3" fill="#38bdf8"/><circle cx="126" cy="26" r="3" fill="#38bdf8"/>`;
  const E=b.n===1?[[100,86,27]]:b.n===2?[[73,86,17],[127,86,17]]:[[70,94,13],[130,94,13],[100,66,15]];
+ if(ko){E.forEach(([x,y,r])=>{const k=r*.55;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#0005" stroke-width="2"/><path d="M${x-k} ${y-k}L${x+k} ${y+k}M${x+k} ${y-k}L${x-k} ${y+k}" stroke="#1e1b4b" stroke-width="${Math.max(4,r*.28)}" stroke-linecap="round"/>`});
+  s+=`<path d="M68 140q8-8 16 0t16 0 16 0 16 0" stroke="#3b0764" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M106 142q4 18 12 16q6-2 2-16" fill="#f472b6" stroke="#be185d" stroke-width="2"/></g></svg>`;return s}
  E.forEach(([x,y,r])=>{s+=`<g class="ey"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#0005" stroke-width="2"/><g class="pu"><circle class="ir" cx="${x}" cy="${y+2}" r="${r*.56}" fill="${b.eye}"/><circle cx="${x}" cy="${y+2}" r="${r*.28}" fill="#111"/><circle cx="${x-r*.22}" cy="${y-r*.12}" r="${r*.15}" fill="#fff"/></g></g>`;
   const d=x<100?`M${x-r-2} ${y-r-12}L${x+r+2} ${y-r+1}`:x>100?`M${x+r+2} ${y-r-12}L${x-r-2} ${y-r+1}`:`M${x-r} ${y-r-4}L${x} ${y-r+4}L${x+r} ${y-r-4}`;
   s+=`<path class="br" d="${d}" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" fill="none"/>`});
@@ -83,6 +85,26 @@ function bossSVG(i){
  s+=`<path d="M86 158q14 8 28 0" stroke="#f472b6" stroke-width="5" stroke-linecap="round" fill="none"/></g></g></svg>`;
  return s;
 }
+
+/* ---------- Guerreros de la clase ---------- */
+const HEROES=[
+ {c:'#2563eb',d:'#1e3a8a',skin:'#f6c9a3',hat:k=>`<path d="M30 34q20-26 40 0v8H30Z" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/><rect x="30" y="38" width="40" height="6" rx="3" fill="#64748b"/><path d="M50 10q14-6 18 6-10-2-18 2Z" fill="#ef4444"/>`,w:`<rect x="-2" y="-40" width="5" height="34" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><rect x="-7" y="-7" width="15" height="4" rx="2" fill="#a16207"/><rect x="-1.5" y="-4" width="4" height="9" rx="1.5" fill="#78350f"/>`},
+ {c:'#7c3aed',d:'#4c1d95',skin:'#e0a77a',hat:k=>`<path d="M26 40 52 2 74 40Z" fill="#6d28d9" stroke="#4c1d95" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="40" rx="27" ry="5" fill="#5b21b6"/><path d="M52 18l2 4 4 .6-3 2.8.8 4-3.8-2-3.8 2 .8-4-3-2.8 4-.6Z" fill="#facc15"/>`,w:`<rect x="-1.5" y="-44" width="4" height="50" rx="2" fill="#92400e"/><circle cx=".5" cy="-46" r="6" fill="#67e8f9" stroke="#0891b2" stroke-width="2"/>`},
+ {c:'#16a34a',d:'#14532d',skin:'#8d5a3b',hat:k=>`<path d="M28 44q-2-30 22-32 24 2 22 32-4-14-22-16-18 2-22 16Z" fill="#15803d" stroke="#14532d" stroke-width="2.5"/><path d="M50 12q10 2 16 12" stroke="#14532d" stroke-width="2" fill="none"/>`,w:`<path d="M0-40q16 18 0 36" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M0-40V-4" stroke="#e5e7eb" stroke-width="1.2"/>`},
+ {c:'#ea580c',d:'#7c2d12',skin:'#f3d2b5',hat:k=>`<path d="M30 38q20-24 40 0Z" fill="#a8a29e" stroke="#57534e" stroke-width="2.5"/><path d="M31 32q-12-6-10-20 6 10 14 12Z M69 32q12-6 10-20-6 10-14 12Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><path d="M37 64q13 16 26 0q-13 5-26 0Z" fill="#f59e0b"/>`,w:`<rect x="-1.5" y="-30" width="4" height="36" rx="2" fill="#78350f"/><rect x="-10" y="-40" width="22" height="12" rx="3" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/>`}];
+function heroSVG(i,happy){
+ const h=HEROES[i],eyes=happy?`<path d="M41 52q3-4 6 0M53 52q3-4 6 0" stroke="#1f2937" stroke-width="2.6" fill="none" stroke-linecap="round"/>`:`<circle cx="44" cy="53" r="2.4" fill="#1f2937"/><circle cx="56" cy="53" r="2.4" fill="#1f2937"/><path d="M38 49.5l8-3.5M62 49.5l-8-3.5" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>`;
+ const mouth=happy?`<path d="M43 60q7 8 14 0Z" fill="#7f1d1d"/>`:`<path d="M44 63q6-5 12 0" stroke="#7f1d1d" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M60 56q2 4 0 6q-2-2 0-6Z" fill="#7dd3fc"/>`;
+ const armL=happy?`<path d="M36 78 22 56" stroke="${h.skin}" stroke-width="7" stroke-linecap="round"/>`:`<path d="M36 78 30 100" stroke="${h.skin}" stroke-width="7" stroke-linecap="round"/>`;
+ const armR=happy?`<path d="M64 78 78 56" stroke="${h.skin}" stroke-width="7" stroke-linecap="round"/><g transform="translate(79 56) rotate(18)">${h.w}</g>`:`<path d="M64 78 70 100" stroke="${h.skin}" stroke-width="7" stroke-linecap="round"/><g transform="translate(72 108) rotate(150)">${h.w}</g>`;
+ return `<svg viewBox="0 0 100 140" aria-hidden="true"><ellipse cx="50" cy="134" rx="22" ry="4" fill="#000" opacity=".35"/><g class="hb">
+  <rect x="38" y="104" width="9" height="26" rx="4" fill="${h.d}"/><rect x="53" y="104" width="9" height="26" rx="4" fill="${h.d}"/>
+  ${armL}<path d="M34 76q16-8 32 0l4 32H30Z" fill="${h.c}" stroke="${h.d}" stroke-width="2.5" stroke-linejoin="round"/><rect x="32" y="98" width="36" height="5" rx="2" fill="#78350f"/>${armR}
+  <g class="hh"><circle cx="50" cy="54" r="18" fill="${h.skin}" stroke="#0003" stroke-width="1.5"/>${happy?`<circle cx="40" cy="59" r="3" fill="#fb7185" opacity=".5"/><circle cx="60" cy="59" r="3" fill="#fb7185" opacity=".5"/>`:''}${eyes}${mouth}${h.hat()}</g></g></svg>`}
+function sceneHTML(win,bi){
+ const hs=[0,1,2,3].map(i=>`<div class="gm-hero ${win?'joy':'sad'}" style="--d:${i*.13}s">${heroSVG(i,win)}</div>`).join('');
+ return win?`<div class="gm-scene"><div class="gm-ko">${bossSVG(bi,true)}<span class="gm-dz">⭐</span><span class="gm-dz b">💫</span><span class="gm-dz c">⭐</span></div><div class="gm-crew">${hs}</div></div>`
+  :`<div class="gm-scene"><div class="gm-crew"><div class="gm-rain"><b>☁️☁️☁️</b><i></i><i></i><i></i><i></i><i></i></div>${hs}</div></div>`}
 
 /* ---------- Sonidos generados (sin archivos) ---------- */
 let nbuf=null;
@@ -208,6 +230,27 @@ const CSS=`
 @keyframes gup{from{transform:translateY(4cqmin);opacity:0}}
 .gm-stat i{font-style:normal;font-size:4.4cqmin;display:block}
 .gm-stat b{display:block;font-size:3.4cqmin;line-height:1.1;overflow-wrap:anywhere}.gm-stat small{display:block;font-size:2cqmin;font-weight:700;opacity:.75;margin-top:.4cqmin}
+.gm-scene{display:flex;align-items:flex-end;justify-content:center;gap:2cqmin;height:min(30cqh,24cqw);margin:0 auto 1.4cqmin}
+.gm-ko{position:relative;height:92%;margin-right:1cqmin;aspect-ratio:1;transform:rotate(-80deg) translateX(-14%);animation:gko .8s cubic-bezier(.3,1.5,.5,1) backwards}
+.gm-ko svg{width:100%;height:100%;overflow:visible;filter:saturate(.75)}
+@keyframes gko{from{transform:rotate(0) translateY(-30%);opacity:0}}
+.gm-dz{position:absolute;left:50%;top:50%;font-size:5cqmin;animation:gdz 1.6s linear infinite;transform-origin:0 0}
+.gm-dz.b{animation-delay:-.53s}.gm-dz.c{animation-delay:-1.06s}
+@keyframes gdz{from{transform:rotate(80deg) rotate(0) translate(7cqmin) rotate(0)}to{transform:rotate(80deg) rotate(360deg) translate(7cqmin) rotate(-360deg)}}
+.gm-crew{position:relative;display:flex;align-items:flex-end;height:100%}
+.gm-hero{height:100%;aspect-ratio:100/140;margin:0 -1.4cqmin}.gm-hero svg{width:100%;height:100%;overflow:visible}
+.gm-hero.joy .hb{animation:ghop .7s ease-in-out infinite;animation-delay:var(--d);transform-origin:50px 130px}
+@keyframes ghop{0%,100%{transform:none}40%{transform:translateY(-12px) scale(1.03,.97)}}
+.gm-hero.sad{filter:saturate(.55) brightness(.85)}
+.gm-hero.sad .hh{transform:translateY(4px) rotate(-4deg);transform-origin:50px 72px}
+.gm-hero.sad .hb{animation:gsway 3s ease-in-out infinite;animation-delay:var(--d);transform-origin:50px 130px}
+@keyframes gsway{50%{transform:rotate(2deg) translateY(2px)}}
+.gm-rain{position:absolute;left:50%;top:-16%;transform:translateX(-50%);width:100%;height:40%;pointer-events:none}
+.gm-rain b{display:block;text-align:center;font-size:8cqmin;letter-spacing:-2cqmin;line-height:1;filter:grayscale(1) brightness(.8)}
+.gm-rain i{position:absolute;top:55%;width:.4cqmin;height:2.4cqmin;border-radius:9px;background:#7dd3fc;animation:gdrop 1s linear infinite;opacity:0}
+.gm-rain i:nth-of-type(1){left:18%}.gm-rain i:nth-of-type(2){left:42%;animation-delay:-.4s}.gm-rain i:nth-of-type(3){left:52%;animation-delay:-.7s}.gm-rain i:nth-of-type(4){left:62%;animation-delay:-.2s}.gm-rain i:nth-of-type(5){left:82%;animation-delay:-.55s}
+@keyframes gdrop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(14cqh);opacity:0}}
+.rm .gm-hero .hb,.rm .gm-dz,.rm .gm-rain i{animation:none}
 .gm-nextb{margin-top:2cqmin;font-weight:800;font-size:2.6cqmin;color:#c4b5fd}
 .gm-wait{margin-top:2cqmin;font-size:2.4cqmin;opacity:.7}
 /* jefe animado */
@@ -251,6 +294,7 @@ const CSS=`
  .gm-ban>div{font-size:9cqw;padding:3cqw 8cqw}.gm-ban small{font-size:4cqw}
  .gm-ovb{grid-template-columns:1fr;text-align:center;justify-items:center;gap:2cqw}.gm-ovboss{width:min(52cqw,32cqh)}
  .gm-kick{font-size:3.4cqw}.gm-ov h1{font-size:9.6cqw}.gm-ov p{font-size:4cqw;max-width:none}.gm-tags{justify-content:center}.gm-tags span{font-size:3.4cqw}
+ .gm-scene{height:min(24cqh,23cqw)}.gm-dz{font-size:5cqw}
  .gm-stats{grid-template-columns:1fr 1fr}.gm-stat b{font-size:4.6cqw}.gm-stat small{font-size:3cqw}.gm-stat i{font-size:6cqw}.gm-nextb,.gm-wait{font-size:3.6cqw}
 }
 .gm-ctl{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b0820;border-top:1px solid #ffffff1f}
@@ -412,7 +456,7 @@ class View{
   if(!ok())return;
   const ov=this.q('.gm-ov');ov.className='gm-ov fin'+(e.win?' won':'');const bn=T('b'+(g.bi%5));
   const pct=Math.round(100*e.dmg/Math.max(1,g.mx));
-  ov.innerHTML=`<div style="text-align:center;max-width:92cqw"><div class="gm-kick">${e.win?'🏆':'💨'} ${esc(T('mission'))} · ${esc(T('lvl',g.lv))}</div><h1>${esc(e.win?T('win'):T('lose'))}</h1>
+  ov.innerHTML=`<div style="text-align:center;max-width:92cqw">${sceneHTML(e.win,g.bi)}<div class="gm-kick">${e.win?'🏆':'💨'} ${esc(T('mission'))} · ${esc(T('lvl',g.lv))}</div><h1>${esc(e.win?T('win'):T('lose'))}</h1>
    <p style="margin-left:auto;margin-right:auto">${esc(e.win?T('winS',bn):e.why==='he'?T('loseH'):T('loseS',pct))}</p>
    <div class="gm-stats"><div class="gm-stat"><i>👑</i><b>${e.mvp?esc(this.name(e.mvp[0])):'—'}</b><small>${esc(T('mvp'))}${e.mvp?' · '+fmtN(e.mvp[1]):''}</small></div>
    <div class="gm-stat"><i>🔥</i><b>${e.best?esc(this.name(e.best[0]))+' ×'+e.best[1]:'—'}</b><small>${esc(T('best'))}</small></div>
