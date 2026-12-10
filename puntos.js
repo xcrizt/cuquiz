@@ -51,8 +51,9 @@ function prep(c){c.pts??={};c.redeems??=[];if(!Array.isArray(c.prizes)||c.prizes
 const ptsOf=(c,st)=>Math.max(0,+(c.pts[st.sid]||0));
 function add(c,st,n){c.pts[st.sid]=Math.max(0,ptsOf(c,st)+n);A.save();const v=document.querySelector(`[data-v="${st.sid}"]`);if(v){v.textContent=c.pts[st.sid];v.classList.remove('flash');void v.offsetWidth;if(n>0)v.classList.add('flash')}drawTotal(c)}
 function drawTotal(c){const el=$('ptTot');if(el)el.textContent=T('total',c.students.reduce((x,s)=>x+ptsOf(c,s),0))}
-function render(){
+function render(fromRoute){
  if(!$('ptCSS')){const s=document.createElement('style');s.id='ptCSS';s.textContent=CSS;document.head.appendChild(s)}
+ if(fromRoute&&A.params?.[0]&&A.getClass(A.params[0]))cid=A.params[0];
  if(!A.getClass(cid))cid=A.todayClass()?.id;const c=cls();
  if(!c){A.$('app').innerHTML=`${A.topbar('Puntos y premios','#/')}${A.classSel(null)}`;return}
  prep(c);const sts=c.students.slice().sort((a,b)=>a.card-b.card);
@@ -107,5 +108,5 @@ function ranking(c){
  el.innerHTML=`<button class="x" aria-label="${esc(T('close'))}">✕</button><h1>⭐ ${esc(T('rankT'))}<small>${esc(c.name)}</small></h1><ol>${sts.map((s,i)=>`<li><i>${['🥇','🥈','🥉'][i]||i+1}</i><span class="nm">${esc(s.n)}</span><span class="bar"><span style="width:${100*s.v/mx}%"></span></span><b>${s.v}</b></li>`).join('')}</ol>
  <div class="pz">${c.prizes.map((p,i)=>`<div style="background:${COL[L[i]]}"><b>${L[i]}</b>${esc(p.t||'—')}<br>${p.cost} ${esc(T('pts'))}</div>`).join('')}</div>`;
  document.body.appendChild(el);A.enterFullscreen();el.querySelector('.x').onclick=()=>{A.leaveFullscreen();el.remove()}}
-window.CQPts={render,scan};
+window.CQPts={render:()=>render(true),scan};
 })();
