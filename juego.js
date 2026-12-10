@@ -64,9 +64,9 @@ const BOSSES=[
  {c:['#ccfbf1','#14b8a6','#134e4a'],eye:'#f472b6',n:3,tent:1},
  {c:['#ffedd5','#f97316','#9a3412'],eye:'#7c3aed',n:2,crown:1,arms:1}];
 let svgN=0;
-function bossSVG(i,ko){
+function bossSVG(i,ko,rage){
  const b=BOSSES[((i%5)+5)%5],g='gbg'+(++svgN),[c0,c1,c2]=b.c;let s='';
- s+=`<svg viewBox="-12 -14 224 228" aria-hidden="true"><defs><radialGradient id="${g}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${c0}"/><stop offset=".5" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>`;
+ s+=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -14 224 228"><defs><radialGradient id="${g}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${c0}"/><stop offset=".5" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>`;
  s+=`<ellipse class="sh" cx="100" cy="200" rx="64" ry="9" fill="#000" opacity=".4"/><g class="bd">`;
  if(b.wings){const w=`<path class="wg" d="M62 96C34 62 8 70-6 40c10 34 4 58 18 76 8-8 20-4 26 6 4-10 12-12 20-8 0-8 2-14 4-18Z" fill="${c2}" stroke="#0004" stroke-width="2"/>`;s+=w+`<g transform="translate(200 0) scale(-1 1)">${w}</g>`}
  if(b.tent)for(let k=0;k<5;k++){const x=46+k*27;s+=`<path class="tn" style="animation-delay:-${k*.37}s" d="M${x} 150q${k%2?14:-14} 26 0 44q-8 8 0 14" stroke="${c2}" stroke-width="15" stroke-linecap="round" fill="none"/>`}
@@ -80,9 +80,9 @@ function bossSVG(i,ko){
  const E=b.n===1?[[100,86,27]]:b.n===2?[[73,86,17],[127,86,17]]:[[70,94,13],[130,94,13],[100,66,15]];
  if(ko){E.forEach(([x,y,r])=>{const k=r*.55;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#0005" stroke-width="2"/><path d="M${x-k} ${y-k}L${x+k} ${y+k}M${x+k} ${y-k}L${x-k} ${y+k}" stroke="#1e1b4b" stroke-width="${Math.max(4,r*.28)}" stroke-linecap="round"/>`});
   s+=`<path d="M68 140q8-8 16 0t16 0 16 0 16 0" stroke="#3b0764" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M106 142q4 18 12 16q6-2 2-16" fill="#f472b6" stroke="#be185d" stroke-width="2"/></g></svg>`;return s}
- E.forEach(([x,y,r])=>{s+=`<g class="ey"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#0005" stroke-width="2"/><g class="pu"><circle class="ir" cx="${x}" cy="${y+2}" r="${r*.56}" fill="${b.eye}"/><circle cx="${x}" cy="${y+2}" r="${r*.28}" fill="#111"/><circle cx="${x-r*.22}" cy="${y-r*.12}" r="${r*.15}" fill="#fff"/></g></g>`;
+ E.forEach(([x,y,r])=>{s+=`<g class="ey"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#0005" stroke-width="2"/><g class="pu"><circle cx="${x}" cy="${y+2}" r="${r*.56}" fill="${rage?'#ef4444':b.eye}"/><circle cx="${x}" cy="${y+2}" r="${r*.28}" fill="#111"/><circle cx="${x-r*.22}" cy="${y-r*.12}" r="${r*.15}" fill="#fff"/></g></g>`;
   const d=x<100?`M${x-r-2} ${y-r-12}L${x+r+2} ${y-r+1}`:x>100?`M${x+r+2} ${y-r-12}L${x-r-2} ${y-r+1}`:`M${x-r} ${y-r-4}L${x} ${y-r+4}L${x+r} ${y-r-4}`;
-  s+=`<path class="br" d="${d}" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" fill="none"/>`});
+  if(rage)s+=`<path d="${d}" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" fill="none"/>`});
  s+=`<g class="mo"><path d="M64 128Q100 178 136 128Q100 142 64 128Z" fill="#3b0764" stroke="#1e1b4b" stroke-width="2"/>`;
  for(let x=72;x<=122;x+=12.5)s+=`<path d="M${x} ${131+Math.abs(x-97)*-.02}l7 1-3.5 9Z" fill="#fff"/>`;
  s+=`<path d="M86 158q14 8 28 0" stroke="#f472b6" stroke-width="5" stroke-linecap="round" fill="none"/></g></g></svg>`;
@@ -100,13 +100,19 @@ function heroSVG(i,happy){
  const mouth=happy?`<path d="M43 60q7 8 14 0Z" fill="#7f1d1d"/>`:`<path d="M44 63q6-5 12 0" stroke="#7f1d1d" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M60 56q2 4 0 6q-2-2 0-6Z" fill="#7dd3fc"/>`;
  const armL=happy?`<path d="M36 78 22 56" stroke="${h.skin}" stroke-width="7" stroke-linecap="round"/>`:`<path d="M36 78 30 100" stroke="${h.skin}" stroke-width="7" stroke-linecap="round"/>`;
  const armR=happy?`<path d="M64 78 78 56" stroke="${h.skin}" stroke-width="7" stroke-linecap="round"/><g transform="translate(79 56) rotate(18)">${h.w}</g>`:`<path d="M64 78 70 100" stroke="${h.skin}" stroke-width="7" stroke-linecap="round"/><g transform="translate(72 108) rotate(150)">${h.w}</g>`;
- return `<svg viewBox="0 0 100 140" aria-hidden="true"><ellipse cx="50" cy="134" rx="22" ry="4" fill="#000" opacity=".35"/><g class="hb">
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140"><ellipse cx="50" cy="134" rx="22" ry="4" fill="#000" opacity=".35"/><g class="hb">
   <rect x="38" y="104" width="9" height="26" rx="4" fill="${h.d}"/><rect x="53" y="104" width="9" height="26" rx="4" fill="${h.d}"/>
   ${armL}<path d="M34 76q16-8 32 0l4 32H30Z" fill="${h.c}" stroke="${h.d}" stroke-width="2.5" stroke-linejoin="round"/><rect x="32" y="98" width="36" height="5" rx="2" fill="#78350f"/>${armR}
-  <g class="hh"><circle cx="50" cy="54" r="18" fill="${h.skin}" stroke="#0003" stroke-width="1.5"/>${happy?`<circle cx="40" cy="59" r="3" fill="#fb7185" opacity=".5"/><circle cx="60" cy="59" r="3" fill="#fb7185" opacity=".5"/>`:''}${eyes}${mouth}${h.hat()}</g></g></svg>`}
+  <g${happy?'':' transform="translate(0 4) rotate(-4 50 72)"'}><circle cx="50" cy="54" r="18" fill="${h.skin}" stroke="#0003" stroke-width="1.5"/>${happy?`<circle cx="40" cy="59" r="3" fill="#fb7185" opacity=".5"/><circle cx="60" cy="59" r="3" fill="#fb7185" opacity=".5"/>`:''}${eyes}${mouth}${h.hat()}</g></g></svg>`}
+const IMGC={};
+const svgURL=(k,f)=>IMGC[k]??=('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f()));
+const bossURL=(i,ko,rage)=>svgURL('b'+i+(ko?'k':'')+(rage?'r':''),()=>bossSVG(i,ko,rage));
+const heroURL=(i,h)=>svgURL('h'+i+(h?'j':'s'),()=>heroSVG(i,h));
+const img=(u,c='')=>`<img src="${u}" alt="" draggable="false"${c?` class="${c}"`:''}>`;
+const bossLive=i=>`<div class="gl"></div><div class="bf">${img(bossURL(i))}${img(bossURL(i,0,1),'r')}</div>`;
 function sceneHTML(win,bi){
- const hs=[0,1,2,3].map(i=>`<div class="gm-hero ${win?'joy':'sad'}" style="--d:${i*.13}s">${heroSVG(i,win)}</div>`).join('');
- return win?`<div class="gm-scene"><div class="gm-ko">${bossSVG(bi,true)}<span class="gm-dz">⭐</span><span class="gm-dz b">💫</span><span class="gm-dz c">⭐</span></div><div class="gm-crew">${hs}</div></div>`
+ const hs=[0,1,2,3].map(i=>`<div class="gm-hero ${win?'joy':'sad'}" style="--d:${i*.13}s">${img(heroURL(i,win))}</div>`).join('');
+ return win?`<div class="gm-scene"><div class="gm-ko">${img(bossURL(bi,1))}<span class="gm-dz">⭐</span><span class="gm-dz b">💫</span><span class="gm-dz c">⭐</span></div><div class="gm-crew">${hs}</div></div>`
   :`<div class="gm-scene"><div class="gm-crew"><div class="gm-rain"><b>☁️☁️☁️</b><i></i><i></i><i></i><i></i><i></i></div>${hs}</div></div>`}
 
 /* ---------- Sonidos generados (sin archivos) ---------- */
@@ -134,8 +140,7 @@ const CSS=`
 .gm-wrap{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:#0b0820;color:#fff}
 .gm{position:relative;flex:1;min-height:0;width:100%;height:100%;overflow:hidden;container-type:size;color:#fff;-webkit-user-select:none;user-select:none;
  background:radial-gradient(ellipse 70% 45% at 28% 100%,#7c3aed66,transparent 70%),radial-gradient(ellipse 60% 50% at 85% -10%,#1d4ed855,transparent 60%),linear-gradient(#0b0820,#1a1145 65%,#2b1263)}
-.gm-sky{position:absolute;inset:0;pointer-events:none;opacity:.85;animation:gtw 3.5s ease-in-out infinite alternate;background-image:radial-gradient(1.6px 1.6px at 7% 14%,#fff,transparent),radial-gradient(1.4px 1.4px at 23% 38%,#fffc,transparent),radial-gradient(2px 2px at 41% 9%,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 31%,#fffa,transparent),radial-gradient(1.8px 1.8px at 72% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 88% 40%,#fffc,transparent),radial-gradient(1.6px 1.6px at 94% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 14% 62%,#fff8,transparent),radial-gradient(1.4px 1.4px at 50% 55%,#fff6,transparent),radial-gradient(1.6px 1.6px at 80% 66%,#fff8,transparent)}
-@keyframes gtw{to{opacity:.4}}
+.gm-sky{position:absolute;inset:0;pointer-events:none;opacity:.75;background-image:radial-gradient(1.6px 1.6px at 7% 14%,#fff,transparent),radial-gradient(1.4px 1.4px at 23% 38%,#fffc,transparent),radial-gradient(2px 2px at 41% 9%,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 31%,#fffa,transparent),radial-gradient(1.8px 1.8px at 72% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 88% 40%,#fffc,transparent),radial-gradient(1.6px 1.6px at 94% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 14% 62%,#fff8,transparent),radial-gradient(1.4px 1.4px at 50% 55%,#fff6,transparent),radial-gradient(1.6px 1.6px at 80% 66%,#fff8,transparent)}
 .gm-in{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:1.6cqmin;padding:2.4cqmin 2.8cqmin}
 .gm-top{display:flex;align-items:center;gap:1.8cqmin;font-weight:800;min-width:0}
 .gm-pill{background:linear-gradient(90deg,#f97316,#db2777);padding:.8cqmin 1.9cqmin;border-radius:99px;font-size:2.3cqmin;letter-spacing:.08em;white-space:nowrap;box-shadow:0 .5cqmin 0 #9d174d}
@@ -150,8 +155,8 @@ const CSS=`
 .gm-timer{position:relative;width:9cqmin;height:9cqmin;flex:none}
 .gm-timer svg{width:100%;height:100%;transform:rotate(-90deg)}
 .gm-timer circle{fill:none;stroke-width:5}
-.gm-timer .bg{stroke:#ffffff26}.gm-timer .fg{stroke:#4ade80;stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .3s}
-.gm-timer.warn .fg{stroke:#ef4444}.gm-timer.warn b{color:#fca5a5;animation:gpulse .5s ease-in-out infinite alternate}
+.gm-timer .bg{stroke:#ffffff26}.gm-timer .fg{stroke:#4ade80;stroke-linecap:round;transition:stroke .3s}
+.gm-timer.warn .fg{stroke:#ef4444}.gm-timer.warn b{color:#fca5a5}
 .gm-timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:3.4cqmin}
 @keyframes gpulse{to{transform:scale(1.12)}}
 .gm-main{display:grid;grid-template-columns:1.05fr 1fr;gap:2.6cqmin;min-height:0}
@@ -219,7 +224,7 @@ const CSS=`
 .gm-ov.fin{background:radial-gradient(circle at 50% 45%,#3b0f8cee,#0b0820fa 70%)}
 @keyframes gfade{from{opacity:0}}
 .gm-ovb{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4cqmin;max-width:94cqw}
-.gm-ovboss{width:min(52cqh,38cqw);aspect-ratio:1}.gm-ovboss svg{width:100%;height:100%;overflow:visible}
+.gm-ovboss{position:relative;width:min(52cqh,38cqw);aspect-ratio:1}
 .gm-kick{letter-spacing:.32em;font-weight:900;color:#facc15;font-size:2.6cqmin}
 .gm-ov h1{font-size:7.6cqmin;margin:.8cqmin 0 1.2cqmin;line-height:1;font-weight:900;background:linear-gradient(#fff 30%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .5cqmin 0 #0008)}
 .gm-ov.won h1{background:linear-gradient(#fef08a 20%,#f59e0b);-webkit-background-clip:text;background-clip:text}
@@ -235,56 +240,42 @@ const CSS=`
 .gm-stat b{display:block;font-size:3.4cqmin;line-height:1.1;overflow-wrap:anywhere}.gm-stat small{display:block;font-size:2cqmin;font-weight:700;opacity:.75;margin-top:.4cqmin}
 .gm-scene{display:flex;align-items:flex-end;justify-content:center;gap:2cqmin;height:min(30cqh,24cqw);margin:0 auto 1.4cqmin}
 .gm-ko{position:relative;height:92%;margin-right:1cqmin;aspect-ratio:1;transform:rotate(-80deg) translateX(-14%);animation:gko .8s cubic-bezier(.3,1.5,.5,1) backwards}
-.gm-ko svg{width:100%;height:100%;overflow:visible;filter:saturate(.75)}
+.gm-ko img{width:100%;height:100%;display:block}
 @keyframes gko{from{transform:rotate(0) translateY(-30%);opacity:0}}
 .gm-dz{position:absolute;left:50%;top:50%;font-size:5cqmin;animation:gdz 1.6s linear infinite;transform-origin:0 0}
 .gm-dz.b{animation-delay:-.53s}.gm-dz.c{animation-delay:-1.06s}
 @keyframes gdz{from{transform:rotate(80deg) rotate(0) translate(7cqmin) rotate(0)}to{transform:rotate(80deg) rotate(360deg) translate(7cqmin) rotate(-360deg)}}
 .gm-crew{position:relative;display:flex;align-items:flex-end;height:100%}
-.gm-hero{height:100%;aspect-ratio:100/140;margin:0 -1.4cqmin}.gm-hero svg{width:100%;height:100%;overflow:visible}
-.gm-hero.joy .hb{animation:ghop .7s ease-in-out infinite;animation-delay:var(--d);transform-origin:50px 130px}
-@keyframes ghop{0%,100%{transform:none}40%{transform:translateY(-12px) scale(1.03,.97)}}
-.gm-hero.sad{filter:saturate(.55) brightness(.85)}
-.gm-hero.sad .hh{transform:translateY(4px) rotate(-4deg);transform-origin:50px 72px}
-.gm-hero.sad .hb{animation:gsway 3s ease-in-out infinite;animation-delay:var(--d);transform-origin:50px 130px}
-@keyframes gsway{50%{transform:rotate(2deg) translateY(2px)}}
+.gm-hero{height:100%;aspect-ratio:100/140;margin:0 -1.4cqmin}.gm-hero img{width:100%;height:100%;display:block}
+.gm-hero.joy{animation:ghop .7s ease-in-out infinite;animation-delay:var(--d);will-change:transform}
+@keyframes ghop{0%,100%{transform:none}40%{transform:translateY(-9%)}}
+.gm-hero.sad img{opacity:.8}
 .gm-rain{position:absolute;left:50%;top:-16%;transform:translateX(-50%);width:100%;height:40%;pointer-events:none}
 .gm-rain b{display:block;text-align:center;font-size:8cqmin;letter-spacing:-2cqmin;line-height:1;filter:grayscale(1) brightness(.8)}
 .gm-rain i{position:absolute;top:55%;width:.4cqmin;height:2.4cqmin;border-radius:9px;background:#7dd3fc;animation:gdrop 1s linear infinite;opacity:0}
 .gm-rain i:nth-of-type(1){left:18%}.gm-rain i:nth-of-type(2){left:42%;animation-delay:-.4s}.gm-rain i:nth-of-type(3){left:52%;animation-delay:-.7s}.gm-rain i:nth-of-type(4){left:62%;animation-delay:-.2s}.gm-rain i:nth-of-type(5){left:82%;animation-delay:-.55s}
 @keyframes gdrop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(14cqh);opacity:0}}
-.rm .gm-hero .hb,.rm .gm-dz,.rm .gm-rain i{animation:none}
 .gm-nextb{margin-top:2cqmin;font-weight:800;font-size:2.6cqmin;color:#c4b5fd}
 .gm-wait{margin-top:2cqmin;font-size:2.4cqmin;opacity:.7}
-/* jefe animado */
-.gb .bd{animation:gbob 2.6s ease-in-out infinite;transform-origin:100px 192px}
-@keyframes gbob{50%{transform:translateY(-6px) scale(1.025,.975)}}
-.gb .sh{animation:gsh 2.6s ease-in-out infinite;transform-origin:100px 200px}
-@keyframes gsh{50%{transform:scaleX(.86);opacity:.28}}
-.gb .ey{animation:gblink 5s infinite;transform-box:fill-box;transform-origin:center}
-@keyframes gblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-.gb .pu{animation:glook 6s ease-in-out infinite}
-@keyframes glook{0%,100%{transform:translate(0)}30%{transform:translate(-3px,1px)}62%{transform:translate(3px,2px)}}
-.gb .wg{animation:gwg 1.3s ease-in-out infinite;transform-origin:62px 96px}
-@keyframes gwg{50%{transform:rotate(-12deg)}}
-.gb .tn{animation:gtn 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
-@keyframes gtn{50%{transform:rotate(9deg)}}
-.gb .am{animation:gam 1.8s ease-in-out infinite;transform-origin:30px 120px}
-@keyframes gam{50%{transform:rotate(10deg)}}
-.gb .br{opacity:0;transition:opacity .4s}
-.gb .mo{transform-box:fill-box;transform-origin:50% 20%}
-.gb.rage .br{opacity:1}.gb.rage .bd{animation-duration:1.1s}.gb.rage .ir{fill:#ef4444}.gb.rage{filter:drop-shadow(0 0 2.6cqmin #ef4444cc)}
-.gb.roar .mo{animation:groar 1s}
-@keyframes groar{25%,70%{transform:scale(1.15,1.9)}}
-.gb.laugh .bd{animation:glaugh .25s ease-in-out 6}
-@keyframes glaugh{50%{transform:translateY(-10px) rotate(2deg)}}
-.gb.enter{animation:genter 1.3s cubic-bezier(.2,1.3,.4,1) backwards}
-@keyframes genter{0%{transform:scale(.25) translateY(25%);filter:brightness(0);opacity:0}55%{filter:brightness(0);opacity:1}100%{transform:none;filter:none}}
-.gb.dead{animation:gdie 1.5s forwards}
-@keyframes gdie{0%{transform:none}15%{transform:translate(-3%,0) rotate(-4deg)}30%{transform:translate(3%,0) rotate(4deg)}45%{transform:translate(-3%,0) rotate(-4deg);filter:brightness(1.6)}100%{transform:scale(0) rotate(30deg);opacity:0;filter:brightness(5)}}
-.gb.flee{animation:gflee 2s forwards}
+/* jefe: imagen fija; solo se mueve el contenedor (barato para el celular) */
+.gm-boss .bf,.gm-ovboss .bf{position:absolute;inset:0;animation:gbob 2.6s ease-in-out infinite;will-change:transform}
+@keyframes gbob{50%{transform:translateY(-3%) scale(1.02,.98)}}
+.gm-boss img,.gm-ovboss img{position:absolute;inset:0;width:100%;height:100%}
+.gm-boss img.r{opacity:0;transition:opacity .4s}
+.gm-boss .gl{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,#ef444470,transparent 62%);opacity:0;transition:opacity .4s}
+.gm-boss.rage img.r,.gm-boss.rage .gl{opacity:1}.gm-boss.rage .bf{animation-duration:1.1s}
+.gm-boss.roar{animation:groar .9s}
+@keyframes groar{25%,70%{transform:scale(1.08) rotate(-2deg)}}
+.gm-boss.laugh{animation:glaugh .25s ease-in-out 6}
+@keyframes glaugh{50%{transform:translateY(-4%) rotate(3deg)}}
+.gm-boss.enter,.gm-ovboss.enter{animation:genter 1.3s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes genter{0%{transform:scale(.25) translateY(25%);opacity:0}100%{transform:none}}
+.gm-boss.dead{animation:gdie 1.5s forwards}
+@keyframes gdie{0%{transform:none}15%{transform:translate(-3%,0) rotate(-4deg)}30%{transform:translate(3%,0) rotate(4deg)}45%{transform:translate(-3%,0) rotate(-4deg)}100%{transform:scale(0) rotate(30deg);opacity:0}}
+.gm-boss.flee{animation:gflee 2s forwards}
 @keyframes gflee{30%{transform:translateY(-6%) scale(1.06)}100%{transform:translate(80%,-40%) scale(.15) rotate(20deg);opacity:0}}
-.rm .gb .bd,.rm .gb .sh,.rm .gb .wg,.rm .gb .tn,.rm .gb .am,.rm .gm-sky{animation:none}
+@media (prefers-reduced-motion:reduce){.gm-boss .bf,.gm-ovboss .bf,.gm-hero,.gm-dz,.gm-rain i,.gmhero .hb img{animation:none!important}}
+.rm .gm-boss .bf,.rm .gm-ovboss .bf,.rm .gm-hero,.rm .gm-dz,.rm .gm-rain i,.rm .gmhero .hb img{animation:none!important}
 @container (aspect-ratio < 1){
  .gm-in{padding:2.2cqw 3cqw;gap:1.6cqw}
  .gm-main{grid-template-columns:1fr;grid-template-rows:minmax(0,40%) minmax(0,1fr);gap:2cqw}
@@ -319,16 +310,16 @@ const CSS=`
 @media(max-width:520px){.gm-ctl{gap:6px;padding-left:8px;padding-right:8px}.gm-btns{gap:6px}.gm-cam{width:84px}.gm-bt{min-height:44px;padding:0 12px;font-size:14px}.gm-bt.ic{width:44px}.gm-bt .tx{display:none}.gm-bt.pri .tx{display:inline}.gm-bt.pri{padding:0 18px}}
 /* pantalla de preparación */
 .gmhero{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;border-radius:24px;padding:18px 20px;color:#fff;background:radial-gradient(circle at 15% 80%,#7c3aed88,transparent 55%),linear-gradient(120deg,#1e1b4b,#4c1d95 60%,#7e22ce);box-shadow:0 14px 32px #4c1d9540}
-.gmhero .hb{width:118px;height:118px;flex:none}.gmhero .hb svg{width:100%;height:100%;overflow:visible}
+.gmhero .hb{width:118px;height:118px;flex:none}.gmhero .hb img{width:100%;height:100%;display:block;animation:gbob 2.6s ease-in-out infinite;will-change:transform}
 .gmhero .k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#facc15;color:#422006;padding:4px 10px;border-radius:99px}
 .gmhero h2{margin:8px 0 4px;font-size:22px;font-weight:900;line-height:1.1}.gmhero p{margin:0;font-size:13.5px;opacity:.85;line-height:1.4}
 @media(max-width:480px){.gmhero{flex-direction:column;text-align:center}.gmhero .hb{width:130px;height:130px}}
-.gmhero .hb{position:relative}.gmhero .hb.mys svg{filter:brightness(0) drop-shadow(0 0 10px #a78bfa)}.gmhero .hb.mys b{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;font-weight:900;color:#facc15;text-shadow:0 3px 0 #0008}
+.gmhero .hb{position:relative}.gmhero .hb.mys img{filter:brightness(0);opacity:.85;animation:none}.gmhero .hb.mys b{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;font-weight:900;color:#facc15;text-shadow:0 3px 0 #0008}
 .gmbosses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(min-width:640px){.gmbosses{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .gmb{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:18px;border:1.5px solid var(--line);background:#fff;box-shadow:var(--shadow);text-align:center}
 .gmb.on{border-color:#7c3aed;background:#f5f0ff;box-shadow:0 0 0 3px #7c3aed33}
-.gmb .bi{width:64px;height:64px;display:grid;place-items:center}.gmb .bi svg{width:100%;height:100%;overflow:visible}.gmb .bi.rq{font-size:40px}
+.gmb .bi{width:64px;height:64px;display:grid;place-items:center}.gmb .bi img{width:100%;height:100%;display:block}.gmb .bi.rq{font-size:40px}
 .gmb .bn{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.2;min-height:2.4em;display:flex;align-items:center}
 .gmb .bw{position:absolute;top:6px;right:6px;font-size:11px;font-weight:800;background:#fef3c7;color:#92400e;border-radius:99px;padding:2px 7px}
 .gmwon{margin:10px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
@@ -348,7 +339,7 @@ const stepOf=n=>Math.max(70,Math.min(300,2400/Math.max(1,n)));
 const durOf=a=>650+a.hits.length*stepOf(a.hits.length)+600+(a.hits.length?0:1200)+(a.ctr?1900:0)+(a.rage?1700:0)+300;
 function confetti(cv,mode,x0=.5,y0=.5){
  const r=cv.getBoundingClientRect();if(!r.width)return;const w=cv.width=Math.round(r.width),h=cv.height=Math.round(r.height),ctx=cv.getContext('2d');
- const cols=['#facc15','#f472b6','#60a5fa','#4ade80','#f97316','#a78bfa','#ffffff'],P=[],n=mode==='burst'?160:200,sz=Math.max(5,Math.min(w,h)/90);
+ const cols=['#facc15','#f472b6','#60a5fa','#4ade80','#f97316','#a78bfa','#ffffff'],P=[],n=mode==='burst'?110:130,sz=Math.max(5,Math.min(w,h)/90);
  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(4+Math.random()*12)*sz/6;P.push(mode==='burst'?{x:x0*w,y:y0*h,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,g:.28}:{x:Math.random()*w,y:-Math.random()*h*.9,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.04});const p=P[i];p.s=sz*(.6+Math.random()*.9);p.c=cols[i%cols.length];p.r=Math.random()*6;p.vr=(Math.random()-.5)*.4}
  const t0=performance.now();cv._run=(cv._run||0)+1;const id=cv._run;
  const f=now=>{if(cv._run!==id||!cv.isConnected)return;ctx.clearRect(0,0,w,h);let alive=0;for(const p of P){p.vy+=p.g;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<h+20){alive++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()}}
@@ -375,7 +366,7 @@ class View{
   this.tok++;this.anim=false;this.tEnd=0;this.atkId=null;this.bi=-1;this.ph=null;this.qkey=null;this.ended=false;
   this.host.innerHTML=`<div class="gm" translate="no"><div class="gm-sky"></div><div class="gm-in">
    <div class="gm-top"><span class="gm-pill">🎮 ${esc(A.tr('Modo Juego')).toUpperCase()}</span><span class="gm-qn"></span><span class="gm-btag"></span><span class="gm-sp"></span><span class="gm-hearts"></span><div class="gm-timer hide"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" cx="22" cy="22" r="19" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg><b></b></div></div>
-   <div class="gm-main"><div class="gm-arena"><div class="gm-plate"></div><div class="gm-hp"><em></em><i></i><span></span></div><div class="gm-bwrap"><div class="gm-boss gb"></div><div class="gm-fx"></div><div class="gm-combo"></div></div></div>
+   <div class="gm-main"><div class="gm-arena"><div class="gm-plate"></div><div class="gm-hp"><em></em><i></i><span></span></div><div class="gm-bwrap"><div class="gm-boss"></div><div class="gm-fx"></div><div class="gm-combo"></div></div></div>
    <div class="gm-side"><div class="gm-card blank"></div><div class="gm-info"></div></div></div></div>
    <div class="gm-ban"></div><div class="gm-ov hide"></div><div class="gm-flash"></div><canvas class="gm-cf"></canvas></div>`;
   this.root=this.host.querySelector('.gm');this.boss=this.q('.gm-boss')}
@@ -386,7 +377,7 @@ class View{
   const p=this.g;
   if(!this.root||!this.root.isConnected||!p||p.run!==g.run){this.g=g;this.mount()}else this.g=g;
   const key=g.run+':'+g.qi;if('img' in g.q)this.imgs[key]={img:g.q.img,oi:g.q.oi||[]};
-  if(this.bi!==g.bi){this.bi=g.bi;this.boss.innerHTML=bossSVG(g.bi);this.q('.gm-plate').innerHTML=`${esc(T('b'+(g.bi%5)))}<span>${esc(T('lvl',g.lv))}</span>`}
+  if(this.bi!==g.bi){this.bi=g.bi;this.boss.innerHTML=bossLive(g.bi);this.q('.gm-plate').innerHTML=`${esc(T('b'+(g.bi%5)))}<span>${esc(T('lvl',g.lv))}</span>`}
   this.boss.classList.toggle('rage',!!g.rage&&!(this.anim&&g.atk?.rage));
   this.setMusic(!!g.mu&&/^(ask|atk|res|bomb)$/.test(g.ph),!!g.rage);
   this.q('.gm-qn').textContent=T('q',g.qi+1,g.nq);
@@ -430,7 +421,7 @@ class View{
  roar(){this.boss.classList.remove('roar');void this.boss.offsetWidth;this.boss.classList.add('roar')}
  intro(g){
   const ov=this.q('.gm-ov');ov.className='gm-ov';const story=T('s'+(g.bi%5));
-  ov.innerHTML=`<div class="gm-ovb"><div class="gm-ovboss gb enter">${bossSVG(g.bi)}</div><div><div class="gm-kick">${esc(T('mission'))} · ${esc(T('lvl',g.lv))}</div><h1>${esc(T('b'+(g.bi%5)))}</h1><p><span class="gm-ty"></span></p>
+  ov.innerHTML=`<div class="gm-ovb"><div class="gm-ovboss enter"><div class="bf">${img(bossURL(g.bi))}</div></div><div><div class="gm-kick">${esc(T('mission'))} · ${esc(T('lvl',g.lv))}</div><h1>${esc(T('b'+(g.bi%5)))}</h1><p><span class="gm-ty"></span></p>
    <div class="gm-tags"><span>❤️ ${esc(T('life',fmtN(g.mx)))}</span><span>📝 ${esc(T('qs',g.nq))}</span><span>🦸 ${esc(T('heroes',g.st.length))}</span></div>${this.ctl?'':`<div class="gm-wait">${esc(T('wait'))}</div>`}</div></div>`;
   this.snd('drum');setTimeout(()=>this.snd('roar'),900);
   const ty=ov.querySelector('.gm-ty'),tok=this.tok;let i=0;ty.classList.add('gm-typing');
@@ -491,9 +482,9 @@ class View{
  tick(){
   if(!this.root||!this.g||this.g.ph!=='ask'||!this.tEnd)return;
   const left=Math.max(0,this.tEnd-Date.now()),sec=Math.ceil(left/1000),tt=(this.g.tt||30)*1000,tm=this.q('.gm-timer');
-  tm.querySelector('b').textContent=sec;tm.querySelector('.fg').style.strokeDashoffset=String(119.4*(1-Math.min(1,left/tt)));
-  const warn=sec<=(this.g.bomb?10:5);tm.classList.toggle('warn',warn&&sec>0);
-  if(sec!==this.lastSec){this.lastSec=sec;if(warn&&sec>0)this.snd('tick',sec<=3)}}
+  if(sec===this.lastSec)return;this.lastSec=sec; // solo se toca la pantalla una vez por segundo
+  tm.querySelector('b').textContent=sec;tm.querySelector('.fg').style.strokeDashoffset=String(119.4*(1-Math.min(1,sec*1000/tt)));
+  const warn=sec<=(this.g.bomb?10:5);tm.classList.toggle('warn',warn&&sec>0);if(warn&&sec>0)this.snd('tick',sec<=3)}
 }
 
 /* ---------- Partida (equipo del docente) ---------- */
@@ -622,12 +613,12 @@ function setup(){
   const ready=c&&c.students.length&&q&&okQ(q);
   const sw=(id,on,t,d)=>`<div class="setrow"><div class="grow"><b style="color:var(--ink)">${esc(t)}</b><div class="muted small">${esc(d)}</div></div><button class="switch ${on?'on':''}" id="${id}" role="switch" aria-checked="${on}" aria-label="${esc(t)}"></button></div>`;
   A.$('app').innerHTML=`${A.topbar('Modo Juego','#/')}
-  <div class="gmhero" translate="no"><div class="hb gb ${rnd?'mys':''}">${bossSVG(rnd?0:bsel)}${rnd?'<b>?</b>':''}</div><div><span class="k">${esc(T('heroT'))} · ${esc(T('lvl',lv))}</span><h2>${esc(rnd?T('rndN'):T('b'+bsel))}</h2><p>${esc(T('heroP'))}</p></div></div>
+  <div class="gmhero" translate="no"><div class="hb ${rnd?'mys':''}">${img(bossURL(rnd?0:bsel))}${rnd?'<b>?</b>':''}</div><div><span class="k">${esc(T('heroT'))} · ${esc(T('lvl',lv))}</span><h2>${esc(rnd?T('rndN'):T('b'+bsel))}</h2><p>${esc(T('heroP'))}</p></div></div>
   ${A.classSel(cid,'','1. Clase')}
   ${c&&!c.students.length?`<p class="msg">${esc(T('needSt'))}</p>`:''}
   <h2 class="sec" translate="no">${esc(T('quiz'))}</h2><div class="stack" translate="no">${qs.length?qs.map(x=>{const n=x.questions.filter(A.isGraded).length;return `<button class="pick ${x.id===qid?'on':''}" data-q="${x.id}"><div class="radio"></div><div class="grow"><b style="color:var(--ink)">${esc(x.title)}</b><div class="muted small">${esc(n===1?T('nq1'):T('nq',n))}</div></div>${A.ic('clip')}</button>`}).join(''):`<div class="card empty">${esc(T('noQuiz'))}<div style="margin-top:12px"><button class="btn light sm" data-go="#/cuestionarios">${esc(T('mkQuiz'))}</button></div></div>`}</div>
   <h2 class="sec" translate="no">${esc(T('boss'))}</h2>
-  <div class="gmbosses" translate="no">${[0,1,2,3,4].map(i=>`<button class="gmb ${bsel===i?'on':''}" data-b="${i}"><span class="bi gb">${bossSVG(i)}</span><span class="bn">${esc(T('b'+i))}</span>${won[i]?`<span class="bw">🏆${won[i]>1?' ×'+won[i]:''}</span>`:''}</button>`).join('')}<button class="gmb ${rnd?'on':''}" data-b="r"><span class="bi rq">🎲</span><span class="bn">${esc(T('rnd'))}</span></button></div>
+  <div class="gmbosses" translate="no">${[0,1,2,3,4].map(i=>`<button class="gmb ${bsel===i?'on':''}" data-b="${i}"><span class="bi">${img(bossURL(i))}</span><span class="bn">${esc(T('b'+i))}</span>${won[i]?`<span class="bw">🏆${won[i]>1?' ×'+won[i]:''}</span>`:''}</button>`).join('')}<button class="gmb ${rnd?'on':''}" data-b="r"><span class="bi rq">🎲</span><span class="bn">${esc(T('rnd'))}</span></button></div>
   <p class="gmwon" translate="no">🏆 ${esc(T('won',nWon))}</p>
   <h2 class="sec" translate="no">${esc(T('opts4'))}</h2>
   <div class="card" translate="no" style="padding-top:6px;padding-bottom:6px">

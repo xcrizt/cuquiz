@@ -2376,7 +2376,7 @@ function route(){
 
 
 /* ===== Modo Juego (archivo aparte: se carga solo al entrar) ===== */
-const loadGame=()=>window.CQGame?Promise.resolve():lib('../juego.js?v=4');
+const loadGame=()=>window.CQGame?Promise.resolve():lib('../juego.js?v=5');
 let gameShown=false;
 function renderGame(){$('app').innerHTML=`${topbar('Modo Juego')}<div class="card empty">Cargando…</div>`;loadGame().then(()=>{if(screen==='juego')window.CQGame.setup()}).catch(()=>{if(screen==='juego')$('app').innerHTML=`${topbar('Modo Juego')}<div class="card empty">No se pudo cargar el Modo Juego. Revisa tu conexión e inténtalo de nuevo.</div>`})}
 function showGame(g){if(!g){if(gameShown){gameShown=false;window.CQGame?.hide();renderProjection()}return}loadGame().then(()=>{if(!$('projectionShell').classList.contains('hide')){gameShown=true;window.CQGame.show($('projectionHost'),g)}}).catch(()=>{})}
