@@ -3815,8 +3815,8 @@ initDetector();
 const boot=()=>{
 if(curHash==='#projector'){setProjectionMode(true)}
 else if(curHash==='#pantalla'){startDisplay()}
-else if(matchMedia('(display-mode: standalone)').matches||navigator.standalone||store.get('cuquiz_splash')===new Date().toDateString()){$('splash').remove();route()}
-else{store.set('cuquiz_splash',new Date().toDateString());const sp=$('splash');sp.innerHTML=logoV();sp.classList.remove('hide');setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)},1100);route()}
+else if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){$('splash').remove();route()}
+else{const sp=$('splash');sp.innerHTML=logoV();sp.classList.remove('hide');setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)},1100);route()}
 };
 if(LANG==='es')boot();else loadI18n().then(()=>{if(LANG!=='es')applyLang(LANG,false);boot()},boot);
 })();
