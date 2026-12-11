@@ -2380,7 +2380,7 @@ function route(){
  const app=$('app');app.classList.toggle('wide',['pregunta','escanear','resultado','lista','clima','ruleta'].includes(screen));
  if(screen!=='clima'&&S.projView){S.projView=null;save()}
  if(!S.profile.name){renderRegister();return}
- const R={'':renderHome,clases:renderClasses,clase:renderClass,tarjetas:renderCardsScreen,cuestionarios:renderQuizzes,cuestionario:renderQuiz,pregunta:renderEditor,evaluar:renderSetup,escanear:renderScan,proyector:renderProjectorControl,resultados:()=>params[0]==='lista'?renderHistory():renderProgress(),resultado:renderResult,ajustes:renderSettings,asistencia:renderAttendance,lista:renderAttScan,'reporte-asistencia':renderAttReport,termometro:renderMood,clima:renderMoodScan,'historial-clima':renderMoodHistory,inclusion:renderInclusion,batalla:renderBattle,progreso:renderProgress,equipos:renderTeams,encuesta:renderQuickPoll,ruleta:renderWheel,juego:renderGame,puntos:renderPts};
+ const R={'':renderHome,clases:renderClasses,clase:renderClass,tarjetas:renderCardsScreen,cuestionarios:renderQuizzes,cuestionario:renderQuiz,pregunta:renderEditor,evaluar:renderSetup,escanear:renderScan,proyector:renderProjectorControl,resultados:()=>params[0]==='lista'?renderHistory():renderProgress(),resultado:renderResult,ajustes:renderSettings,asistencia:renderAttendance,lista:renderAttScan,'reporte-asistencia':renderAttReport,termometro:renderMood,clima:renderMoodScan,'historial-clima':renderMoodHistory,inclusion:renderInclusion,batalla:renderBattle,progreso:renderProgress,equipos:renderTeams,encuesta:renderQuickPoll,ruleta:renderWheel,puntos:renderPts};
  (R[screen]||renderHome)();
  drawNav();
  if(remote.conn?.open)sendRemote();remotePill();
@@ -2448,7 +2448,7 @@ function renderHome(){
   <button class="act" data-go="${tc?'#/tarjetas/'+tc:'#/clases'}"><div class="ibox">${ic('print')}</div>Tarjetas</button>
  </div>
  <button class="gametile pts" data-go="#/puntos"><span class="gt-ic">${ic('star')}</span><span class="grow"><b>Puntos y premios</b><small>Suma puntos de participación con las tarjetas y canjéalos por premios.</small></span><span class="gt-go">Abrir</span></button>
- <button class="gametile" data-go="#/juego"><span class="gt-ic">${ic('game')}</span><span class="grow"><b>Modo Juego</b><small>Jefe final: toda la clase contra un monstruo. No cambia las notas.</small></span><span class="gt-go">¡Jugar!</span></button>
+ 
  </div></div>`;
  $('todayBtn')&&($('todayBtn').onclick=async()=>{if(S.classes.length<2){go('#/clase/'+c.id);return}const id=await pickClassModal(c.id);if(id){setToday(id);renderHome()}});
 }
@@ -3790,7 +3790,7 @@ async function startDisplay(){
 function stopDisplay(){disp.on=false;clearTimeout(disp.retry);try{disp.conn?.close()}catch(e){}try{disp.peer?.destroy()}catch(e){}disp.peer=null;disp.conn=null;disp.sess=null;disp.lives={}}
 function displayIdleHTML(){
  return `<div class="pstage dwait"><div class="ptop">${logoH()}<span class="divider"></span><span class="live-pill"><i></i>PANTALLA</span></div>
- <div class="didle"><div class="didle-ok">📺</div><h2>Pantalla conectada</h2><p>Abre en tu celular una evaluación, la ruleta, una encuesta, el termómetro, Puntos o el Modo Juego y aparecerá aquí.</p><span class="dw-st"><i></i><span>Código</span><b>${safe(disp.code)}</b></span></div></div>`}
+ <div class="didle"><div class="didle-ok">📺</div><h2>Pantalla conectada</h2><p>Abre en tu celular una evaluación, la ruleta, una encuesta, el termómetro o Puntos y aparecerá aquí.</p><span class="dw-st"><i></i><span>Código</span><b>${safe(disp.code)}</b></span></div></div>`}
 function displayWaitHTML(){
  const url=location.href.split('#')[0]+'#/conectar/'+disp.code;let qr='';
  if(disp.code&&window.qrcode){try{const q=qrcode(0,'M');q.addData(url);q.make();qr=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}}
