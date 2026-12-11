@@ -52,7 +52,7 @@ const ptsOf=(c,st)=>Math.max(0,+(c.pts[st.sid]||0));
 function add(c,st,n){c.pts[st.sid]=Math.max(0,ptsOf(c,st)+n);A.save();const v=document.querySelector(`[data-v="${st.sid}"]`);if(v){v.textContent=c.pts[st.sid];v.classList.remove('flash');void v.offsetWidth;if(n>0)v.classList.add('flash')}drawTotal(c)}
 function drawTotal(c){const el=$('ptTot');if(el)el.textContent=T('total',c.students.reduce((x,s)=>x+ptsOf(c,s),0))}
 function render(fromRoute){
- if(!$('ptCSS')){const s=document.createElement('style');s.id='ptCSS';s.textContent=CSS;document.head.appendChild(s)}
+ css();
  if(fromRoute&&A.params?.[0]&&A.getClass(A.params[0]))cid=A.params[0];
  if(!A.getClass(cid))cid=A.todayClass()?.id;const c=cls();
  if(!c){A.$('app').innerHTML=`${A.topbar('Puntos y premios','#/')}${A.classSel(null)}`;return}
@@ -102,11 +102,17 @@ async function ask(c,st,k){
  paused=true;const ok=await A.ask(T('ask'),T('askT',st.name,p.t,p.cost,have-p.cost),T('ok'));paused=false;
  if(!ok)return;c.pts[st.sid]=have-p.cost;c.redeems.unshift({sid:st.sid,n:st.name,k,t:p.t,cost:p.cost,at:Date.now()});c.redeems.length=Math.min(c.redeems.length,100);A.save();A.play('fanfare');A.buzz([60,80,60]);
  A.toast(T('done',st.name,p.t));const on=camOn;render();if(on){camOn=false;startCam()}}
+function rankData(c){return{t:c.name,rows:c.students.map(s=>[s.name,ptsOf(c,s)]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,10),pz:c.prizes.map(p=>[p.t||'',p.cost])}}
+function rankHTML(d,remote){const mx=Math.max(1,...d.rows.map(r=>r[1]));
+ return `${remote?'':`<button class="x" aria-label="${esc(T('close'))}">✕</button>`}<h1>⭐ ${esc(T('rankT'))}<small>${esc(d.t)}</small></h1><ol>${d.rows.map(([n,v],i)=>`<li><i>${['🥇','🥈','🥉'][i]||i+1}</i><span class="nm">${esc(n)}</span><span class="bar"><span style="width:${100*v/mx}%"></span></span><b>${v}</b></li>`).join('')}</ol>
+ <div class="pz">${d.pz.map(([t,cost],i)=>`<div style="background:${COL[L[i]]}"><b>${L[i]}</b>${esc(t||'—')}<br>${cost} ${esc(T('pts'))}</div>`).join('')}</div>`}
+function css(){if(!$('ptCSS')){const s=document.createElement('style');s.id='ptCSS';s.textContent=CSS;document.head.appendChild(s)}}
 function ranking(c){
- const sts=c.students.map(s=>({n:s.name,v:ptsOf(c,s)})).sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n)).slice(0,10),mx=Math.max(1,...sts.map(s=>s.v));
  const el=document.createElement('div');el.className='pt-rk';el.id='ptRk';el.setAttribute('translate','no');
- el.innerHTML=`<button class="x" aria-label="${esc(T('close'))}">✕</button><h1>⭐ ${esc(T('rankT'))}<small>${esc(c.name)}</small></h1><ol>${sts.map((s,i)=>`<li><i>${['🥇','🥈','🥉'][i]||i+1}</i><span class="nm">${esc(s.n)}</span><span class="bar"><span style="width:${100*s.v/mx}%"></span></span><b>${s.v}</b></li>`).join('')}</ol>
- <div class="pz">${c.prizes.map((p,i)=>`<div style="background:${COL[L[i]]}"><b>${L[i]}</b>${esc(p.t||'—')}<br>${p.cost} ${esc(T('pts'))}</div>`).join('')}</div>`;
+ el.innerHTML=rankHTML(rankData(c));
  document.body.appendChild(el);A.enterFullscreen();el.querySelector('.x').onclick=()=>{A.leaveFullscreen();el.remove()}}
-window.CQPts={render:()=>render(true),scan};
+// Pantalla remota: mientras estás en Puntos, la otra pantalla muestra el ranking en vivo
+const payload=()=>{const c=A.screen==='puntos'&&cls();return c?rankData(prep(c)):null};
+const remoteHTML=d=>{css();return `<div class="pt-rk" translate="no" style="position:absolute">${rankHTML(d,true)}</div>`};
+window.CQPts={render:()=>render(true),scan,payload,remoteHTML};
 })();
