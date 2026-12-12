@@ -74,7 +74,8 @@ const BOSSES=[
   return s+`<ellipse cx="72" cy="52" rx="22" ry="10" fill="#fff" opacity=".35" transform="rotate(-20 72 52)"/>`+bEyes([[70,80,19],[130,80,19]],'#16a34a',rage,ko)},
  // Explosivo: cabeza cuadrada de bloques verdes
  (ko,rage)=>{const P=['#4ade80','#22c55e','#16a34a','#15803d','#86efac'];let s=`<rect x="24" y="28" width="152" height="156" rx="6" fill="#15803d"/>`,r=7;
-  for(let y=0;y<8;y++)for(let x=0;x<8;x++){r=(r*37+11)%97;s+=`<rect x="${26+x*18.5}" y="${30+y*19}" width="18.5" height="19" fill="${P[r%5]}"/>`}
+  const d=['','','','',''];for(let y=0;y<8;y++)for(let x=0;x<8;x++){r=(r*37+11)%97;d[r%5]+=`M${26+x*18.5} ${30+y*19}h18.5v19h-18.5Z`}
+  d.forEach((p,k)=>{if(p)s+=`<path d="${p}" fill="${P[k]}"/>`});
   s+=`<rect x="24" y="28" width="152" height="156" rx="6" fill="none" stroke="#14532d" stroke-width="4"/>`;
   [[48,70],[116,70]].forEach(([x,y])=>{s+=`<rect x="${x}" y="${y}" width="36" height="34" fill="#fff" stroke="#14532d" stroke-width="3"/>`;
    if(ko){s+=bX(x+18,y+17,22,'#052e16');return}
