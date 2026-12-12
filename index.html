@@ -285,6 +285,15 @@ details.tune select.field{padding-right:36px;background-position:right 10px cent
 .switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
 .switch.on{background:var(--blue)}.switch.on:after{transform:translateX(22px)}
 .setrow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tsegs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 0}.tsegs button{min-height:36px;font-size:14px}.tsegs button.on{background:var(--soft);color:#1e3a8a;font-weight:800}
+.cd{position:relative;display:inline-grid;place-items:center;width:50px;height:50px;flex:none;--c:#16a34a;border-radius:50%}
+.cd svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.cd circle{fill:none;stroke-width:3.6}.cd .tr{stroke:#e6ebf3}
+.cd .tp{stroke:var(--c);stroke-linecap:round;stroke-dasharray:100;transition:stroke .4s}.cd.run .tp{transition:stroke-dashoffset 1s linear,stroke .4s}
+.cd b{position:relative;font-weight:800;font-size:18px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.cd.a{--c:#f59e0b}.cd.r{--c:#ef4444}.cd.r b{color:#dc2626}.cd.pause{--c:#94a3b8}.cd.pause b{color:#64748b}.cd.idle .tp{stroke-dashoffset:0}
+.cd.last{animation:cdpop 1s infinite}@keyframes cdpop{0%,45%,100%{transform:scale(1)}15%{transform:scale(1.12)}}
+.tmr{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 10px 8px 8px;border-radius:16px;background:#f5f7fb}.tmr b{color:var(--ink)}.tmr .iconbtn{width:40px;height:40px;min-height:0}
+.pstage .cd{width:min(6.6cqw,12cqh);height:min(6.6cqw,12cqh);margin:-2.4cqh 0;background:#fff;box-shadow:0 8px 24px #0f2a6b17}.pstage .cd circle{stroke-width:3}.pstage .cd b{font-size:min(2.5cqw,4.8cqh)}
 .setrow:last-child{border-bottom:0}
 
 /* Modal & toast */
@@ -2254,7 +2263,7 @@ const P={
  check:'<path d="M20 6 9 17l-5-5"/>',
  flag:'<path d="M4 22V4M4 4h13l-2.5 4.5L17 13H4"/>',
  thermo:'<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/><path d="M11.5 18.5v-6"/>',
- clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',pause:'<path d="M8 5v14M16 5v14"/>',tri:'<path d="M7 4.5v15L19 12z"/>',
  a11y:'<circle cx="12" cy="4.5" r="2"/><path d="M4.5 8.5 12 10l7.5-1.5M12 10v4.5M12 14.5 9 21M12 14.5l3 6.5"/>',
  speak:'<path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
  wheel:'<circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/>',
@@ -2284,7 +2293,7 @@ function trText(n){if(!trOrig.has(n)){if(LANG==='es'||trSkip(n))return;trOrig.se
 function trAttrs(el){if(!el.getAttribute)return;for(const a of TR_ATTR){if(!el.hasAttribute(a))continue;let o=trOrigA.get(el);if(!o){if(LANG==='es')continue;o={};trOrigA.set(el,o)}if(!(a in o))o[a]=el.getAttribute(a);const v=tr(o[a]);if(v!==el.getAttribute(a)){let m=trMineA.get(el);if(!m)trMineA.set(el,m={});m[a]=v;el.setAttribute(a,v)}}}
 function trWalk(root){if(root.nodeType===3){trText(root);return}if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE)$/.test(root.nodeName))return;trAttrs(root);const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode()){if(n.nodeType===3)trText(n);else trAttrs(n)}}
 const trObs=new MutationObserver(recs=>{for(const r of recs){if(r.type==='childList')r.addedNodes.forEach(trWalk);else if(r.type==='characterData'){if(trMine.get(r.target)!==r.target.nodeValue){trOrig.delete(r.target);trText(r.target)}}else{const el=r.target,a=r.attributeName,m=trMineA.get(el);if(!m||m[a]!==el.getAttribute(a)){const o=trOrigA.get(el);if(o)delete o[a];trAttrs(el)}}}});
-let i18nP=null;const loadI18n=()=>window.CQI18N?Promise.resolve():(i18nP??=new Promise((res,rej)=>{const e=document.createElement('script');e.src='i18n.js?v=1';e.onload=res;e.onerror=()=>{i18nP=null;rej()};document.head.appendChild(e)})).then(()=>{({I18N,I18N_DEMO,I18N_RE}=window.CQI18N);trCache.clear()});
+let i18nP=null;const loadI18n=()=>window.CQI18N?Promise.resolve():(i18nP??=new Promise((res,rej)=>{const e=document.createElement('script');e.src='i18n.js?v=2';e.onload=res;e.onerror=()=>{i18nP=null;rej()};document.head.appendChild(e)})).then(()=>{({I18N,I18N_DEMO,I18N_RE}=window.CQI18N);trCache.clear()});
 function applyLang(l,persist=true){if(!LANGS[l])return;if(l!=='es'&&!window.CQI18N){loadI18n().then(()=>applyLang(l,persist),()=>toast('No se pudo cargar el idioma. Revisa tu conexión.'));return}LANG=l;if(persist)store.set('cuquiz_lang',l);document.documentElement.lang=l;trObs.disconnect();trWalk(document.documentElement);if(l!=='es')trObs.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TR_ATTR});document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l))}
 const langSeg=()=>`<div class="seg seg3" translate="no">${Object.entries(LANGS).map(([k,v])=>`<button type="button" data-lang="${k}" class="${LANG===k?'on':''}">${v}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){e.preventDefault();applyLang(b.dataset.lang)}});
@@ -2629,10 +2638,10 @@ function renderQuickPoll(){
 
 /* ===== Iniciar evaluación ===== */
 function renderSetup(){
- let optOpen=false,battle=!!S.last.battle,rand=!!S.last.rand,cid=params[0]||S.last.classId,qid=params[1]||S.last.quizId;
+ let optOpen=false,battle=!!S.last.battle,rand=!!S.last.rand,tOn=!!S.last.tOn,tSec=S.last.tSec||30,cid=params[0]||S.last.classId,qid=params[1]||S.last.quizId;
  if(!getClass(cid))cid=S.classes[0]?.id;if(!getQuiz(qid))qid=S.quizzes[0]?.id;
  const draw=()=>{const c=getClass(cid),q=getQuiz(qid);const ok=c&&q&&c.students.length&&q.questions.length;
-  const canB=c&&c.students.length>=2,canR=q&&q.questions.length>1,hasOpt=canB||canR,on=[canB&&battle&&teamsReady(c)?'Batalla':'',canR&&rand?'Aleatorio':''].filter(Boolean);
+  const canB=c&&c.students.length>=2,canR=q&&q.questions.length>1,canT=q&&q.questions.length,hasOpt=canB||canR||canT,on=[canB&&battle&&teamsReady(c)?'Batalla':'',canR&&rand?'Aleatorio':'',canT&&tOn?`⏱ ${tSec} s`:''].filter(Boolean);
   $('app').innerHTML=`${topbar('Iniciar evaluación')}
   ${classSel(cid,'','1. Clase')}
   <h2 class="sec">2. Elige el cuestionario</h2><div class="stack">${S.quizzes.length?S.quizzes.map(x=>`<button class="pick ${x.id===qid?'on':''}" data-q="${x.id}"><div class="radio"></div><div class="grow"><b style="color:var(--ink)">${safe(x.title)}</b><div class="muted small">${x.questions.length} pregunta${x.questions.length===1?'':'s'}</div></div>${ic('clip')}</button>`).join(''):`<div class="card empty">No tienes cuestionarios todavía.<div style="margin-top:12px"><button class="btn light sm" data-go="#/cuestionarios">Crear un cuestionario</button></div></div>`}</div>
@@ -2640,6 +2649,7 @@ function renderSetup(){
   ${hasOpt?`<details class="tune" id="setOpts" ${optOpen?'open':''}><summary>${ic('gear')}<span class="grow">Opciones</span>${on.map(x=>`<span class="chip">${x}</span>`).join('')}</summary><div style="padding:0 16px 6px">
   ${c&&c.students.length>=2?`<div class="setrow"><div class="ibox rose">${ic('flag')}</div><div class="grow"><b style="color:var(--ink)">Batalla por equipos</b><div class="muted small">${teamsReady(c)?`${teamsOf(c).length} equipos · <a href="#/equipos/${c.id}" style="color:var(--rose);font-weight:700">Ver equipos</a>`:'Divide la clase en equipos y proyecta un marcador en vivo.'}</div></div>${teamsReady(c)?`<button class="switch rose ${battle?'on':''}" id="swBattle" role="switch" aria-checked="${battle}" aria-label="Batalla por equipos"></button>`:`<button class="btn rlight sm" data-go="#/equipos/${c.id}">Armar equipos</button>`}</div>`:''}
   ${q&&q.questions.length>1?`<div class="setrow"><div class="ibox">${ic('refresh')}</div><div class="grow"><b style="color:var(--ink)">Orden aleatorio</b><div class="muted small">Las preguntas salen mezcladas. Los resultados y las notas funcionan igual.</div></div><button class="switch ${rand?'on':''}" id="swRand" role="switch" aria-checked="${rand}" aria-label="Orden aleatorio"></button></div>`:''}
+  ${canT?`<div class="setrow"><div class="ibox warm">${ic('clock')}</div><div class="grow"><b style="color:var(--ink)">Tiempo por pregunta</b><div class="muted small">Al llegar a 0, la pregunta se cierra y se muestra la respuesta.</div>${tOn?`<div class="seg tsegs">${[10,20,30,60].map(k=>`<button type="button" data-ts="${k}" class="${tSec===k?'on':''}">${k} s</button>`).join('')}</div>`:''}</div><button class="switch ${tOn?'on':''}" id="swTime" role="switch" aria-checked="${tOn}" aria-label="Tiempo por pregunta"></button></div>`:''}
   </div></details>`:''}
   ${q&&!q.questions.length?`<p class="msg">El cuestionario «${safe(q.title)}» no tiene preguntas. <a href="#/cuestionario/${q.id}">Agrégalas aquí</a>.</p>`:''}
   <button class="btn block" id="go" style="margin-top:26px" ${ok?'':'disabled'}>${ic('scan')} Comenzar evaluación</button>
@@ -2649,7 +2659,8 @@ function renderSetup(){
   document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qid=b.dataset.q;draw()});
   $('swBattle')&&($('swBattle').onclick=()=>{battle=!battle;S.last.battle=battle;draw()});
   $('swRand')&&($('swRand').onclick=()=>{rand=!rand;S.last.rand=rand;draw()});
-  $('go').onclick=()=>{const s=makeSession(c,q,rand&&q.questions.length>1);if(battle&&teamsReady(c))s.teams=teamSnapshot(c);S.sessions.push(s);S.current=s.id;Object.assign(S.last,{classId:c.id,quizId:q.id,battle:battle&&teamsReady(c)});if(save())go('#/escanear')}};
+  $('swTime')&&($('swTime').onclick=()=>{tOn=!tOn;S.last.tOn=tOn;draw()});document.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{tSec=+b.dataset.ts;S.last.tSec=tSec;draw()});
+  $('go').onclick=()=>{const s=makeSession(c,q,rand&&q.questions.length>1);if(battle&&teamsReady(c))s.teams=teamSnapshot(c);if(tOn)s.timer=tSec;S.sessions.push(s);S.current=s.id;Object.assign(S.last,{classId:c.id,quizId:q.id,battle:battle&&teamsReady(c)});if(save())go('#/escanear')}};
  draw();
 }
 
@@ -2694,21 +2705,42 @@ function renderScan(){
  renderLive();
  cleanup=stopCamera;
 }
-function changeQuestion(i){const s=cur();if(!s||i<0||i>=s.questions.length)return;s.active=i;s.showPodium=false;tracking.clear();save();renderLive();autoSpeak();if($('frameDetected'))$('frameDetected').textContent='0'}
+function changeQuestion(i){const s=cur();if(!s||i<0||i>=s.questions.length)return;s.active=i;s.showPodium=false;if(s.timer){if(s.revealed?.[i])s.tq=-1;else tmStart(s)}tracking.clear();save();renderLive();autoSpeak();if($('frameDetected'))$('frameDetected').textContent='0'}
 function updateResponse(card,answer){const s=cur();if(!s||!s.questions[s.active]||!s.students.some(x=>x.card===card)||!qL(s.questions[s.active]).includes(answer))return false;s.responses[s.active]??={};if(s.responses[s.active][card])return false;s.responses[s.active][card]=answer;save();renderLive();onRegistered();return true}
 function renderLive(){
  const s=cur();if(!s)return;if(!$('projectionShell').classList.contains('hide'))renderProjection();if(!$('qcard'))return;
  const q=s.questions[s.active],n=s.questions.length,L=qL(q),poll=isPoll(q),rvd=!!s.revealed?.[s.active];
- $('qcard').innerHTML=q?`<div class="qnav"><button class="iconbtn ${n<2?'hide':''}" id="prevQuestion" ${s.active<=0?'disabled':''} aria-label="Pregunta anterior">${ic('left')}</button><span class="chip">${s.quick?'Encuesta rápida':`Pregunta ${s.active+1} de ${n}`}</span><button class="iconbtn ${n<2?'hide':''}" id="nextQuestion" ${s.active>=n-1?'disabled':''} aria-label="Siguiente pregunta">${ic('right')}</button></div>${qType(q)!=='mc'&&!s.quick?`<span class="qty">${poll?'Encuesta':'Verdadero o falso'}</span>`:''}<div class="qtitle">${safe(q.text)}</div><div class="qopts">${L.map((a,j)=>`<div class="${!poll&&a===q.correct?'key':''}"><b class="bg-${a}">${a}</b><span>${safe(q.opts[j])||(poll?'—':'(imagen)')}</span></div>`).join('')}</div>${poll?`<p class="muted small" style="margin:10px 0 0">${rvd?'<b style="color:var(--green)">Resultados visibles en el proyector.</b> La encuesta está cerrada: la cámara ya no registra votos nuevos.':'Encuesta sin respuesta correcta. Los resultados no se ven en el proyector hasta que los muestres.'}</p>`:`<p class="muted small" style="margin:10px 0 0">Clave docente: <b style="color:var(--green)">${q.correct}</b> · ${rvd?'<b style="color:var(--green)">visible en el proyector</b>. La pregunta está cerrada: la cámara ya no registra respuestas nuevas.':'no se muestra en el proyector hasta que la reveles.'}</p>`}<button class="btn ${rvd?'outline':'ghost'} block sm" id="revealBtn" style="margin-top:12px">${ic('eye')} ${poll?(rvd?'Ocultar resultados':'Mostrar resultados en el proyector'):(rvd?'Ocultar respuesta':'Mostrar respuesta en el proyector')}</button>${speakBtn('speakQ','Leer en voz alta','btn vlight block sm')}`:'Este cuestionario no tiene preguntas.';
+ $('qcard').innerHTML=q?`<div class="qnav"><button class="iconbtn ${n<2?'hide':''}" id="prevQuestion" ${s.active<=0?'disabled':''} aria-label="Pregunta anterior">${ic('left')}</button><span class="chip">${s.quick?'Encuesta rápida':`Pregunta ${s.active+1} de ${n}`}</span><button class="iconbtn ${n<2?'hide':''}" id="nextQuestion" ${s.active>=n-1?'disabled':''} aria-label="Siguiente pregunta">${ic('right')}</button></div>${qType(q)!=='mc'&&!s.quick?`<span class="qty">${poll?'Encuesta':'Verdadero o falso'}</span>`:''}<div class="qtitle">${safe(q.text)}</div><div class="qopts">${L.map((a,j)=>`<div class="${!poll&&a===q.correct?'key':''}"><b class="bg-${a}">${a}</b><span>${safe(q.opts[j])||(poll?'—':'(imagen)')}</span></div>`).join('')}</div>${poll?`<p class="muted small" style="margin:10px 0 0">${rvd?'<b style="color:var(--green)">Resultados visibles en el proyector.</b> La encuesta está cerrada: la cámara ya no registra votos nuevos.':'Encuesta sin respuesta correcta. Los resultados no se ven en el proyector hasta que los muestres.'}</p>`:`<p class="muted small" style="margin:10px 0 0">Clave docente: <b style="color:var(--green)">${q.correct}</b> · ${rvd?'<b style="color:var(--green)">visible en el proyector</b>. La pregunta está cerrada: la cámara ya no registra respuestas nuevas.':'no se muestra en el proyector hasta que la reveles.'}</p>`}${tmBox(s)}<button class="btn ${rvd?'outline':'ghost'} block sm" id="revealBtn" style="margin-top:12px">${ic('eye')} ${poll?(rvd?'Ocultar resultados':'Mostrar resultados en el proyector'):(rvd?'Ocultar respuesta':'Mostrar respuesta en el proyector')}</button>${speakBtn('speakQ','Leer en voz alta','btn vlight block sm')}`:'Este cuestionario no tiene preguntas.';
  $('manualBox').style.gridTemplateColumns=`1fr repeat(${L.length},48px)`;document.querySelectorAll('[data-answer]').forEach(b=>b.classList.toggle('hide',!L.includes(b.dataset.answer)));
  $('right').parentNode.classList.toggle('hide',poll);$('wrong').parentNode.classList.toggle('hide',poll);$('answered').closest('.stats').classList.toggle('four',!poll);$('answered').closest('.stats').classList.toggle('two',poll);
- $('revealBtn')&&($('revealBtn').onclick=()=>setReveal(!s.revealed?.[s.active]));$('speakQ')&&($('speakQ').onclick=()=>speakSession(s,!!s.revealed?.[s.active]));$('prevQuestion')&&($('prevQuestion').onclick=()=>changeQuestion(s.active-1));$('nextQuestion')&&($('nextQuestion').onclick=()=>changeQuestion(s.active+1));
+ $('revealBtn')&&($('revealBtn').onclick=()=>setReveal(!s.revealed?.[s.active]));tmWire(s);$('speakQ')&&($('speakQ').onclick=()=>speakSession(s,!!s.revealed?.[s.active]));$('prevQuestion')&&($('prevQuestion').onclick=()=>changeQuestion(s.active-1));$('nextQuestion')&&($('nextQuestion').onclick=()=>changeQuestion(s.active+1));
  const r=s.responses[s.active]||{},vals=Object.values(r);
  $('answered').textContent=vals.length;$('pending').textContent=Math.max(0,s.students.length-vals.length);
  $('right').textContent=q&&!poll?vals.filter(v=>v===q.correct).length:0;$('wrong').textContent=q?vals.filter(v=>v!==q.correct).length:0;
  $('liveList').innerHTML=s.students.map(st=>{const a=r[st.card];return `<div class="lrow"><span class="n"><small>#${st.card+1}</small>${safe(st.name)}</span>${a?`<span class="ans bg-${a}" ${poll?'':`title="${a===q?.correct?'Correcta':'Incorrecta'}"`}>${a}</span><span style="width:18px;color:${a===q?.correct?'var(--green)':'var(--red)'};font-weight:800">${poll?'':a===q?.correct?'✓':'✗'}</span><button class="unlock" data-unlock="${st.card}">🔓 Desbloquear</button>`:'<span class="ans none">—</span><span class="muted small" style="width:94px;text-align:right">Pendiente</span>'}</div>`}).join('');
  document.querySelectorAll('[data-unlock]').forEach(b=>b.onclick=async()=>{const card=Number(b.dataset.unlock),st=s.students.find(x=>x.card===card);if(!await ask('¿Desbloquear respuesta?',`Se eliminará la respuesta de ${st.name} en la pregunta ${s.active+1} para que pueda volver a escanearse.`,'Desbloquear'))return;delete s.responses[s.active][card];tracking.delete(card);save();renderLive()});
 }
+/* ===== Tiempo por pregunta (opcional): s.timer = segundos; s.tq = pregunta cronometrada; s.tEnd = fin (en marcha) o s.tLeft = ms restantes (en pausa) ===== */
+let tmI=0;
+const tmState=s=>!s?.timer||s.showPodium||s.revealed?.[s.active]?'':s.tq!==s.active?'idle':s.tEnd?'run':s.tLeft!=null?'pause':'';
+const tmCls=(left,tot)=>left<=tot*.25?'r':left<=tot*.5?'a':'g';
+function tmStart(s){s.tq=s.active;s.tEnd=Date.now()+s.timer*1e3;delete s.tLeft;tmKick()}
+function tmRing(s){const st=tmState(s);if(!st)return'';const tot=s.timer*1e3,left=st==='run'?Math.max(0,s.tEnd-Date.now()):st==='pause'?s.tLeft:tot;
+ return `<span class="cd ${st} ${tmCls(left,tot)} ${st==='run'&&left<=5e3?'last':''}" ${st==='run'?`data-end="${s.tEnd}"`:''} data-tot="${tot}" role="timer"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="15.9155"/><circle class="tp" cx="18" cy="18" r="15.9155" style="stroke-dashoffset:${(100-100*left/tot).toFixed(1)}"/></svg><b>${Math.ceil(left/1e3)}</b></span>`}
+function tmBox(s){const st=tmState(s);if(!st)return'';
+ return `<div class="tmr">${tmRing(s)}<div class="grow"><b>${st==='pause'?'En pausa':'Tiempo'}</b><div class="muted small">${st==='idle'?`${s.timer} s por pregunta`:'Al llegar a 0 se muestra la respuesta'}</div></div>${st==='idle'?`<button class="btn sm" id="tmGo">${ic('tri')} Iniciar</button>`:`<button class="iconbtn" id="tmPause" aria-label="${st==='run'?'Pausar tiempo':'Seguir'}" title="${st==='run'?'Pausar tiempo':'Seguir'}">${ic(st==='run'?'pause':'tri')}</button><button class="iconbtn" id="tmAgain" aria-label="Reiniciar tiempo" title="Reiniciar tiempo">${ic('refresh')}</button>`}</div>`}
+function tmWire(s){
+ const again=()=>{tmStart(s);save();renderLive()};if($('tmGo'))$('tmGo').onclick=again;if($('tmAgain'))$('tmAgain').onclick=again;
+ if($('tmPause'))$('tmPause').onclick=()=>{if(s.tEnd){s.tLeft=Math.max(0,s.tEnd-Date.now());delete s.tEnd}else if(s.tLeft!=null){s.tEnd=Date.now()+s.tLeft;delete s.tLeft}save();renderLive()};
+ tmKick()}
+function tmKick(){if(!tmI&&(document.querySelector('.cd.run')||cur()?.tEnd))tmI=setInterval(tmTick,250)}
+function tmTick(){
+ const now=Date.now(),ctl=!disp.on&&!(window.opener&&!$('projectionShell').classList.contains('hide')),s=ctl?cur():null;
+ if(s?.timer&&s.tEnd&&s.tq===s.active&&now>=s.tEnd&&!s.revealed?.[s.active]){delete s.tEnd;delete s.tLeft;buzz([120,60,120]);toast('¡Se acabó el tiempo!');setReveal(true);return}
+ const els=document.querySelectorAll('.cd[data-end]');
+ els.forEach(e=>{const tot=+e.dataset.tot,left=Math.max(0,+e.dataset.end-now),sec=Math.ceil(left/1e3);if(e._s===sec)return;e._s=sec;e.lastChild.textContent=sec;
+  e.classList.remove('g','a','r');e.classList.add(tmCls(left,tot));e.classList.toggle('last',left<=5e3&&left>0);e.querySelector('.tp').style.strokeDashoffset=(100-100*Math.max(0,left-1e3)/tot).toFixed(1)});
+ if(!els.length&&!s?.tEnd){clearInterval(tmI);tmI=0}}
 function processImageData(imageData,w,h,ctx,fromPhoto=false){
  if(!detector)return;const s=cur();if(!s)return;
  const begun=performance.now();let markers=[];
@@ -2771,20 +2803,21 @@ async function startCamera(){
   };
   loopId=requestAnimationFrame(tick);
   setT('scanStatus',att||mood||pts?'Cámara activa. Pide que levanten sus tarjetas.':'Cámara activa. Apunta a las tarjetas.');
+  if(!(att||mood||pts||game)){const s=cur();if(tmState(s)==='idle'){tmStart(s);save();renderLive()}}
  }catch(e){const m='No se pudo abrir la cámara: '+e.message+'. Abre la app en una dirección HTTPS y concede permiso.';if($('scanStatus'))setT('scanStatus',m);else toast(m)}
 }
 function stopCamera(){flushSave();tracking.clear();$('torchBtn')?.classList.add('hide');if(loopId)cancelAnimationFrame(loopId);loopId=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if($('video'))$('video').srcObject=null;$('cam')?.classList.remove('live')}
 async function scanPhoto(e){const file=e.target.files?.[0];if(!file)return;if(!detector&&!initDetector()){setT('scanStatus',libMsg);return}const url=URL.createObjectURL(file);try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});const scale=Math.min(1,1300/img.width);scanCanvas.width=Math.round(img.width*scale);scanCanvas.height=Math.round(img.height*scale);scanCtx.drawImage(img,0,0,scanCanvas.width,scanCanvas.height);const overlay=$('overlay');overlay.width=scanCanvas.width;overlay.height=scanCanvas.height;processImageData(scanCtx.getImageData(0,0,scanCanvas.width,scanCanvas.height),overlay.width,overlay.height,overlay.getContext('2d'),true)}catch(err){setT('scanStatus',err.message)}finally{URL.revokeObjectURL(url);e.target.value=''}}
 
 /* ===== Proyector ===== */
-function projectionQuestionHTML(q,active,total,answered,students,rv=null,board=''){
+function projectionQuestionHTML(q,active,total,answered,students,rv=null,board='',tm=''){
  const L=q?qL(q):ABC,poll=isPoll(q),ty=qType(q),dist=rv?L.map(a=>rv.vals.filter(v=>v===a).length):null,nAns=rv?rv.vals.length:0,okN=rv&&!poll?rv.vals.filter(v=>v===q.correct).length:0,top=dist?Math.max(...dist):0;
- return `<div class="pstage ${board?'teams':''}"><div class="ptop">${logoH()}<span class="divider"></span><span class="live-pill"><i></i>EN VIVO</span>${board?`<span class="bpill">${ic('flag')}Batalla por equipos</span>`:''}${q&&ty!=='mc'?`<span class="tpill">${ic(poll?'pie':'check')}${poll?'Encuesta':'Verdadero o falso'}</span>`:''}<span class="qbadge">${ic('clip')}Pregunta ${total?active+1:0} / ${total}</span></div>
+ return `<div class="pstage ${board?'teams':''}"><div class="ptop">${logoH()}<span class="divider"></span><span class="live-pill"><i></i>EN VIVO</span>${board?`<span class="bpill">${ic('flag')}Batalla por equipos</span>`:''}${q&&ty!=='mc'?`<span class="tpill">${ic(poll?'pie':'check')}${poll?'Encuesta':'Verdadero o falso'}</span>`:''}<span class="qbadge">${ic('clip')}Pregunta ${total?active+1:0} / ${total}</span>${tm}</div>
  <div class="pcontent ${q?.optImages?.some(Boolean)?'has-optimg':''} ${q?.image?'':'noimg'}">${q?.image?`<div class="pimg"><img src="${q.image}" alt="Imagen de la pregunta"></div>`:''}<div class="pq ${q&&q.text.length>160?'xlong':q&&q.text.length>80?'long':''}">${q?safe(q.text):'Prepara tu cuestionario para comenzar'}</div>
  <div class="pans n${L.length} ${rv?(poll?'tally':'reveal'):''}">${q?L.map((l,i)=>`<div class="pchoice ${l.toLowerCase()} ${rv&&!poll&&l===q.correct?'right':''} ${rv&&poll&&top&&dist[i]===top?'top':''}"><div class="pl">${l}</div><span class="pt">${safe(q.opts[i])}</span>${q.optImages?.[i]?`<img src="${q.optImages[i]}" alt="">`:''}${rv&&!poll&&l===q.correct?'<span class="tick">✓</span>':''}${rv?`<span class="cnt"><b>${dist[i]}</b><small>${nAns?Math.round(100*dist[i]/nAns):0} %</small></span><span class="rbar" style="width:${nAns?100*dist[i]/nAns:0}%"></span>`:''}</div>`).join(''):''}</div></div>
  ${board}<div class="pbottom"><div class="left"><div class="pbar"><div style="width:${students?Math.min(100,100*answered/students):0}%"></div></div>${rv&&poll?`<div class="pcap ok">${ic('pie')}Resultados de la encuesta · ${nAns} voto${nAns===1?'':'s'}</div>`:rv?`<div class="pcap ok">${ic('check')}Respuesta correcta: <span class="key bg-${q.correct}">${q.correct}</span> · ${okN} de ${nAns} acertaron${nAns?` (${Math.round(100*okN/nAns)} %)`:''}</div>`:`<div class="pcap">${ic('info')}${poll?'Encuesta anónima: mira tu tarjeta y coloca hacia arriba la letra que elijas.':ty==='tf'?'¿Verdadero o falso? Coloca hacia arriba la A si es verdadero o la B si es falso.':'Lee la pregunta, mira tu tarjeta y coloca la letra elegida hacia arriba.'}</div>`}</div><div class="pcount">${ic('users')}${answered} de ${students} respuestas</div></div></div>`}
-function sessionProjection(s,ctx='p'){const q=liveQuestion(s,s.active),vals=Object.values(s.responses[s.active]||{});return projectionQuestionHTML(q,s.active,s.questions.length,vals.length,s.students.length,q&&s.revealed?.[s.active]?{vals}:null,s.teams?.length?teamBoardHTML(s,ctx):'')}
-function setReveal(on){const s=cur();if(!s)return;s.revealed??={};if(on)s.revealed[s.active]=true;else delete s.revealed[s.active];save();renderLive();if(on&&isGraded(s.questions[s.active]))autoSpeak(true)}
+function sessionProjection(s,ctx='p'){const q=liveQuestion(s,s.active),vals=Object.values(s.responses[s.active]||{});return projectionQuestionHTML(q,s.active,s.questions.length,vals.length,s.students.length,q&&s.revealed?.[s.active]?{vals}:null,s.teams?.length?teamBoardHTML(s,ctx):'',q?tmRing(s):'')}
+function setReveal(on){const s=cur();if(!s)return;s.revealed??={};if(on){s.revealed[s.active]=true;delete s.tEnd;delete s.tLeft}else{delete s.revealed[s.active];if(s.tq===s.active)s.tq=-1}save();renderLive();if(on&&isGraded(s.questions[s.active]))autoSpeak(true)}
 const CROWN=c=>`<svg class="crown" viewBox="0 0 120 84" aria-hidden="true"><path d="M10 30 34 50 60 12 86 50 110 30 100 76H20Z" fill="${c[0]}" stroke="${c[1]}" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="68" width="84" height="12" rx="4" fill="${c[1]}"/><circle cx="10" cy="28" r="7" fill="${c[0]}" stroke="${c[1]}" stroke-width="3"/><circle cx="60" cy="10" r="8" fill="${c[0]}" stroke="${c[1]}" stroke-width="3"/><circle cx="110" cy="28" r="7" fill="${c[0]}" stroke="${c[1]}" stroke-width="3"/><path d="M60 44l7 9-7 9-7-9z" fill="${c[2]}"/></svg>`;
 const TROPHY='<svg class="trophy" viewBox="0 0 120 100" aria-hidden="true"><g stroke="#2563EB" stroke-width="5" stroke-linecap="round"><path d="M14 22 4 16M106 22l10-6M20 6l8 6M100 6l-8 6"/></g><path d="M34 8h52v26c0 16-12 28-26 28S34 50 34 34z" fill="#facc15" stroke="#eab308" stroke-width="3"/><path d="M34 16H22c0 14 6 22 14 24M86 16h12c0 14-6 22-14 24" fill="none" stroke="#eab308" stroke-width="5"/><path d="M60 18l4.5 9 10 1.4-7.2 7 1.7 9.9L60 40.6l-9 4.7 1.7-9.9-7.2-7 10-1.4z" fill="#fff7c2"/><rect x="52" y="60" width="16" height="14" fill="#eab308"/><rect x="40" y="74" width="40" height="12" rx="4" fill="#facc15" stroke="#eab308" stroke-width="3"/></svg>';
 function podiumHTML(sess){
@@ -2809,7 +2842,7 @@ function renderProjection(){
  if(s?.showPodium){host.innerHTML=podiumHTML(s);$('endProjection').onclick=disp.on?()=>{}:exitProjector;if(disp.on)$('endProjection').classList.add('hide');return}
  if(!s){host.innerHTML=projectionQuestionHTML(null,0,0,0,0);return}
  const n=Object.keys(s.responses[s.active]||{}).length;
- host.innerHTML=sessionProjection(s);
+ host.innerHTML=sessionProjection(s);tmKick();
 }
 function refreshProjectionFromStorage(){if(!$('projectionShell').classList.contains('hide')){try{const latest=JSON.parse(store.get(KEY)||'null');if(latest?.v===2)S=Object.assign(blank(),latest)}catch(e){}renderProjection()}}
 if(projectorChannel)projectorChannel.onmessage=e=>{if(e.data?.type==='refresh')refreshProjectionFromStorage();else if(e.data?.type==='game'&&!disp.on)showGame(e.data.g)};
@@ -3725,7 +3758,7 @@ function lib(src){return libs[src]??=new Promise((res,rej)=>{const s=document.cr
 const loadPeer=()=>window.Peer?Promise.resolve():lib('vendor/peerjs.min.js');
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>CODE_ABC[b%CODE_ABC.length]).join('');
 const TV='<svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
-function remotePayload(){const gp=window.CQGame?.payload?.();if(gp)return{game:gp,_key:'game'};const pp=window.CQPts?.payload?.();if(pp)return{pts:pp,_key:'pts'};if(wheelLive)return{wheel:wheelLive(),_key:'wheel'};const mv=moodView();if(mv)return{mood:mv,_key:'mood:'+mv.id};const s=['escanear','proyector'].includes(screen)?cur():null;if(!s)return{idle:true};const key=s.id+':'+s.active;const out={...s,_key:key};if(remote.liveKey!==key){const q=srcQ(s,s.active);out._live=q&&q.text===s.questions[s.active]?.text?{i:s.active,image:q.image||'',optImages:q.optImages||[]}:{i:s.active};remote.liveKey=key}return out}
+function remotePayload(){const gp=window.CQGame?.payload?.();if(gp)return{game:gp,_key:'game'};const pp=window.CQPts?.payload?.();if(pp)return{pts:pp,_key:'pts'};if(wheelLive)return{wheel:wheelLive(),_key:'wheel'};const mv=moodView();if(mv)return{mood:mv,_key:'mood:'+mv.id};const s=['escanear','proyector'].includes(screen)?cur():null;if(!s)return{idle:true};const key=s.id+':'+s.active;const out={...s,_key:key};if(s.tEnd)out._tr=s.tEnd-Date.now();if(remote.liveKey!==key){const q=srcQ(s,s.active);out._live=q&&q.text===s.questions[s.active]?.text?{i:s.active,image:q.image||'',optImages:q.optImages||[]}:{i:s.active};remote.liveKey=key}return out}
 function sendRemote(now){clearTimeout(remote.timer);const go_=()=>{try{if(remote.conn?.open)remote.conn.send({t:'state',s:remotePayload(),lang:LANG})}catch(e){}};if(now)go_();else remote.timer=setTimeout(go_,120)}
 function setRemote(status,msg=''){remote.status=status;remote.msg=msg;remoteUI()}
 async function remoteConnect(code,auto=false){
@@ -3782,7 +3815,7 @@ async function startDisplay(){
   peer.on('error',e=>{if(disp.peer!==peer)return;if(e.type==='unavailable-id'){try{peer.destroy()}catch(_){}open(newCode());return}disp.err='Sin conexión con el servicio. Reintentando…';renderProjection();clearTimeout(disp.retry);disp.retry=setTimeout(()=>{if(disp.on&&disp.peer===peer){try{peer.destroy()}catch(_){}open(c)}},5000)});
   peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
   peer.on('connection',conn=>{conn.on('open',()=>{try{disp.conn?.close()}catch(e){}disp.conn=conn;disp.err=''});
-   conn.on('data',d=>{if(d?.t==='say'&&disp.conn===conn){sayParts(d.parts,LANGS[d.lang]?d.lang:LANG);return}if(!d||d.t!=='state'||disp.conn!==conn)return;if(d.lang&&d.lang!==LANG)applyLang(d.lang,false);const s=d.s;if(s.game){showGame(s.game);return}if(gameShown){gameShown=false;window.CQGame?.hide()}if(s.none||s.idle){disp.sess={idle:true};}else{if(s._live)disp.lives[s._key]=s._live;s._live=disp.lives[s._key]||null;disp.sess=s}renderProjection()});
+   conn.on('data',d=>{if(d?.t==='say'&&disp.conn===conn){sayParts(d.parts,LANGS[d.lang]?d.lang:LANG);return}if(!d||d.t!=='state'||disp.conn!==conn)return;if(d.lang&&d.lang!==LANG)applyLang(d.lang,false);const s=d.s;if(s.game){showGame(s.game);return}if(gameShown){gameShown=false;window.CQGame?.hide()}if(s.none||s.idle){disp.sess={idle:true};}else{if(s._tr!=null)s.tEnd=Date.now()+s._tr;if(s._live)disp.lives[s._key]=s._live;s._live=disp.lives[s._key]||null;disp.sess=s}renderProjection()});
    conn.on('close',()=>{if(disp.conn===conn){disp.conn=null;disp.sess=null;if(gameShown){gameShown=false;window.CQGame?.hide()}renderProjection()}})});
   renderProjection()};
  open(code);
