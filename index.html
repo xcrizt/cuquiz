@@ -856,6 +856,11 @@ body.print-parent .pr-page:last-child{break-after:auto;page-break-after:auto}
 .wh-chip:hover{box-shadow:inset 0 0 0 1.5px #c4b5fd}
 .wh-chip.out{background:#f1f5f9;color:#64748b;text-decoration:line-through;text-decoration-color:#94a3b880}
 .wh-chip.out svg.i{color:#7C3AED}
+.wh-chip.in{background:#e8f7ee;box-shadow:inset 0 0 0 1.5px #86d9a5}.wh-chip.in svg.i:first-child{color:var(--green)}
+.box.wv{padding-bottom:0}.wv .camera{aspect-ratio:4/3;max-height:min(42vh,330px)}.wv .wv-flip{top:auto;bottom:10px}
+#whWho button{font-size:16px;padding:0 6px}#wvK{white-space:pre}
+.wv-n{margin:12px 0 10px;color:var(--ink);font-weight:700}.wv-n b{font-size:30px;line-height:1;color:var(--green)}
+.modal .wv-acts{position:sticky;bottom:0;background:#fff;margin-top:14px;padding:14px 0 20px}
 .wh-head{display:none}
 .rpill{position:fixed;right:12px;z-index:45;border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;background:#dcfce7;color:#166534;box-shadow:0 6px 18px #0f172a26}
 .rpill.wait{background:#fef3c7;color:#92400e}
@@ -2303,12 +2308,12 @@ let LANG=(()=>{const v=store.get('cuquiz_lang');if(LANGS[v])return v;try{if(JSON
 const trCache=new Map();
 function tr(s){if(LANG==='es'||!s)return s;const k=String(s).trim();if(!k)return s;const ck=LANG+'\u0001'+k;let r=trCache.get(ck);if(r===undefined){r=I18N[LANG][k];if(r===undefined){r=null;for(const[re,o]of I18N_RE){if(re.test(k)){r=k.replace(re,o[LANG]);break}}}if(trCache.size>4000)trCache.clear();trCache.set(ck,r)}return r==null?s:(k===s?r:s.replace(k,()=>r))}
 const t=x=>I18N_DEMO[LANG]?.[x]??tr(x),TR_ATTR=['placeholder','title','aria-label'],trOrig=new WeakMap(),trMine=new WeakMap(),trOrigA=new WeakMap(),trMineA=new WeakMap();
-const trSkip=n=>{const p=n.parentNode;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest('[translate=no]'))};
+const trSkip=n=>{const p=n.parentNode;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest?.('[translate]')?.getAttribute('translate')==='no'};
 function trText(n){if(!trOrig.has(n)){if(LANG==='es'||trSkip(n))return;trOrig.set(n,n.nodeValue)}const v=tr(trOrig.get(n));if(v!==n.nodeValue){trMine.set(n,v);n.nodeValue=v}}
 function trAttrs(el){if(!el.getAttribute)return;for(const a of TR_ATTR){if(!el.hasAttribute(a))continue;let o=trOrigA.get(el);if(!o){if(LANG==='es')continue;o={};trOrigA.set(el,o)}if(!(a in o))o[a]=el.getAttribute(a);const v=tr(o[a]);if(v!==el.getAttribute(a)){let m=trMineA.get(el);if(!m)trMineA.set(el,m={});m[a]=v;el.setAttribute(a,v)}}}
 function trWalk(root){if(root.nodeType===3){trText(root);return}if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE)$/.test(root.nodeName))return;trAttrs(root);const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode()){if(n.nodeType===3)trText(n);else trAttrs(n)}}
 const trObs=new MutationObserver(recs=>{for(const r of recs){if(r.type==='childList')r.addedNodes.forEach(trWalk);else if(r.type==='characterData'){if(trMine.get(r.target)!==r.target.nodeValue){trOrig.delete(r.target);trText(r.target)}}else{const el=r.target,a=r.attributeName,m=trMineA.get(el);if(!m||m[a]!==el.getAttribute(a)){const o=trOrigA.get(el);if(o)delete o[a];trAttrs(el)}}}});
-let i18nP=null;const loadI18n=()=>window.CQI18N?Promise.resolve():(i18nP??=new Promise((res,rej)=>{const e=document.createElement('script');e.src='i18n.js?v=7';e.onload=res;e.onerror=()=>{i18nP=null;rej()};document.head.appendChild(e)})).then(()=>{({I18N,I18N_DEMO,I18N_RE}=window.CQI18N);trCache.clear()});
+let i18nP=null;const loadI18n=()=>window.CQI18N?Promise.resolve():(i18nP??=new Promise((res,rej)=>{const e=document.createElement('script');e.src='i18n.js?v=8';e.onload=res;e.onerror=()=>{i18nP=null;rej()};document.head.appendChild(e)})).then(()=>{({I18N,I18N_DEMO,I18N_RE}=window.CQI18N);trCache.clear()});
 function applyLang(l,persist=true){if(!LANGS[l])return;if(l!=='es'&&!window.CQI18N){loadI18n().then(()=>applyLang(l,persist),()=>toast('No se pudo cargar el idioma. Revisa tu conexión.'));return}LANG=l;if(persist)store.set('cuquiz_lang',l);document.documentElement.lang=l;trObs.disconnect();trWalk(document.documentElement);if(l!=='es')trObs.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TR_ATTR});document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l))}
 const langSeg=()=>`<div class="seg seg3" translate="no">${Object.entries(LANGS).map(([k,v])=>`<button type="button" data-lang="${k}" class="${LANG===k?'on':''}">${v}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){e.preventDefault();applyLang(b.dataset.lang)}});
@@ -2751,8 +2756,9 @@ function tmWire(s){
 function tmKick(){if(!tmI&&(document.querySelector('.cd.run')||cur()?.tEnd))tmI=setInterval(tmTick,250)}
 function tmTick(){
  const now=Date.now(),ctl=!disp.on&&!(window.opener&&!$('projectionShell').classList.contains('hide')),s=ctl?cur():null;
- if(s?.timer&&s.tEnd&&s.tq===s.active&&now>=s.tEnd&&!s.revealed?.[s.active]){delete s.tEnd;delete s.tLeft;buzz([120,60,120]);toast('¡Se acabó el tiempo!');setReveal(true);return}
+ if(s?.timer&&s.tEnd&&s.tq===s.active&&now>=s.tEnd&&!s.revealed?.[s.active]){delete s.tEnd;delete s.tLeft;if(!remoteOn())play('count',1);buzz([120,60,120]);toast('¡Se acabó el tiempo!');setReveal(true);return}
  const els=document.querySelectorAll('.cd[data-end]');
+ if(els.length&&(ctl||disp.on)){const sec=Math.ceil((+els[0].dataset.end-now)/1e3);if(sec>0&&sec<=3)countSound(sec)}
  els.forEach(e=>{const tot=+e.dataset.tot,left=Math.max(0,+e.dataset.end-now),sec=Math.ceil(left/1e3);if(e._s===sec)return;e._s=sec;e.lastChild.textContent=sec;
   e.classList.remove('g','a','r');e.classList.add(tmCls(left,tot));e.classList.toggle('last',left<=5e3&&left>0);e.querySelector('.tp').style.strokeDashoffset=(100-100*Math.max(0,left-1e3)/tot).toFixed(1)});
  if(!els.length&&!s?.tEnd){clearInterval(tmI);tmI=0}}
@@ -2795,8 +2801,8 @@ function processImageData(imageData,w,h,ctx,fromPhoto=false){
 }
 async function startCamera(){
  if(!detector&&!initDetector()){$('scanStatus')?setT('scanStatus',libMsg):toast(libMsg);return}
- const att=screen==='lista',mood=screen==='clima',game=screen==='juego',pts=screen==='puntos';
- if(pts){}else if(game){if(!window.CQGame?.canScan())return}else if(att||mood){if(!(att?attCur():moodCur())?.students.length){toast('La clase no tiene estudiantes.');return}}else{const s=cur();if(!s||!s.questions.length||!s.students.length){toast('La evaluación necesita estudiantes y preguntas.');return}}
+ const att=screen==='lista',mood=screen==='clima',game=screen==='juego',wheel=screen==='ruleta',pts=screen==='puntos';
+ if(wheel){if(!wheelScan)return}else if(pts){}else if(game){if(!window.CQGame?.canScan())return}else if(att||mood){if(!(att?attCur():moodCur())?.students.length){toast('La clase no tiene estudiantes.');return}}else{const s=cur();if(!s||!s.questions.length||!s.students.length){toast('La evaluación necesita estudiantes y preguntas.');return}}
  stopCamera();const tok=camTok;
  try{
   const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
@@ -2816,12 +2822,12 @@ async function startCamera(){
    loopId=setTimeout(tick,40);
    if(busy||ts-lastFrame<(Number($('scanSpeed')?.value)||220)||v.readyState<2||document.hidden||game&&!window.CQGame.want(ts-lastFrame))return;
    lastFrame=ts;busy=true;
-   try{scanCtx.drawImage(v,0,0,scanCanvas.width,scanCanvas.height);(pts?window.CQPts.scan:game?window.CQGame.scan:att?processAttendance:mood?processMood:processImageData)(scanCtx.getImageData(0,0,scanCanvas.width,scanCanvas.height),o.width,o.height,ctx)}
+   try{scanCtx.drawImage(v,0,0,scanCanvas.width,scanCanvas.height);(wheel?wheelScan:pts?window.CQPts.scan:game?window.CQGame.scan:att?processAttendance:mood?processMood:processImageData)(scanCtx.getImageData(0,0,scanCanvas.width,scanCanvas.height),o.width,o.height,ctx)}
    finally{busy=false}
   };
   camTick=tick;loopId=setTimeout(tick,40);
-  setT('scanStatus',att||mood||pts?'Cámara activa. Pide que levanten sus tarjetas.':'Cámara activa. Apunta a las tarjetas.');
-  if(!(att||mood||pts||game)){const s=cur();if(tmState(s)==='idle'){tmStart(s);save();renderLive()}}
+  setT('scanStatus',att||mood||pts||wheel?'Cámara activa. Pide que levanten sus tarjetas.':'Cámara activa. Apunta a las tarjetas.');
+  if(!(att||mood||pts||game||wheel)){const s=cur();if(tmState(s)==='idle'){tmStart(s);save();renderLive()}}
  }catch(e){const m='No se pudo abrir la cámara: '+e.message+'. Abre la app en una dirección HTTPS y concede permiso.';if($('scanStatus'))setT('scanStatus',m);else toast(m)}
 }
 function stopCamera(){flushSave();tracking.clear();camTick=null;camPaused=false;camTok++;$('torchBtn')?.classList.add('hide');clearTimeout(loopId);loopId=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if($('video'))$('video').srcObject=null;$('cam')?.classList.remove('live','zz')}
@@ -3518,9 +3524,9 @@ function renderSettings(){
  <h2 class="sec setsec">En clase</h2>
  <button class="tile wide" style="margin-top:12px;width:100%" data-go="#/proyector"><div class="ibox">${ic('proj')}</div><div class="grow"><b>Proyector</b><span>Conecta la pantalla del aula o usa este dispositivo como pantalla</span></div>${ic('right','chev')}</button>
  <div class="card" style="margin-top:16px"><div class="card-h"><div class="ibox"><svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div><h3>Sonido y vibración</h3></div>
-  <div class="setrow"><div class="grow"><b>Sonidos</b><div class="muted small">Tarjeta registrada, todos respondieron, mostrar respuesta y podio.</div></div><button class="switch ${prefs.sound?'on':''}" id="swSound" role="switch" aria-checked="${prefs.sound}" aria-label="Sonidos"></button></div>
+  <div class="setrow"><div class="grow"><b>Sonidos</b><div class="muted small">Tarjetas, respuestas, podio, ruleta y cuenta final del tiempo.</div></div><button class="switch ${prefs.sound?'on':''}" id="swSound" role="switch" aria-checked="${prefs.sound}" aria-label="Sonidos"></button></div>
   <div class="setrow"><div class="grow"><b>Vibración</b><div class="muted small">Vibración corta en el celular al registrar una tarjeta.</div></div><button class="switch ${prefs.vibrate?'on':''}" id="swVib" role="switch" aria-checked="${prefs.vibrate}" aria-label="Vibración"></button></div>
-  <div class="setrow" style="display:block"><b>Probar sonidos</b><div class="muted small">Escucha cómo suena cada uno.</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px"><button class="btn light sm" data-sfx="tick">Tarjeta</button><button class="btn light sm" data-sfx="done">Todos</button><button class="btn light sm" data-sfx="reveal">Respuesta</button><button class="btn light sm" data-sfx="fanfare">Podio</button></div></div></div>
+  <div class="setrow" style="display:block"><b>Probar sonidos</b><div class="muted small">Escucha cómo suena cada uno.</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px"><button class="btn light sm" data-sfx="tick">Tarjeta</button><button class="btn light sm" data-sfx="done">Todos</button><button class="btn light sm" data-sfx="reveal">Respuesta</button><button class="btn light sm" data-sfx="fanfare">Podio</button><button class="btn light sm" data-sfx="spin">Ruleta</button><button class="btn light sm" data-sfx="count">Tiempo</button></div></div></div>
  <div class="card" style="margin-top:16px"><div class="card-h"><div class="ibox">${ic('refresh')}</div><h3>${refLbl()}</h3></div><p class="muted small" style="margin:-6px 0 12px">Una pregunta se marca como difícil cuando la aciertan menos de este porcentaje de estudiantes.</p><div class="seg seg4" id="hardSeg">${[50,60,70,80].map(v=>`<button type="button" data-hard="${v}" class="${hardPct()===v?'on':''}">${v} %</button>`).join('')}</div></div>
  <h2 class="sec setsec">Accesibilidad</h2>
  <button class="tile wide violet" style="width:100%" data-go="#/inclusion"><div class="ibox violet">${ic('a11y')}</div><div class="grow"><b>Inclusión</b><span>Voz, alto contraste, texto grande y tarjetas táctiles</span></div>${ic('right','chev')}</button>
@@ -3533,7 +3539,7 @@ function renderSettings(){
  document.querySelectorAll('[data-hard]').forEach(b=>b.onclick=()=>{prefs.hard=+b.dataset.hard;savePrefs();document.querySelectorAll('[data-hard]').forEach(x=>x.classList.toggle('on',x===b))});
  $('swSound').onclick=e=>{prefs.sound=!prefs.sound;savePrefs();e.currentTarget.classList.toggle('on',prefs.sound);e.currentTarget.setAttribute('aria-checked',prefs.sound);if(prefs.sound)play('tick')};
  $('swVib').onclick=e=>{prefs.vibrate=!prefs.vibrate;savePrefs();e.currentTarget.classList.toggle('on',prefs.vibrate);e.currentTarget.setAttribute('aria-checked',prefs.vibrate);buzz(40)};
- document.querySelectorAll('[data-sfx]').forEach(b=>b.onclick=()=>{const n=b.dataset.sfx;if(!prefs.sound){toast('Activa los sonidos para escucharlos');return}sfx[n]();if(n==='tick')buzz(35);if(n==='done')buzz([60,80,60])});
+ document.querySelectorAll('[data-sfx]').forEach(b=>b.onclick=()=>{const n=b.dataset.sfx;if(!prefs.sound){toast('Activa los sonidos para escucharlos');return}if(n==='spin'){let d=0;for(let i=0;i<12;i++){play(n,0,d);d+=.07+i*i*.002}}else if(n==='count'){[0,1,2].forEach(i=>play(n,0,i));play(n,1,3)}else play(n);if(n==='tick')buzz(35);if(n==='done')buzz([60,80,60])});
  $('nameForm').onsubmit=e=>{e.preventDefault();$('pname').blur()};$('pname').onchange=()=>{const v=$('pname').value.trim();if(!v){$('pname').value=S.profile.name;return}if(v!==S.profile.name){S.profile.name=v;save();toast('Nombre guardado')}};
  $('exportBackup').onclick=()=>{S.lastBackup=Date.now();save();setTimeout(renderSettings,300);download('cuquiz_respaldo_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S,null,1),'application/json')};
  $('importBackup').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{let data=JSON.parse(await f.text());
@@ -3587,7 +3593,7 @@ function drawWheel(cv,items,rot){
  g.beginPath();g.arc(R,R,r,0,Math.PI*2);g.lineWidth=W*.018;g.strokeStyle='#fff';g.stroke();
  const dots=Math.max(12,Math.min(36,n*2));for(let i=0;i<dots;i++){const a=i/dots*Math.PI*2;g.beginPath();g.arc(R+Math.cos(a)*(R*.968),R+Math.sin(a)*(R*.968),W*.006,0,Math.PI*2);g.fillStyle=i%2?'#fde68a':'#fff';g.fill()}
 }
-let whRot=0,wheelLive=null;
+let whRot=0,wheelLive=null,wheelScan=null;
 function whFit(id){const el=document.querySelector('#'+id+' .nm');if(!el)return;el.style.fontSize='';const box=el.parentElement,pad=parseFloat(getComputedStyle(box).paddingLeft)*2,avail=box.clientWidth-pad;let fs=parseFloat(getComputedStyle(el).fontSize);for(let i=0;i<40&&el.scrollWidth>avail&&fs>14;i++){fs*=.92;el.style.fontSize=fs+'px'}}
 function whConfetti(el,color){if(prefs.rm||!el)return;const w=document.createElement('div');w.className='wh-conf';const cols=[color,...WH_COLORS];for(let i=0;i<34;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=(Math.random()*.35)+'s';p.style.transform=`rotate(${Math.random()*180}deg)`;w.appendChild(p)}el.appendChild(w);setTimeout(()=>w.remove(),2200)}
 const remoteOn=()=>!!remote.conn?.open;
@@ -3602,7 +3608,8 @@ function renderWheel(){
  $('app').innerHTML=`<div class="wh" id="wh">${topbar('Ruleta','#/clase/'+c.id,c.name,`<div class="tb-actions"><span class="chip green ${remote.status==='on'?'':'hide'}" id="remoteDot">● Conectado</span><button class="btn sm light" id="whBig">${ic('proj')} Proyectar</button></div>`)}
   <div class="wh-stage"><div class="wh-wheel"><div class="wh-ptr"></div><canvas id="whCv" role="img" aria-label="Ruleta"></canvas><button class="wh-hub" id="whHub">GIRAR</button></div>
  <div class="wh-side"><div class="wh-head"><span></span><span class="wh-logo">${logoH('wh-logo-svg')}</span><button class="iconbtn wh-x" id="whClose" aria-label="Cerrar">${ic('x')}</button></div><div class="wh-win" id="whWin"></div><button class="btn block wh-go" id="whGo">${ic('wheel')} Girar la ruleta</button><div class="wh-row" id="whAct"></div>
- <div class="card wh-opt" style="padding:14px 16px"><div class="setrow" style="padding:0"><div class="grow"><b style="color:var(--ink)">Quitar al elegido</b><div class="muted small">Sale de la ruleta después de cada giro para que participen todos.</div></div><button class="switch ${prefs.wheelAuto?'on':''}" id="whAuto" role="switch" aria-checked="${!!prefs.wheelAuto}" aria-label="Quitar al elegido"></button></div>
+ <div class="card wh-opt" style="padding:14px 16px"><b style="color:var(--ink)">¿Quién participa?</b><div class="seg violet" style="margin:8px 0 0" id="whWho"><button type="button" id="whAllIn">Toda la clase</button><button type="button" id="whCards">Tarjeta levantada</button></div><p class="muted small" style="margin:8px 0 0" id="whWhoH"></p>
+ <div style="border-top:1px solid var(--line);margin:12px 0"></div><div class="setrow" style="padding:0"><div class="grow"><b style="color:var(--ink)">Quitar al elegido</b><div class="muted small">Sale de la ruleta después de cada giro para que participen todos.</div></div><button class="switch ${prefs.wheelAuto?'on':''}" id="whAuto" role="switch" aria-checked="${!!prefs.wheelAuto}" aria-label="Quitar al elegido"></button></div>
  <div style="border-top:1px solid var(--line);margin:12px 0 10px"></div><b style="color:var(--ink)">Los nombres están escritos</b><div class="seg wh-ord" style="margin:8px 0 0"><button data-ord="ns" class="${c.wheelOrder==='ns'?'on':''}">Nombre Apellido</button><button data-ord="sn" class="${c.wheelOrder==='sn'?'on':''}">Apellido Nombre</button></div></div></div></div>
  <div class="wh-lists" id="whLists"></div></div>`;
  const cv=$('whCv');
@@ -3620,8 +3627,8 @@ function renderWheel(){
  function drawWin(){fitNext();const el=$('whWin'),n=items().length,lab=wheelLabels(c.students,c.wheelOrder);
   if(!c.students.length){el.innerHTML=`<div class="full">Esta clase todavía no tiene estudiantes.</div><div style="margin-top:12px"><button class="btn sm" data-go="#/clase/${c.id}">Agregar estudiantes</button></div>`;return}
   if(winner){const st=c.students.find(s=>whKey(s)===winner.key);el.innerHTML=`<div class="lb">¡Te toca!</div><div class="nm" style="color:${winner.color}">${safe(lab.get(winner.key)||winner.label)}</div><div class="full">${safe(st?.name||'')}</div>`;return}
-  el.innerHTML=n?`<div class="lb">Ruleta lista</div><div class="nm sm" style="color:var(--ink)">${n} en la ruleta</div><div class="full">Toca «Girar» para elegir a un estudiante al azar.</div>`:`<div class="lb">Ya participaron todos</div><div class="full" style="margin:8px 0 12px">No queda nadie en la ruleta.</div><div><button class="btn sm" id="whRestore2">${ic('refresh')} Volver a poner a todos</button></div>`;
-  $('whRestore2')&&($('whRestore2').onclick=restore)}
+  el.innerHTML=n?`<div class="lb">Ruleta lista</div><div class="nm sm" style="color:var(--ink)">${n} en la ruleta</div><div class="full">Toca «Girar» para elegir a un estudiante al azar.</div>`:`<div class="lb">Ya participaron todos</div><div class="full" style="margin:8px 0 12px">No queda nadie en la ruleta.</div><div class="wh-row" style="justify-content:center">${c.wheelVol?`<button class="btn sm light" id="whAgain">${ic('scan')} Escanear otra vez</button>`:''}<button class="btn sm" id="whRestore2">${ic('refresh')} Volver a poner a todos</button></div>`;
+  $('whRestore2')&&($('whRestore2').onclick=restore);$('whAgain')&&($('whAgain').onclick=scanVol)}
  function fitNext(){requestAnimationFrame(fitName)}
  function drawAct(){const a=$('whAct');if(!winner){a.innerHTML='';return}
   const out=c.wheelOut.includes(winner.key);
@@ -3640,7 +3647,38 @@ function renderWheel(){
   document.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{if(spinning)return;c.wheelOut=c.wheelOut.filter(k=>k!==b.dataset.in);save2();drawAct()});
   $('whAll')&&($('whAll').onclick=restore);
   $('whAbs')&&($('whAbs').onclick=()=>{absentToday().forEach(s=>c.wheelOut.push(whKey(s)));save2();toast('Ausentes quitados de la ruleta')})}
- function restore(){if(spinning)return;c.wheelOut=[];winner=null;save2();drawAct()}
+ function restore(){if(spinning)return;c.wheelOut=[];c.wheelVol=false;winner=null;save2();drawAct();drawWho()}
+ function drawWho(){const v=!!c.wheelVol;[['whAllIn',!v],['whCards',v]].forEach(([id,on])=>{$(id).classList.toggle('on',on);$(id).setAttribute('aria-pressed',on)});
+  $('whWhoH').textContent=v?'Solo están quienes levantaron su tarjeta. Toca «Tarjeta levantada» para escanear otra vez.':'¿Solo voluntarios? Toca «Tarjeta levantada» y escanea a quienes quieran salir.'}
+ /* Solo quienes levanten la tarjeta: se abre la cámara, se suman y la ruleta queda con ellos. Cancelar no cambia nada. */
+ function scanVol(){
+  if(spinning||wheelScan)return;if(!c.students.length){toast('La clase no tiene estudiantes.');return}
+  const inn=new Set(),off=new Set(),lab=wheelLabels(c.students,c.wheelOrder),byCard=new Map(c.students.map(s=>[s.card,s])),list=c.students.slice().sort((a,b)=>a.card-b.card);
+  const m=modal(`<h3>¿Quién quiere participar?</h3><p>Pide que levanten su tarjeta. Cualquier lado sirve.</p>
+   <div class="camera" id="cam"><button class="torch hide" id="torchBtn" aria-label="Linterna" title="Linterna"><svg class="i" viewBox="0 0 24 24"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12zM6 6h12M12 12v2"/></svg></button><video id="video" playsinline autoplay muted></video><canvas id="overlay"></canvas><button class="torch wv-flip" id="wvFlip" aria-label="Cambiar cámara" title="Cambiar cámara">${ic('flip')}</button></div>
+   <div id="scanStatus" class="muted small" style="margin:8px 0 0" role="status">Abriendo la cámara…</div>
+   <div class="wv-n"><b id="wvN">0</b> <span>en la ruleta</span></div><div class="wh-chips" id="wvIn" translate="no"></div>
+   <div id="wvRest"><p class="muted small" style="margin:14px 0 8px">¿Falta alguien? Toca su nombre para sumarlo.</p><div class="wh-chips" id="wvOut" translate="no"></div></div>
+   <div class="acts wv-acts"><button class="btn outline" id="wvNo">Cancelar</button><button class="btn" id="wvOk"><span>Listo</span><span id="wvK"></span></button></div>`,'wv');
+  m.addEventListener('mousedown',e=>{if(e.target===m)e.stopImmediatePropagation()},true); // un toque fuera no pierde lo escaneado
+  const chip=(s,on)=>`<button class="wh-chip ${on?'in':''}" data-wv="${whKey(s)}" title="${safe(s.name)}">${on?ic('check'):''}${safe(lab.get(whKey(s)))}${on?ic('x'):''}</button>`;
+  const draw=()=>{if(!$('wvN'))return;$('wvN').textContent=inn.size;$('wvK').textContent=inn.size?` (${inn.size})`:'';$('wvIn').innerHTML=[...inn].reverse().map(k=>chip(list.find(s=>whKey(s)===k),true)).join('');
+   const rest=list.filter(s=>!inn.has(whKey(s)));$('wvOut').innerHTML=rest.map(s=>chip(s,false)).join('');$('wvRest').classList.toggle('hide',!rest.length);$('wvOk').disabled=!inn.size};
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-wv]');if(!b)return;const k=b.dataset.wv;if(inn.delete(k))off.add(k);else{inn.add(k);off.delete(k)}draw()});
+  const end=()=>{wheelScan=null;stopCamera();closeModal()};
+  wheelScan=(id,w,h,ctx)=>{
+   if(!detector)return;let ms=[];enhanceContrast(id);try{ms=detector.detect(id)}catch(e){return}
+   ctx.clearRect(0,0,w,h);ctx.lineWidth=Math.max(4,w/200);const seen=new Set();let fresh=0;
+   for(const k of ms){const s=byCard.get(k.id);if(!s||seen.has(k.id))continue;seen.add(k.id);const key=whKey(s);
+    const p=tracking.get(k.id),streak=p&&p.lastRun>=scanRuns-2?p.streak+1:1;tracking.set(k.id,{streak,lastRun:scanRuns});
+    if(streak>=ATT_CONFIRM&&!inn.has(key)&&!off.has(key)){inn.add(key);fresh++}
+    ctx.strokeStyle=inn.has(key)?'#31e78b':off.has(key)?'#94a3b8':'#facc15';ctx.beginPath();k.corners.forEach((q,j)=>j?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();ctx.stroke()}
+   scanRuns++;if(fresh){draw();const all=inn.size>=list.length;play(all?'done':'tick');buzz(all?[60,80,60]:35)}};
+  $('wvFlip').onclick=()=>{facing=facing==='environment'?'user':'environment';startCamera()};
+  $('wvNo').onclick=end;
+  $('wvOk').onclick=()=>{if(!inn.size)return;end();c.wheelOut=list.map(whKey).filter(k=>!inn.has(k));c.wheelVol=true;winner=null;save2();drawAct();drawWho();window.scrollTo({top:0,behavior:'smooth'})};
+  draw();startCamera()}
+ $('whAllIn').onclick=()=>{if(c.wheelVol)restore()};$('whCards').onclick=scanVol;drawWho();
  function setBusy(b){spinning=b;['whGo','whHub'].forEach(id=>$(id).disabled=b)}
  const confetti=color=>whConfetti($('whWin'),color);
  function spin(){if(spinning)return;cache=items();const n=cache.length;if(!n){winner=null;paint();drawWin();drawAct();return}
@@ -3652,7 +3690,7 @@ function renderWheel(){
   $('whWin').innerHTML=`<div class="lb">Girando…</div><div class="nm" style="color:var(--muted)">🎲</div>`;
   let last=-1;const t0=performance.now(),ease=x=>1-Math.pow(1-x,4);
   const step=now=>{const p=Math.min(1,(now-t0)/dur);whRot=from+(to-from)*ease(p);paint();
-   const idx=Math.floor(((((-whRot)%TAU)+TAU)%TAU)/seg);if(idx!==last){if(last>=0&&n>1&&prefs.sound&&!remoteOn())try{tone(1700,0,.035,{vol:.05,type:'triangle'})}catch(e){}last=idx}
+   const idx=Math.floor(((((-whRot)%TAU)+TAU)%TAU)/seg);if(idx!==last){if(last>=0&&n>1&&prefs.sound&&!remoteOn())play('spin');last=idx}
    if(p<1){raf=requestAnimationFrame(step);return}
    whRot=((to%TAU)+TAU)%TAU;winner=cache[w];spinInfo=null;setBusy(false);
    if(prefs.wheelAuto&&!c.wheelOut.includes(winner.key)){c.wheelOut.push(winner.key);save()}
@@ -3670,11 +3708,11 @@ function renderWheel(){
   <div id="remoteWrap" style="margin-top:14px"></div><div class="acts"><button class="btn outline" id="whMx">Cerrar</button></div>`);
   $('whHere').onclick=()=>{closeModal();setBig(true)};$('whMx').onclick=closeModal;remoteUI()};
  $('whClose').onclick=()=>setBig(false);
- const onKey=e=>{if(e.key==='Escape'&&big)setBig(false);else if((e.key===' '||e.key==='Enter')&&big&&!spinning&&!e.target.closest('button')){e.preventDefault();spin()}};
+ const onKey=e=>{if(wheelScan)return;if(e.key==='Escape'&&big)setBig(false);else if((e.key===' '||e.key==='Enter')&&big&&!spinning&&!e.target.closest('button')){e.preventDefault();spin()}};
  const onFs=()=>{if(big&&!fsEl())setBig(false)};
  const ro=window.ResizeObserver?new ResizeObserver(()=>{paint();fitName()}):null;ro?.observe(cv);
  document.addEventListener('keydown',onKey);document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
- cleanup=()=>{cancelAnimationFrame(raf);wheelLive=null;closeModal();if(remoteOn())sendRemote(true);ro?.disconnect();document.removeEventListener('keydown',onKey);document.removeEventListener('fullscreenchange',onFs);document.removeEventListener('webkitfullscreenchange',onFs);document.body.style.overflow='';if(big)leaveFullscreen()};
+ cleanup=()=>{cancelAnimationFrame(raf);wheelLive=null;if(wheelScan){wheelScan=null;stopCamera()}closeModal();if(remoteOn())sendRemote(true);ro?.disconnect();document.removeEventListener('keydown',onKey);document.removeEventListener('fullscreenchange',onFs);document.removeEventListener('webkitfullscreenchange',onFs);document.body.style.overflow='';if(big)leaveFullscreen()};
  paint();drawWin();drawLists();sendRemote(true);
  if(document.fonts?.ready)document.fonts.ready.then(paint);
 }
@@ -3694,7 +3732,7 @@ function wheelProjection(w){
   const list=items(w),n=list.length,seg=TAU/(n||1),{from,to,dur}=w.spin,t0=performance.now(),ease=x=>1-Math.pow(1-x,4);let last=-1;
   $('pwWin').classList.remove('pop');$('pwWin').innerHTML=`<div class="lb">Girando…</div><div class="nm" style="color:#cfe0ff">🎲</div>`;
   const step=now=>{const p=Math.min(1,(now-t0)/dur);dwh.rot=from+(to-from)*ease(p);drawWheel(cv,list,dwh.rot);
-   const idx=Math.floor(((((-dwh.rot)%TAU)+TAU)%TAU)/seg);if(idx!==last){if(last>=0&&n>1&&prefs.sound)try{tone(1700,0,.035,{vol:.05,type:'triangle'})}catch(e){}last=idx}
+   const idx=Math.floor(((((-dwh.rot)%TAU)+TAU)%TAU)/seg);if(idx!==last){if(last>=0&&n>1&&prefs.sound)play('spin');last=idx}
    if(p<1){dwh.raf=requestAnimationFrame(step);return}
    dwh.anim=false;dwh.rot=((to%TAU)+TAU)%TAU;wheelDisplayIdle()};
   dwh.raf=requestAnimationFrame(step);return}
@@ -3720,17 +3758,49 @@ let actx=null;
 function audio(){if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C()}if(actx.state==='suspended')actx.resume().catch(()=>{});return actx}
 ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{if(prefs.sound)audio()},{capture:true,passive:true}));
 function tone(freq,start,dur,{type='sine',vol=.18,slide=0}={}){const a=audio();if(!a)return;const t=a.currentTime+start,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(freq*slide,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.05)}
-const sfx={
- tick(){tone(1320,0,.09,{vol:.12})},
- done(){tone(880,0,.18,{vol:.16});tone(1320,.16,.32,{vol:.16})},
- reveal(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.28,{type:'triangle',vol:.16}))},
- fanfare(){[[523,0,.16],[659,.16,.16],[784,.32,.16],[1047,.5,.55],[784,.5,.55],[1319,.5,.7]].forEach(([f,s,d])=>tone(f,s,d,{type:'triangle',vol:.14}))}
-};
-function play(name){if(prefs.sound)try{sfx[name]()}catch(e){}}
+/* Cada sonido se dibuja una vez en memoria y luego solo se reproduce: casi no gasta procesador.
+   Tarjeta: marimba · Todos, respuesta y podio: arcade · Ruleta: burbujas · Cuenta final: cristal */
+const SR=32000,SND={
+ // [segundos, volumen, partitura]. Nota: instrumento, nota MIDI, inicio, duración, volumen
+ tick:[.7,.16,k=>[['madera',72+[0,2,4,7,9,12,14,16,14,12,9,7,4,2][k],0,.32]]],
+ done:[.9,.17,()=>[[79,0,.09],[84,.08,.09],[88,.16,.09],[91,.24,.3]].map(x=>['arcade',...x])],
+ reveal:[1.3,.18,()=>[[72,0,.08],[76,.07,.08],[79,.14,.08],[84,.21,.08],[79,.28,.08],[84,.35,.08],[88,.42,.45]].map(x=>['arcade',...x])],
+ fanfare:[2.6,.2,()=>[[79,0,.12],[79,.13,.12],[79,.26,.12],[84,.39,.4],[80,.8,.25,.9],[82,1.06,.25,.9],[84,1.32,.9],[88,1.32,.9,.7],[79,1.32,.9,.7],[60,1.32,.9,.8]].map(x=>['arcade',...x])],
+ spin:[.12,.09,()=>[['gota',86,0,.06]]],
+ count:[1.9,.15,end=>end?[['cristal',84,0,.9],['cristal',79,.18,1.3]]:[['cristal',88,0,.3]]]};
+// Instrumentos: [parciales [proporción, volumen, duración], tipo de onda, ataque, frecuencia inicial]
+const INST={madera:[[[1,1,1],[3.93,.28,.28],[9.2,.08,.1]],'sine',.002],cristal:[[[1,1,1],[1.003,.45,1],[2.76,.32,.55],[5.4,.14,.25]],'sine',.002],gota:[[[1,1,1],[2,.12,.5]],'sine',.006,.45],
+ arcade:[[[1,.5,1]],'square',.002],arcade2:[[[1,.6,1]],'triangle',.002]};
+function renderSound(name,arg){return new Promise((res,rej)=>{
+ const[len,loud,score]=SND[name],C=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new C(1,Math.ceil(SR*len),SR),out=c.createGain(),notes=score(arg),kind=notes[0][0];
+ const hiss=(sec,pow)=>{const b=c.createBuffer(1,SR*sec|0,SR),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**pow;return b};
+ let end=out;if(kind==='arcade'){end=c.createBiquadFilter();end.type='lowpass';end.frequency.value=4200;out.connect(end)}
+ end.connect(c.destination);
+ const wet={madera:.12,cristal:.28}[kind];if(wet){const v=c.createConvolver(),g=c.createGain();v.buffer=hiss(.8,4);g.gain.value=wet;end.connect(v).connect(g).connect(c.destination)}
+ const note=(inst,n,t,d,v=1)=>{const[parts,type,att,from]=INST[inst];for(const[ra,am,du]of parts){const f=440*2**((n-69)/12)*ra,o=c.createOscillator(),g=c.createGain(),e=t+d*du;if(f>14000)continue;o.type=type;
+  if(from){o.frequency.setValueAtTime(f*from,t);o.frequency.exponentialRampToValueAtTime(f,t+.055)}else o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*am,t+att);g.gain.exponentialRampToValueAtTime(.0001,e);o.connect(g).connect(out);o.start(t);o.stop(e+.02)}
+  if(inst==='arcade')note('arcade2',n,t,d,v);
+  if(inst==='madera'){const s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=hiss(.02,3);b.type='bandpass';b.frequency.value=2400;g.gain.value=v*.35;s.connect(b).connect(g).connect(out);s.start(t)}};
+ notes.forEach(x=>note(...x));
+ c.oncomplete=ev=>{const b=ev.renderedBuffer,d=b.getChannelData(0),w=SR*.04|0;let top=1e-6,peak=1e-6;
+  for(let i=0;i<d.length;i+=w){let q=0;for(let j=i;j<i+w&&j<d.length;j++){q+=d[j]*d[j];peak=Math.max(peak,Math.abs(d[j]))}top=Math.max(top,Math.sqrt(q/w))}
+  const k=Math.min(loud/top,.9/peak);for(let i=0;i<d.length;i++)d[i]*=k*Math.min(1,(d.length-i)/640);res(b)};
+ const pr=c.startRendering();pr?.catch?.(rej)})}
+const sndBuf={};let tickN=-1,tickAt=0;
+const getSound=(name,arg=0)=>sndBuf[name+arg]||(sndBuf[name+arg]=renderSound(name,arg).catch(e=>{delete sndBuf[name+arg];throw e}));
+// Deja listos los sonidos cortos, uno por uno, después del primer toque
+let warmed=false;function warmSounds(){if(warmed||!prefs.sound)return;warmed=true;const q=[['spin'],['count',0],['count',1],['done'],['reveal'],...[0,1,2,3,4,5,6,7].map(k=>['tick',k])];const next=()=>{const x=q.shift();if(x)getSound(...x).catch(()=>{}).then(()=>setTimeout(next,60))};setTimeout(next,600)}
+document.addEventListener('pointerdown',warmSounds,{passive:true});
+function play(name,arg=0,delay=0){if(!prefs.sound)return;try{const a=audio();if(!a)return;
+ if(name==='tick'){const now=Date.now();tickN=now-tickAt>6000?0:(tickN+1)%14;tickAt=now;arg=tickN}else if(name==='done')tickAt=0; // la nota sube con cada tarjeta
+ const at=a.currentTime+delay;getSound(name,arg).then(b=>{const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(Math.max(at,a.currentTime))}).catch(()=>{})}catch(e){}}
+/* Cuenta final del temporizador: 3, 2, 1 y cierre. Con otra pantalla conectada, suena solo allá. */
+let cntSec=0,cntAt=0;function countSound(sec){if(remoteOn())return;const now=Date.now();if(sec===cntSec&&now-cntAt<1500)return;cntSec=sec;cntAt=now;play('count',0)}
 function buzz(pattern){if(prefs.vibrate&&navigator.vibrate)try{navigator.vibrate(pattern)}catch(e){}}
 function onRegistered(){const s=cur();if(!s)return;const n=Object.keys(s.responses[s.active]||{}).length;if(n>=s.students.length&&s.students.length){play('done');buzz([60,80,60])}else{play('tick');buzz(35)}}
 let projKey=null;
-function projectorSounds(s){const key=s?{id:s.id,q:s.active,rv:!!s.revealed?.[s.active],pod:!!s.showPodium}:null;const prev=projKey;projKey=key;if(!prev||!key||prev.id!==key.id)return;if(key.pod&&!prev.pod)play('fanfare');else if(!key.pod&&key.rv&&!(prev.rv&&prev.q===key.q))play('reveal')}
+function projectorSounds(s){const key=s?{id:s.id,q:s.active,rv:!!s.revealed?.[s.active],pod:!!s.showPodium}:null;const prev=projKey;projKey=key;if(!prev||!key||prev.id!==key.id)return;if(key.pod&&!prev.pod)play('fanfare');else if(!key.pod&&key.rv&&!(prev.rv&&prev.q===key.q)){const e=document.querySelector('#projectionHost .cd[data-end]'),out=e&&+e.dataset.end-Date.now()<400;if(out&&disp.on)play('count',1);play('reveal',0,out?.9:0)}}
 
 /* ===== Inclusión: voz, alto contraste, texto grande y tarjetas táctiles ===== */
 prefs=Object.assign({tts:false,ttsRate:1,ttsVoice:{},hc:false,fs:0,rm:false,tactile:false},prefs);
@@ -3834,7 +3904,7 @@ function remoteUI(){
  const w=$('remoteWrap');if(!w)return;
  const site=safe(location.host+location.pathname.replace(/index\.html$/,''));
  const last=(()=>{try{return store.get('cuquiz_last_screen')||''}catch(e){return''}})();
- w.innerHTML=`<div class="card"><div class="card-h"><div class="ibox">${TV}</div><h3 class="grow">Proyectar en otra pantalla</h3></div>${
+ w.innerHTML=`<div class="card" translate="yes"><div class="card-h"><div class="ibox">${TV}</div><h3 class="grow">Proyectar en otra pantalla</h3></div>${
   remote.status==='on'?`<div class="rstat"><i></i>Conectado a la pantalla ${safe(remote.code)}</div><p class="muted small" style="margin:8px 0 14px">${screen==='ruleta'?'Gira desde aquí: la ruleta gira también en la pantalla.':'La pantalla se actualiza sola mientras escaneas y cambias de pregunta.'}</p><button class="btn outline sm" id="rOff">Desconectar</button>`
   :remote.status==='connecting'?`<div class="rstat wait"><i></i>Conectando con ${safe(remote.code)}…</div><button class="btn outline sm" id="rOff" style="margin-top:14px">Cancelar</button>`
   :`<p class="muted small" style="margin:-6px 0 12px">En la computadora o TV del proyector abre <b>${site||'cuquiz'}</b> y toca <b>«Usar este dispositivo como pantalla»</b>. Luego escribe aquí el código que aparece.</p>
