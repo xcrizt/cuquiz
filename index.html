@@ -2308,7 +2308,7 @@ let LANG=(()=>{const v=store.get('cuquiz_lang');if(LANGS[v])return v;try{if(JSON
 const trCache=new Map();
 function tr(s){if(LANG==='es'||!s)return s;const k=String(s).trim();if(!k)return s;const ck=LANG+'\u0001'+k;let r=trCache.get(ck);if(r===undefined){r=I18N[LANG][k];if(r===undefined){r=null;for(const[re,o]of I18N_RE){if(re.test(k)){r=k.replace(re,o[LANG]);break}}}if(trCache.size>4000)trCache.clear();trCache.set(ck,r)}return r==null?s:(k===s?r:s.replace(k,()=>r))}
 const t=x=>I18N_DEMO[LANG]?.[x]??tr(x),TR_ATTR=['placeholder','title','aria-label'],trOrig=new WeakMap(),trMine=new WeakMap(),trOrigA=new WeakMap(),trMineA=new WeakMap();
-const trSkip=n=>{const p=n.parentNode;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest('[translate=no]'))};
+const trSkip=n=>{const p=n.parentNode;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest?.('[translate]')?.getAttribute('translate')==='no'};
 function trText(n){if(!trOrig.has(n)){if(LANG==='es'||trSkip(n))return;trOrig.set(n,n.nodeValue)}const v=tr(trOrig.get(n));if(v!==n.nodeValue){trMine.set(n,v);n.nodeValue=v}}
 function trAttrs(el){if(!el.getAttribute)return;for(const a of TR_ATTR){if(!el.hasAttribute(a))continue;let o=trOrigA.get(el);if(!o){if(LANG==='es')continue;o={};trOrigA.set(el,o)}if(!(a in o))o[a]=el.getAttribute(a);const v=tr(o[a]);if(v!==el.getAttribute(a)){let m=trMineA.get(el);if(!m)trMineA.set(el,m={});m[a]=v;el.setAttribute(a,v)}}}
 function trWalk(root){if(root.nodeType===3){trText(root);return}if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE)$/.test(root.nodeName))return;trAttrs(root);const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode()){if(n.nodeType===3)trText(n);else trAttrs(n)}}
@@ -3904,7 +3904,7 @@ function remoteUI(){
  const w=$('remoteWrap');if(!w)return;
  const site=safe(location.host+location.pathname.replace(/index\.html$/,''));
  const last=(()=>{try{return store.get('cuquiz_last_screen')||''}catch(e){return''}})();
- w.innerHTML=`<div class="card"><div class="card-h"><div class="ibox">${TV}</div><h3 class="grow">Proyectar en otra pantalla</h3></div>${
+ w.innerHTML=`<div class="card" translate="yes"><div class="card-h"><div class="ibox">${TV}</div><h3 class="grow">Proyectar en otra pantalla</h3></div>${
   remote.status==='on'?`<div class="rstat"><i></i>Conectado a la pantalla ${safe(remote.code)}</div><p class="muted small" style="margin:8px 0 14px">${screen==='ruleta'?'Gira desde aquí: la ruleta gira también en la pantalla.':'La pantalla se actualiza sola mientras escaneas y cambias de pregunta.'}</p><button class="btn outline sm" id="rOff">Desconectar</button>`
   :remote.status==='connecting'?`<div class="rstat wait"><i></i>Conectando con ${safe(remote.code)}…</div><button class="btn outline sm" id="rOff" style="margin-top:14px">Cancelar</button>`
   :`<p class="muted small" style="margin:-6px 0 12px">En la computadora o TV del proyector abre <b>${site||'cuquiz'}</b> y toca <b>«Usar este dispositivo como pantalla»</b>. Luego escribe aquí el código que aparece.</p>
