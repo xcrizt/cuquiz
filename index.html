@@ -856,6 +856,11 @@ body.print-parent .pr-page:last-child{break-after:auto;page-break-after:auto}
 .wh-chip:hover{box-shadow:inset 0 0 0 1.5px #c4b5fd}
 .wh-chip.out{background:#f1f5f9;color:#64748b;text-decoration:line-through;text-decoration-color:#94a3b880}
 .wh-chip.out svg.i{color:#7C3AED}
+.wh-chip.in{background:#e8f7ee;box-shadow:inset 0 0 0 1.5px #86d9a5}.wh-chip.in svg.i:first-child{color:var(--green)}
+.box.wv{padding-bottom:0}.wv .camera{aspect-ratio:4/3;max-height:min(42vh,330px)}.wv .wv-flip{top:auto;bottom:10px}
+#whWho button{font-size:16px;padding:0 6px}#wvK{white-space:pre}
+.wv-n{margin:12px 0 10px;color:var(--ink);font-weight:700}.wv-n b{font-size:30px;line-height:1;color:var(--green)}
+.modal .wv-acts{position:sticky;bottom:0;background:#fff;margin-top:14px;padding:14px 0 20px}
 .wh-head{display:none}
 .rpill{position:fixed;right:12px;z-index:45;border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;background:#dcfce7;color:#166534;box-shadow:0 6px 18px #0f172a26}
 .rpill.wait{background:#fef3c7;color:#92400e}
@@ -2308,7 +2313,7 @@ function trText(n){if(!trOrig.has(n)){if(LANG==='es'||trSkip(n))return;trOrig.se
 function trAttrs(el){if(!el.getAttribute)return;for(const a of TR_ATTR){if(!el.hasAttribute(a))continue;let o=trOrigA.get(el);if(!o){if(LANG==='es')continue;o={};trOrigA.set(el,o)}if(!(a in o))o[a]=el.getAttribute(a);const v=tr(o[a]);if(v!==el.getAttribute(a)){let m=trMineA.get(el);if(!m)trMineA.set(el,m={});m[a]=v;el.setAttribute(a,v)}}}
 function trWalk(root){if(root.nodeType===3){trText(root);return}if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE)$/.test(root.nodeName))return;trAttrs(root);const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode()){if(n.nodeType===3)trText(n);else trAttrs(n)}}
 const trObs=new MutationObserver(recs=>{for(const r of recs){if(r.type==='childList')r.addedNodes.forEach(trWalk);else if(r.type==='characterData'){if(trMine.get(r.target)!==r.target.nodeValue){trOrig.delete(r.target);trText(r.target)}}else{const el=r.target,a=r.attributeName,m=trMineA.get(el);if(!m||m[a]!==el.getAttribute(a)){const o=trOrigA.get(el);if(o)delete o[a];trAttrs(el)}}}});
-let i18nP=null;const loadI18n=()=>window.CQI18N?Promise.resolve():(i18nP??=new Promise((res,rej)=>{const e=document.createElement('script');e.src='i18n.js?v=7';e.onload=res;e.onerror=()=>{i18nP=null;rej()};document.head.appendChild(e)})).then(()=>{({I18N,I18N_DEMO,I18N_RE}=window.CQI18N);trCache.clear()});
+let i18nP=null;const loadI18n=()=>window.CQI18N?Promise.resolve():(i18nP??=new Promise((res,rej)=>{const e=document.createElement('script');e.src='i18n.js?v=8';e.onload=res;e.onerror=()=>{i18nP=null;rej()};document.head.appendChild(e)})).then(()=>{({I18N,I18N_DEMO,I18N_RE}=window.CQI18N);trCache.clear()});
 function applyLang(l,persist=true){if(!LANGS[l])return;if(l!=='es'&&!window.CQI18N){loadI18n().then(()=>applyLang(l,persist),()=>toast('No se pudo cargar el idioma. Revisa tu conexión.'));return}LANG=l;if(persist)store.set('cuquiz_lang',l);document.documentElement.lang=l;trObs.disconnect();trWalk(document.documentElement);if(l!=='es')trObs.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TR_ATTR});document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l))}
 const langSeg=()=>`<div class="seg seg3" translate="no">${Object.entries(LANGS).map(([k,v])=>`<button type="button" data-lang="${k}" class="${LANG===k?'on':''}">${v}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){e.preventDefault();applyLang(b.dataset.lang)}});
@@ -2795,8 +2800,8 @@ function processImageData(imageData,w,h,ctx,fromPhoto=false){
 }
 async function startCamera(){
  if(!detector&&!initDetector()){$('scanStatus')?setT('scanStatus',libMsg):toast(libMsg);return}
- const att=screen==='lista',mood=screen==='clima',game=screen==='juego',pts=screen==='puntos';
- if(pts){}else if(game){if(!window.CQGame?.canScan())return}else if(att||mood){if(!(att?attCur():moodCur())?.students.length){toast('La clase no tiene estudiantes.');return}}else{const s=cur();if(!s||!s.questions.length||!s.students.length){toast('La evaluación necesita estudiantes y preguntas.');return}}
+ const att=screen==='lista',mood=screen==='clima',game=screen==='juego',wheel=screen==='ruleta',pts=screen==='puntos';
+ if(wheel){if(!wheelScan)return}else if(pts){}else if(game){if(!window.CQGame?.canScan())return}else if(att||mood){if(!(att?attCur():moodCur())?.students.length){toast('La clase no tiene estudiantes.');return}}else{const s=cur();if(!s||!s.questions.length||!s.students.length){toast('La evaluación necesita estudiantes y preguntas.');return}}
  stopCamera();const tok=camTok;
  try{
   const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
@@ -2816,12 +2821,12 @@ async function startCamera(){
    loopId=setTimeout(tick,40);
    if(busy||ts-lastFrame<(Number($('scanSpeed')?.value)||220)||v.readyState<2||document.hidden||game&&!window.CQGame.want(ts-lastFrame))return;
    lastFrame=ts;busy=true;
-   try{scanCtx.drawImage(v,0,0,scanCanvas.width,scanCanvas.height);(pts?window.CQPts.scan:game?window.CQGame.scan:att?processAttendance:mood?processMood:processImageData)(scanCtx.getImageData(0,0,scanCanvas.width,scanCanvas.height),o.width,o.height,ctx)}
+   try{scanCtx.drawImage(v,0,0,scanCanvas.width,scanCanvas.height);(wheel?wheelScan:pts?window.CQPts.scan:game?window.CQGame.scan:att?processAttendance:mood?processMood:processImageData)(scanCtx.getImageData(0,0,scanCanvas.width,scanCanvas.height),o.width,o.height,ctx)}
    finally{busy=false}
   };
   camTick=tick;loopId=setTimeout(tick,40);
-  setT('scanStatus',att||mood||pts?'Cámara activa. Pide que levanten sus tarjetas.':'Cámara activa. Apunta a las tarjetas.');
-  if(!(att||mood||pts||game)){const s=cur();if(tmState(s)==='idle'){tmStart(s);save();renderLive()}}
+  setT('scanStatus',att||mood||pts||wheel?'Cámara activa. Pide que levanten sus tarjetas.':'Cámara activa. Apunta a las tarjetas.');
+  if(!(att||mood||pts||game||wheel)){const s=cur();if(tmState(s)==='idle'){tmStart(s);save();renderLive()}}
  }catch(e){const m='No se pudo abrir la cámara: '+e.message+'. Abre la app en una dirección HTTPS y concede permiso.';if($('scanStatus'))setT('scanStatus',m);else toast(m)}
 }
 function stopCamera(){flushSave();tracking.clear();camTick=null;camPaused=false;camTok++;$('torchBtn')?.classList.add('hide');clearTimeout(loopId);loopId=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if($('video'))$('video').srcObject=null;$('cam')?.classList.remove('live','zz')}
@@ -3587,7 +3592,7 @@ function drawWheel(cv,items,rot){
  g.beginPath();g.arc(R,R,r,0,Math.PI*2);g.lineWidth=W*.018;g.strokeStyle='#fff';g.stroke();
  const dots=Math.max(12,Math.min(36,n*2));for(let i=0;i<dots;i++){const a=i/dots*Math.PI*2;g.beginPath();g.arc(R+Math.cos(a)*(R*.968),R+Math.sin(a)*(R*.968),W*.006,0,Math.PI*2);g.fillStyle=i%2?'#fde68a':'#fff';g.fill()}
 }
-let whRot=0,wheelLive=null;
+let whRot=0,wheelLive=null,wheelScan=null;
 function whFit(id){const el=document.querySelector('#'+id+' .nm');if(!el)return;el.style.fontSize='';const box=el.parentElement,pad=parseFloat(getComputedStyle(box).paddingLeft)*2,avail=box.clientWidth-pad;let fs=parseFloat(getComputedStyle(el).fontSize);for(let i=0;i<40&&el.scrollWidth>avail&&fs>14;i++){fs*=.92;el.style.fontSize=fs+'px'}}
 function whConfetti(el,color){if(prefs.rm||!el)return;const w=document.createElement('div');w.className='wh-conf';const cols=[color,...WH_COLORS];for(let i=0;i<34;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=(Math.random()*.35)+'s';p.style.transform=`rotate(${Math.random()*180}deg)`;w.appendChild(p)}el.appendChild(w);setTimeout(()=>w.remove(),2200)}
 const remoteOn=()=>!!remote.conn?.open;
@@ -3602,7 +3607,8 @@ function renderWheel(){
  $('app').innerHTML=`<div class="wh" id="wh">${topbar('Ruleta','#/clase/'+c.id,c.name,`<div class="tb-actions"><span class="chip green ${remote.status==='on'?'':'hide'}" id="remoteDot">● Conectado</span><button class="btn sm light" id="whBig">${ic('proj')} Proyectar</button></div>`)}
   <div class="wh-stage"><div class="wh-wheel"><div class="wh-ptr"></div><canvas id="whCv" role="img" aria-label="Ruleta"></canvas><button class="wh-hub" id="whHub">GIRAR</button></div>
  <div class="wh-side"><div class="wh-head"><span></span><span class="wh-logo">${logoH('wh-logo-svg')}</span><button class="iconbtn wh-x" id="whClose" aria-label="Cerrar">${ic('x')}</button></div><div class="wh-win" id="whWin"></div><button class="btn block wh-go" id="whGo">${ic('wheel')} Girar la ruleta</button><div class="wh-row" id="whAct"></div>
- <div class="card wh-opt" style="padding:14px 16px"><div class="setrow" style="padding:0"><div class="grow"><b style="color:var(--ink)">Quitar al elegido</b><div class="muted small">Sale de la ruleta después de cada giro para que participen todos.</div></div><button class="switch ${prefs.wheelAuto?'on':''}" id="whAuto" role="switch" aria-checked="${!!prefs.wheelAuto}" aria-label="Quitar al elegido"></button></div>
+ <div class="card wh-opt" style="padding:14px 16px"><b style="color:var(--ink)">¿Quién participa?</b><div class="seg violet" style="margin:8px 0 0" id="whWho"><button type="button" id="whAllIn">Toda la clase</button><button type="button" id="whCards">Tarjeta levantada</button></div><p class="muted small" style="margin:8px 0 0" id="whWhoH"></p>
+ <div style="border-top:1px solid var(--line);margin:12px 0"></div><div class="setrow" style="padding:0"><div class="grow"><b style="color:var(--ink)">Quitar al elegido</b><div class="muted small">Sale de la ruleta después de cada giro para que participen todos.</div></div><button class="switch ${prefs.wheelAuto?'on':''}" id="whAuto" role="switch" aria-checked="${!!prefs.wheelAuto}" aria-label="Quitar al elegido"></button></div>
  <div style="border-top:1px solid var(--line);margin:12px 0 10px"></div><b style="color:var(--ink)">Los nombres están escritos</b><div class="seg wh-ord" style="margin:8px 0 0"><button data-ord="ns" class="${c.wheelOrder==='ns'?'on':''}">Nombre Apellido</button><button data-ord="sn" class="${c.wheelOrder==='sn'?'on':''}">Apellido Nombre</button></div></div></div></div>
  <div class="wh-lists" id="whLists"></div></div>`;
  const cv=$('whCv');
@@ -3620,8 +3626,8 @@ function renderWheel(){
  function drawWin(){fitNext();const el=$('whWin'),n=items().length,lab=wheelLabels(c.students,c.wheelOrder);
   if(!c.students.length){el.innerHTML=`<div class="full">Esta clase todavía no tiene estudiantes.</div><div style="margin-top:12px"><button class="btn sm" data-go="#/clase/${c.id}">Agregar estudiantes</button></div>`;return}
   if(winner){const st=c.students.find(s=>whKey(s)===winner.key);el.innerHTML=`<div class="lb">¡Te toca!</div><div class="nm" style="color:${winner.color}">${safe(lab.get(winner.key)||winner.label)}</div><div class="full">${safe(st?.name||'')}</div>`;return}
-  el.innerHTML=n?`<div class="lb">Ruleta lista</div><div class="nm sm" style="color:var(--ink)">${n} en la ruleta</div><div class="full">Toca «Girar» para elegir a un estudiante al azar.</div>`:`<div class="lb">Ya participaron todos</div><div class="full" style="margin:8px 0 12px">No queda nadie en la ruleta.</div><div><button class="btn sm" id="whRestore2">${ic('refresh')} Volver a poner a todos</button></div>`;
-  $('whRestore2')&&($('whRestore2').onclick=restore)}
+  el.innerHTML=n?`<div class="lb">Ruleta lista</div><div class="nm sm" style="color:var(--ink)">${n} en la ruleta</div><div class="full">Toca «Girar» para elegir a un estudiante al azar.</div>`:`<div class="lb">Ya participaron todos</div><div class="full" style="margin:8px 0 12px">No queda nadie en la ruleta.</div><div class="wh-row" style="justify-content:center">${c.wheelVol?`<button class="btn sm light" id="whAgain">${ic('scan')} Escanear otra vez</button>`:''}<button class="btn sm" id="whRestore2">${ic('refresh')} Volver a poner a todos</button></div>`;
+  $('whRestore2')&&($('whRestore2').onclick=restore);$('whAgain')&&($('whAgain').onclick=scanVol)}
  function fitNext(){requestAnimationFrame(fitName)}
  function drawAct(){const a=$('whAct');if(!winner){a.innerHTML='';return}
   const out=c.wheelOut.includes(winner.key);
@@ -3640,7 +3646,38 @@ function renderWheel(){
   document.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{if(spinning)return;c.wheelOut=c.wheelOut.filter(k=>k!==b.dataset.in);save2();drawAct()});
   $('whAll')&&($('whAll').onclick=restore);
   $('whAbs')&&($('whAbs').onclick=()=>{absentToday().forEach(s=>c.wheelOut.push(whKey(s)));save2();toast('Ausentes quitados de la ruleta')})}
- function restore(){if(spinning)return;c.wheelOut=[];winner=null;save2();drawAct()}
+ function restore(){if(spinning)return;c.wheelOut=[];c.wheelVol=false;winner=null;save2();drawAct();drawWho()}
+ function drawWho(){const v=!!c.wheelVol;[['whAllIn',!v],['whCards',v]].forEach(([id,on])=>{$(id).classList.toggle('on',on);$(id).setAttribute('aria-pressed',on)});
+  $('whWhoH').textContent=v?'Solo están quienes levantaron su tarjeta. Toca «Tarjeta levantada» para escanear otra vez.':'¿Solo voluntarios? Toca «Tarjeta levantada» y escanea a quienes quieran salir.'}
+ /* Solo quienes levanten la tarjeta: se abre la cámara, se suman y la ruleta queda con ellos. Cancelar no cambia nada. */
+ function scanVol(){
+  if(spinning||wheelScan)return;if(!c.students.length){toast('La clase no tiene estudiantes.');return}
+  const inn=new Set(),off=new Set(),lab=wheelLabels(c.students,c.wheelOrder),byCard=new Map(c.students.map(s=>[s.card,s])),list=c.students.slice().sort((a,b)=>a.card-b.card);
+  const m=modal(`<h3>¿Quién quiere participar?</h3><p>Pide que levanten su tarjeta. Cualquier lado sirve.</p>
+   <div class="camera" id="cam"><button class="torch hide" id="torchBtn" aria-label="Linterna" title="Linterna"><svg class="i" viewBox="0 0 24 24"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12zM6 6h12M12 12v2"/></svg></button><video id="video" playsinline autoplay muted></video><canvas id="overlay"></canvas><button class="torch wv-flip" id="wvFlip" aria-label="Cambiar cámara" title="Cambiar cámara">${ic('flip')}</button></div>
+   <div id="scanStatus" class="muted small" style="margin:8px 0 0" role="status">Abriendo la cámara…</div>
+   <div class="wv-n"><b id="wvN">0</b> <span>en la ruleta</span></div><div class="wh-chips" id="wvIn" translate="no"></div>
+   <div id="wvRest"><p class="muted small" style="margin:14px 0 8px">¿Falta alguien? Toca su nombre para sumarlo.</p><div class="wh-chips" id="wvOut" translate="no"></div></div>
+   <div class="acts wv-acts"><button class="btn outline" id="wvNo">Cancelar</button><button class="btn" id="wvOk"><span>Listo</span><span id="wvK"></span></button></div>`,'wv');
+  m.addEventListener('mousedown',e=>{if(e.target===m)e.stopImmediatePropagation()},true); // un toque fuera no pierde lo escaneado
+  const chip=(s,on)=>`<button class="wh-chip ${on?'in':''}" data-wv="${whKey(s)}" title="${safe(s.name)}">${on?ic('check'):''}${safe(lab.get(whKey(s)))}${on?ic('x'):''}</button>`;
+  const draw=()=>{if(!$('wvN'))return;$('wvN').textContent=inn.size;$('wvK').textContent=inn.size?` (${inn.size})`:'';$('wvIn').innerHTML=[...inn].reverse().map(k=>chip(list.find(s=>whKey(s)===k),true)).join('');
+   const rest=list.filter(s=>!inn.has(whKey(s)));$('wvOut').innerHTML=rest.map(s=>chip(s,false)).join('');$('wvRest').classList.toggle('hide',!rest.length);$('wvOk').disabled=!inn.size};
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-wv]');if(!b)return;const k=b.dataset.wv;if(inn.delete(k))off.add(k);else{inn.add(k);off.delete(k)}draw()});
+  const end=()=>{wheelScan=null;stopCamera();closeModal()};
+  wheelScan=(id,w,h,ctx)=>{
+   if(!detector)return;let ms=[];enhanceContrast(id);try{ms=detector.detect(id)}catch(e){return}
+   ctx.clearRect(0,0,w,h);ctx.lineWidth=Math.max(4,w/200);const seen=new Set();let fresh=0;
+   for(const k of ms){const s=byCard.get(k.id);if(!s||seen.has(k.id))continue;seen.add(k.id);const key=whKey(s);
+    const p=tracking.get(k.id),streak=p&&p.lastRun>=scanRuns-2?p.streak+1:1;tracking.set(k.id,{streak,lastRun:scanRuns});
+    if(streak>=ATT_CONFIRM&&!inn.has(key)&&!off.has(key)){inn.add(key);fresh++}
+    ctx.strokeStyle=inn.has(key)?'#31e78b':off.has(key)?'#94a3b8':'#facc15';ctx.beginPath();k.corners.forEach((q,j)=>j?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();ctx.stroke()}
+   scanRuns++;if(fresh){draw();const all=inn.size>=list.length;play(all?'done':'tick');buzz(all?[60,80,60]:35)}};
+  $('wvFlip').onclick=()=>{facing=facing==='environment'?'user':'environment';startCamera()};
+  $('wvNo').onclick=end;
+  $('wvOk').onclick=()=>{if(!inn.size)return;end();c.wheelOut=list.map(whKey).filter(k=>!inn.has(k));c.wheelVol=true;winner=null;save2();drawAct();drawWho();window.scrollTo({top:0,behavior:'smooth'})};
+  draw();startCamera()}
+ $('whAllIn').onclick=()=>{if(c.wheelVol)restore()};$('whCards').onclick=scanVol;drawWho();
  function setBusy(b){spinning=b;['whGo','whHub'].forEach(id=>$(id).disabled=b)}
  const confetti=color=>whConfetti($('whWin'),color);
  function spin(){if(spinning)return;cache=items();const n=cache.length;if(!n){winner=null;paint();drawWin();drawAct();return}
@@ -3670,11 +3707,11 @@ function renderWheel(){
   <div id="remoteWrap" style="margin-top:14px"></div><div class="acts"><button class="btn outline" id="whMx">Cerrar</button></div>`);
   $('whHere').onclick=()=>{closeModal();setBig(true)};$('whMx').onclick=closeModal;remoteUI()};
  $('whClose').onclick=()=>setBig(false);
- const onKey=e=>{if(e.key==='Escape'&&big)setBig(false);else if((e.key===' '||e.key==='Enter')&&big&&!spinning&&!e.target.closest('button')){e.preventDefault();spin()}};
+ const onKey=e=>{if(wheelScan)return;if(e.key==='Escape'&&big)setBig(false);else if((e.key===' '||e.key==='Enter')&&big&&!spinning&&!e.target.closest('button')){e.preventDefault();spin()}};
  const onFs=()=>{if(big&&!fsEl())setBig(false)};
  const ro=window.ResizeObserver?new ResizeObserver(()=>{paint();fitName()}):null;ro?.observe(cv);
  document.addEventListener('keydown',onKey);document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
- cleanup=()=>{cancelAnimationFrame(raf);wheelLive=null;closeModal();if(remoteOn())sendRemote(true);ro?.disconnect();document.removeEventListener('keydown',onKey);document.removeEventListener('fullscreenchange',onFs);document.removeEventListener('webkitfullscreenchange',onFs);document.body.style.overflow='';if(big)leaveFullscreen()};
+ cleanup=()=>{cancelAnimationFrame(raf);wheelLive=null;if(wheelScan){wheelScan=null;stopCamera()}closeModal();if(remoteOn())sendRemote(true);ro?.disconnect();document.removeEventListener('keydown',onKey);document.removeEventListener('fullscreenchange',onFs);document.removeEventListener('webkitfullscreenchange',onFs);document.body.style.overflow='';if(big)leaveFullscreen()};
  paint();drawWin();drawLists();sendRemote(true);
  if(document.fonts?.ready)document.fonts.ready.then(paint);
 }
