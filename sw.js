@@ -1,6 +1,6 @@
 // cuquiz: funciona sin internet. Abre al instante con la copia guardada y, por detrás, descarga la versión nueva para la próxima vez.
-const CACHE='cuquiz-v26';
-const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-192.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./vendor/peerjs.min.js','./vendor/qrcode.js','./juego.js?v=9','./puntos.js?v=4','./compartir.js?v=1','./i18n.js?v=9'];
+const CACHE='cuquiz-v27';
+const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-192.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./vendor/peerjs.min.js','./vendor/qrcode.js','./vendor/qrscan.js','./juego.js?v=9','./puntos.js?v=4','./compartir.js?v=3','./i18n.js?v=9'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
