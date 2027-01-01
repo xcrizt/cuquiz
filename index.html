@@ -2440,7 +2440,7 @@ function renderGame(){$('app').innerHTML=`${topbar('Modo Juego')}<div class="car
 const loadPts=()=>window.CQPts?Promise.resolve():lib('puntos.js?v=4');
 function renderPts(){$('app').innerHTML=`${topbar('Puntos y premios')}<div class="card empty">Cargando…</div>`;loadPts().then(()=>{if(screen==='puntos')window.CQPts.render()}).catch(()=>{if(screen==='puntos')$('app').innerHTML=`${topbar('Puntos y premios')}<div class="card empty">No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.</div>`})}
 // Compartir un cuestionario por QR (archivo aparte)
-const loadShare=()=>window.CQShare?Promise.resolve():lib('compartir.js?v=1');
+const loadShare=()=>window.CQShare?Promise.resolve():lib('compartir.js?v=2');
 function renderShare(){const on=()=>screen==='compartir'||screen==='recibir',hd=topbar('Compartir por QR','#/cuestionarios');$('app').innerHTML=`${hd}<div class="card empty">Cargando…</div>`;loadShare().then(()=>{if(on())window.CQShare.render()}).catch(()=>{if(on())$('app').innerHTML=`${hd}<div class="card empty">No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.</div>`})}
 function showGame(g){if(!g){if(gameShown){gameShown=false;window.CQGame?.hide();renderProjection()}return}loadGame().then(()=>{if(!$('projectionShell').classList.contains('hide')){gameShown=true;window.CQGame.show($('projectionHost'),g)}}).catch(()=>{})}
 
@@ -3889,7 +3889,7 @@ const CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',PEER_PREFIX='cuquiz-v2-';
 const peerOpts=()=>Object.assign({debug:0},window.CUQUIZ_PEER_OPTS||{});
 const libs={};
 function lib(src){return libs[src]??=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete libs[src];rej(Error('Sin conexión a internet'))};document.head.appendChild(s)})}
-const loadPeer=()=>window.Peer?Promise.resolve():lib('vendor/peerjs.min.js'),loadQR=()=>window.qrcode?Promise.resolve():lib('vendor/qrcode.js');
+const loadPeer=()=>window.Peer?Promise.resolve():lib('vendor/peerjs.min.js'),loadQR=()=>window.qrcode?Promise.resolve():lib('vendor/qrcode.js'),loadScan=()=>window.cqQR?Promise.resolve():lib('vendor/qrscan.js');
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>CODE_ABC[b%CODE_ABC.length]).join('');
 const TV='<svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
 function remotePayload(){const gp=window.CQGame?.payload?.();if(gp)return{game:gp,_key:'game'};const pp=window.CQPts?.payload?.();if(pp)return{pts:pp,_key:'pts'};if(wheelLive)return{wheel:wheelLive(),_key:'wheel'};const mv=moodView();if(mv)return{mood:mv,_key:'mood:'+mv.id};const s=['escanear','proyector'].includes(screen)?cur():null;if(!s)return{idle:true};const key=s.id+':'+s.active;const out={...s,_key:key};if(s.tEnd)out._tr=s.tEnd-Date.now();if(remote.liveKey!==key){const q=srcQ(s,s.active);out._live=q&&q.text===s.questions[s.active]?.text?{i:s.active,image:q.image||'',optImages:q.optImages||[]}:{i:s.active};remote.liveKey=key}return out}
@@ -3973,7 +3973,7 @@ function displayWaitHTML(){
 window.CQ={get S(){return S},get LANG(){return LANG},get prefs(){return prefs},get remote(){return remote},get scanPrefs(){return scanPrefs},get screen(){return screen},get params(){return params},set cleanup(f){cleanup=f},
  extOpen:()=>remote.status==='on'||!!(projectorWin&&!projectorWin.closed),openProjector:()=>{projectorWin=window.open(location.href.split('#')[0]+'#projector','cuquizProyector');return !!projectorWin},
  $,safe,ic,logoH,topbar,save,uid,fdate,classSel,wireClassSel,getClass,getQuiz,qL,qType,isGraded,t,tr,audio,tone,play,buzz,toast,ask,modal,closeModal,go,isPhone,shuffled,todayClass,
- startCamera,stopCamera,pauseCamera,resumeCamera,get camLive(){return !!stream},enterFullscreen,leaveFullscreen,remoteUI,sendRemote,projectorChannel,loadPeer,loadQR,peerOpts,
+ startCamera,stopCamera,pauseCamera,resumeCamera,get camLive(){return !!stream},enterFullscreen,leaveFullscreen,remoteUI,sendRemote,projectorChannel,loadPeer,loadQR,loadScan,peerOpts,
  detect:id=>{if(!detector&&!initDetector())return[];enhanceContrast(id);return detector.detect(id)},answerFromCorners};
 
 /* ===== Arranque ===== */

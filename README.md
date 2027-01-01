@@ -20,3 +20,4 @@ Creado por eduxdi.
 - js-aruco2 2.0.0 (MIT): dentro de `index.html`.
 - PeerJS 1.5.5 (MIT): `vendor/peerjs.min.js`, para proyectar en otro equipo. Solo se carga cuando se usa esa función.
 - qrcode-generator 2.0.4 (MIT, Kazuhiko Arase): `vendor/qrcode.js`, para los códigos QR.
+- qr 0.7.3, lector (MIT o Apache-2.0, Paul Miller): `vendor/qrscan.js`, para leer el QR de otro docente. Solo se carga al usar esa función.
