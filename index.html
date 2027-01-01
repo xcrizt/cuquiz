@@ -946,6 +946,7 @@ body.has-bnav #app{padding-bottom:104px}
 .donlink{color:inherit;text-decoration:underline;text-underline-offset:2px}
 #app .card+.card,#app .tile+.card,#app .card+.tile{margin-top:12px}
 .bk{display:flex;gap:8px;align-items:center;margin:-4px 0 10px;padding:10px 12px;border-radius:12px;background:#fff7ed;color:#9a3412;font-size:14px;font-weight:600}
+.bkcard{margin-top:14px;border-color:#fdba74}.bkcard .card-h{margin-bottom:8px}.bkcard p{margin:0 0 10px}.bkacts{display:flex;flex-wrap:wrap;gap:10px}
 .bk.ok{background:#f0fbf4;color:#166534}.bk svg.i{width:18px;height:18px;flex:none}
 .acts6.four{grid-template-columns:repeat(4,1fr)!important;margin-bottom:6px}
 .acts6.four .act{min-height:92px;font-size:13px}
@@ -2313,7 +2314,7 @@ function trText(n){if(!trOrig.has(n)){if(LANG==='es'||trSkip(n))return;trOrig.se
 function trAttrs(el){if(!el.getAttribute)return;for(const a of TR_ATTR){if(!el.hasAttribute(a))continue;let o=trOrigA.get(el);if(!o){if(LANG==='es')continue;o={};trOrigA.set(el,o)}if(!(a in o))o[a]=el.getAttribute(a);const v=tr(o[a]);if(v!==el.getAttribute(a)){let m=trMineA.get(el);if(!m)trMineA.set(el,m={});m[a]=v;el.setAttribute(a,v)}}}
 function trWalk(root){if(root.nodeType===3){trText(root);return}if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE)$/.test(root.nodeName))return;trAttrs(root);const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode()){if(n.nodeType===3)trText(n);else trAttrs(n)}}
 const trObs=new MutationObserver(recs=>{for(const r of recs){if(r.type==='childList')r.addedNodes.forEach(trWalk);else if(r.type==='characterData'){if(trMine.get(r.target)!==r.target.nodeValue){trOrig.delete(r.target);trText(r.target)}}else{const el=r.target,a=r.attributeName,m=trMineA.get(el);if(!m||m[a]!==el.getAttribute(a)){const o=trOrigA.get(el);if(o)delete o[a];trAttrs(el)}}}});
-let i18nP=null;const loadI18n=()=>window.CQI18N?Promise.resolve():(i18nP??=new Promise((res,rej)=>{const e=document.createElement('script');e.src='i18n.js?v=8';e.onload=res;e.onerror=()=>{i18nP=null;rej()};document.head.appendChild(e)})).then(()=>{({I18N,I18N_DEMO,I18N_RE}=window.CQI18N);trCache.clear()});
+let i18nP=null;const loadI18n=()=>window.CQI18N?Promise.resolve():(i18nP??=new Promise((res,rej)=>{const e=document.createElement('script');e.src='i18n.js?v=9';e.onload=res;e.onerror=()=>{i18nP=null;rej()};document.head.appendChild(e)})).then(()=>{({I18N,I18N_DEMO,I18N_RE}=window.CQI18N);trCache.clear()});
 function applyLang(l,persist=true){if(!LANGS[l])return;if(l!=='es'&&!window.CQI18N){loadI18n().then(()=>applyLang(l,persist),()=>toast('No se pudo cargar el idioma. Revisa tu conexión.'));return}LANG=l;if(persist)store.set('cuquiz_lang',l);document.documentElement.lang=l;trObs.disconnect();trWalk(document.documentElement);if(l!=='es')trObs.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TR_ATTR});document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l))}
 const langSeg=()=>`<div class="seg seg3" translate="no">${Object.entries(LANGS).map(([k,v])=>`<button type="button" data-lang="${k}" class="${LANG===k?'on':''}">${v}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){e.preventDefault();applyLang(b.dataset.lang)}});
@@ -2338,10 +2339,10 @@ const projectorChannel=typeof BroadcastChannel!=='undefined'?new BroadcastChanne
 let remote={peer:null,conn:null,code:'',status:'off',msg:'',liveKey:null,timer:null};
 let saveT=0,saveT0=0;
 // Escaneo: varias tarjetas seguidas se guardan juntas (menos trabajo en celulares sencillos)
-function saveSoon(){if(remote.conn?.open)sendRemote();const n=Date.now();if(!saveT)saveT0=n;clearTimeout(saveT);saveT=setTimeout(save,n-saveT0>1000?0:300)}
+function saveSoon(){if(remote.conn?.open)sendRemote();const n=Date.now();if(!saveT)saveT0=n;clearTimeout(saveT);saveT=setTimeout(()=>save(),n-saveT0>1000?0:300)}
 const flushSave=()=>{if(saveT)save()};
 const setT=(id,v)=>{const e=$(id);if(e&&e._raw!==v){e._raw=v;e.textContent=v}};
-function save(){clearTimeout(saveT);saveT=0;ensureSids();try{store.set(KEY,JSON.stringify(S))}catch(err){toast('No se pudo guardar: las imágenes ocupan demasiado espacio. Usa imágenes más pequeñas.');return false}if(projectorChannel)projectorChannel.postMessage({type:'refresh'});if(remote.conn?.open)sendRemote();return true}
+function save(clean){clearTimeout(saveT);saveT=0;ensureSids();if(clean===true)S.chg=0;else if(!S.chg)S.chg=Date.now();try{store.set(KEY,JSON.stringify(S))}catch(err){toast('No se pudo guardar: las imágenes ocupan demasiado espacio. Usa imágenes más pequeñas.');return false}if(projectorChannel)projectorChannel.postMessage({type:'refresh'});if(remote.conn?.open)sendRemote();return true}
 const getClass=id=>S.classes.find(c=>c.id===id),getQuiz=id=>S.quizzes.find(q=>q.id===id),getSess=id=>S.sessions.find(s=>s.id===id);
 const cur=()=>getSess(S.current);
 function makeSession(c,q,rand){let qs=q.questions.map((x,j)=>({text:x.text,src:j,opts:[...x.opts],correct:x.correct,...(topicOf(x)?{topic:topicOf(x)}:{}),...(qType(x)!=='mc'?{type:qType(x),n:qN(x)}:{})}));if(rand)qs=shuffled(qs);return{id:uid(),classId:c.id,quizId:q.id,className:c.name,quizTitle:q.title,createdAt:Date.now(),students:snapSt(c),questions:qs,...(rand?{rand:true}:{}),responses:{},active:0,showPodium:false}}
@@ -2447,6 +2448,33 @@ function renderRegister(){
  setTimeout(()=>$('regName')?.focus(),400);
 }
 
+/* ===== Copia de seguridad ===== */
+// S.chg = momento del primer cambio que todavía no está en ninguna copia (0 = todo guardado)
+const BK_FIRST=3,BK_EVERY=14,BK_SNOOZE=3,DAY=864e5;
+function backupDue(){
+ if(!storageOk||!S.classes.some(c=>c.students.length)&&!S.quizzes.some(q=>q.questions.length)&&!S.sessions.length)return false;
+ const lb=S.lastBackup||0;let from=S.chg||Infinity;
+ for(const s of [...S.sessions,...S.attendance,...S.moods])if(s.createdAt>lb&&s.createdAt<from)from=s.createdAt;
+ return Date.now()-from>=(lb?BK_EVERY:BK_FIRST)*DAY}
+const bkDate=()=>safe(new Date(S.lastBackup).toLocaleDateString(LOC[LANG]||'es-EC'));
+const backupCardHTML=()=>`<div class="card bkcard" id="bkCard"><div class="card-h"><div class="ibox">${ic('save')}</div><h3>Guarda una copia de tus datos</h3></div>
+ <p class="muted small">Tus clases y notas están solo en este dispositivo. Si se pierde o se daña, con la copia las recuperas.</p>
+ <p class="small"><b>${S.lastBackup?'Última copia: '+bkDate():'Aún no has guardado ninguna copia.'}</b></p>
+ <div class="bkacts"><button class="btn sm" id="bkNow">${ic('save')} Guardar copia</button><button class="btn outline sm" id="bkLater">Más tarde</button></div></div>`;
+function saveBackup(done){
+ const d=new Date(),name='cuquiz_respaldo_'+[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+ const ok=()=>{S.lastBackup=stamp;save(true);done?.()};
+ let stamp=Date.now();const json=()=>{stamp=Date.now();return JSON.stringify({...S,lastBackup:stamp,chg:0})};
+ const down=()=>{download(name+'.json',json(),'application/json');ok();toast('Copia descargada en este dispositivo')};
+ // Los navegadores no permiten compartir .json: se comparte como .txt (al restaurar se aceptan los dos)
+ let can=false;try{can=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare?.({files:[new File(['{}'],name+'.txt',{type:'text/plain'})]})}catch(e){}
+ if(!can){down();return}
+ const m=modal(`<h3>Guardar copia</h3><p>Lo más seguro es guardarla fuera de este dispositivo.</p><div class="sheet" style="margin-top:8px"><button class="sheetbtn" id="bkShare">${ic('upload')}<span>Enviar a Drive, correo o WhatsApp</span></button><button class="sheetbtn" id="bkDown">${ic('download')}<span>Descargar en este dispositivo</span></button></div><p class="help">La copia incluye nombres y notas de tus estudiantes. Envíala solo a tus propias cuentas.</p><button class="btn outline block" style="margin-top:10px" id="bkCancel">Cancelar</button>`);
+ m.querySelector('#bkCancel').onclick=closeModal;
+ m.querySelector('#bkDown').onclick=()=>{closeModal();down()};
+ m.querySelector('#bkShare').onclick=async()=>{try{await navigator.share({files:[new File([json()],name+'.txt',{type:'text/plain'})]});closeModal();ok();toast('Copia guardada')}catch(e){if(e?.name!=='AbortError')toast('No se pudo enviar. Usa «Descargar en este dispositivo».')}};
+}
+
 /* ===== Inicio ===== */
 function renderHome(){
  const s=cur();const resumable=s&&!s.finished?`<button class="resume" data-go="#/escanear"><div class="ibox">${ic('scan')}</div><div class="grow"><b style="color:var(--ink)">Continuar evaluación</b><div class="muted small">${safe(s.quizTitle)} · ${safe(s.className)} · Pregunta ${s.active+1} de ${s.questions.length}</div></div>${ic('right','chev')}</button>`:'';
@@ -2466,6 +2494,7 @@ function renderHome(){
  </div></div>`:''}
  <div class="hero compact" style="${guide?'margin-top:14px':''}">${ic('scan')}<h2>Iniciar evaluación</h2><p>Escanea las respuestas de tus estudiantes en tiempo real.</p><button class="btn white block" data-go="#/evaluar">Comenzar</button></div>
  ${resumable}
+ ${backupDue()&&!(prefs.bkSnooze>Date.now())?backupCardHTML():''}
  </div><div class="hcol">
  <h2 class="sec">Actividades de clase</h2>
  <div class="acts6">
@@ -2479,6 +2508,7 @@ function renderHome(){
  <button class="gametile pts" data-go="#/puntos"><span class="gt-ic">${ic('star')}</span><span class="grow"><b>Puntos y premios</b><small>Suma puntos de participación con las tarjetas y canjéalos por premios.</small></span><span class="gt-go">Abrir</span></button>
  <button class="gametile" data-go="#/juego"><span class="gt-ic">${ic('game')}</span><span class="grow"><b>Modo Juego</b><small>Toda la clase contra un jefe final. No cambia las notas.</small></span><span class="gt-go">¡Jugar!</span></button>
  </div></div>`;
+ if($('bkCard')){$('bkNow').onclick=()=>saveBackup(()=>{if(screen==='')renderHome()});$('bkLater').onclick=()=>{prefs.bkSnooze=Date.now()+BK_SNOOZE*DAY;savePrefs();$('bkCard').remove();toast('Te lo recordaremos en unos días')}}
  $('todayBtn')&&($('todayBtn').onclick=async()=>{if(S.classes.length<2){go('#/clase/'+c.id);return}const id=await pickClassModal(c.id);if(id){setToday(id);renderHome()}});
 }
 
@@ -3514,10 +3544,10 @@ function renderSettings(){
  $('app').innerHTML=`${topbar('Ajustes')}
  <h2 class="sec setsec">Tus datos</h2>
  <div class="card" ><div class="card-h"><div class="ibox">${ic('save')}</div><h3>Copia de seguridad</h3></div>
-  <p class="bk ${S.lastBackup?'ok':''}">${S.lastBackup?ic('check')+' Última copia: '+safe(new Date(S.lastBackup).toLocaleDateString(LOC[LANG]||'es-EC')):ic('info')+' Aún no has guardado una copia. Hazlo cada cierto tiempo.'}</p>
+  <p class="bk ${S.lastBackup&&!backupDue()?'ok':''}">${S.lastBackup?ic(backupDue()?'info':'check')+' Última copia: '+bkDate():ic('info')+' Aún no has guardado una copia. Hazlo cada cierto tiempo.'}</p>
   <p class="muted small" style="margin:-6px 0 8px">Tus clases, cuestionarios y resultados se guardan solo en este navegador. No se envían a ningún servidor. Guarda una copia antes de borrar los datos del navegador o para pasarlos a otra computadora.</p>
-  <div class="setrow"><div class="grow"><b>Guardar copia</b><div class="muted small">Descarga un archivo .json con todo.</div></div><button class="btn light sm" id="exportBackup">${ic('download')} Exportar</button></div>
-  <div class="setrow"><div class="grow"><b>Restaurar copia</b><div class="muted small">Reemplaza los datos actuales por los del archivo.</div></div><label class="btn light sm" style="cursor:pointer">${ic('upload')} Importar<input type="file" id="importBackup" accept="application/json" class="sr"></label></div></div>
+  <div class="setrow"><div class="grow"><b>Guardar copia</b><div class="muted small">Un solo archivo con todo.</div></div><button class="btn light sm" id="exportBackup">${ic('download')} Exportar</button></div>
+  <div class="setrow"><div class="grow"><b>Restaurar copia</b><div class="muted small">Reemplaza los datos actuales por los del archivo.</div></div><label class="btn light sm" style="cursor:pointer">${ic('upload')} Importar<input type="file" id="importBackup" accept=".json,.txt,application/json,text/plain" class="sr"></label></div></div>
  <h2 class="sec setsec">Perfil e idioma</h2>
  <form class="card" id="nameForm"><label class="lbl" for="pname">Nombre del creador</label><input id="pname" class="field" maxlength="40" value="${safe(S.profile.name)}"><p class="help">Aparece en tu pantalla de inicio y en los informes. Se guarda solo.</p></form>
  <div class="card" style="margin-top:16px"><div class="card-h"><div class="ibox"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>Idioma</h3></div><p class="muted small" style="margin:0 0 12px">Elige el idioma de la app.</p>${langSeg()}</div>
@@ -3541,13 +3571,13 @@ function renderSettings(){
  $('swVib').onclick=e=>{prefs.vibrate=!prefs.vibrate;savePrefs();e.currentTarget.classList.toggle('on',prefs.vibrate);e.currentTarget.setAttribute('aria-checked',prefs.vibrate);buzz(40)};
  document.querySelectorAll('[data-sfx]').forEach(b=>b.onclick=()=>{const n=b.dataset.sfx;if(!prefs.sound){toast('Activa los sonidos para escucharlos');return}if(n==='spin'){let d=0;for(let i=0;i<12;i++){play(n,0,d);d+=.07+i*i*.002}}else if(n==='count'){[0,1,2].forEach(i=>play(n,0,i));play(n,1,3)}else play(n);if(n==='tick')buzz(35);if(n==='done')buzz([60,80,60])});
  $('nameForm').onsubmit=e=>{e.preventDefault();$('pname').blur()};$('pname').onchange=()=>{const v=$('pname').value.trim();if(!v){$('pname').value=S.profile.name;return}if(v!==S.profile.name){S.profile.name=v;save();toast('Nombre guardado')}};
- $('exportBackup').onclick=()=>{S.lastBackup=Date.now();save();setTimeout(renderSettings,300);download('cuquiz_respaldo_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S,null,1),'application/json')};
+ $('exportBackup').onclick=()=>saveBackup(()=>{if(screen==='ajustes')renderSettings()});
  $('importBackup').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{let data=JSON.parse(await f.text());
    if(data&&data.v!==2&&Array.isArray(data.students)){// copia de AulaScan v1.5
     const c={id:uid(),name:'Clase importada',students:data.students.map((n,i)=>({name:n,card:i}))},q={id:uid(),title:'Cuestionario importado',questions:(data.questions||[]).map(x=>({text:x.text,opts:x.opts,optImages:['','','',''],correct:x.correct,image:x.image||''}))};
     const nd=blank();nd.profile=S.profile;nd.classes=[c];nd.quizzes=[q];if(q.questions.length){const s=makeSession(c,q);s.responses=data.responses||{};nd.sessions=[s];nd.current=s.id}data=nd}
    if(data?.v!==2||!Array.isArray(data.classes))throw Error('Archivo no válido');
-   if(!await ask('¿Restaurar copia?','Esto reemplazará tus clases, cuestionarios y resultados actuales.','Restaurar',true))return;S=Object.assign(blank(),data);ensureSids(true);if(!S.profile.name)S.profile.name=t('Creador');save();toast('Copia restaurada');go('#/')}catch(err){toast('Error: '+err.message)}e.target.value=''};
+   if(!await ask('¿Restaurar copia?','Esto reemplazará tus clases, cuestionarios y resultados actuales.','Restaurar',true))return;S=Object.assign(blank(),data);ensureSids(true);if(!S.profile.name)S.profile.name=t('Creador');save(!!S.lastBackup);toast('Copia restaurada');go('#/')}catch(err){toast('Error: '+err.message)}e.target.value=''};
  $('wipe').onclick=async()=>{if(!await ask('¿Borrar todo?','Se eliminarán todas tus clases, cuestionarios y resultados de este dispositivo. No se puede deshacer.','Borrar todo',true))return;S=blank();save();go('#/')};
 }
 
