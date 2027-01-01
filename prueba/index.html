@@ -2439,7 +2439,7 @@ function renderGame(){$('app').innerHTML=`${topbar('Modo Juego')}<div class="car
 const loadPts=()=>window.CQPts?Promise.resolve():lib('../puntos.js?v=4');
 function renderPts(){$('app').innerHTML=`${topbar('Puntos y premios')}<div class="card empty">Cargando…</div>`;loadPts().then(()=>{if(screen==='puntos')window.CQPts.render()}).catch(()=>{if(screen==='puntos')$('app').innerHTML=`${topbar('Puntos y premios')}<div class="card empty">No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.</div>`})}
 // Compartir un cuestionario por QR (archivo aparte)
-const loadShare=()=>window.CQShare?Promise.resolve():lib('../compartir.js?v=2');
+const loadShare=()=>window.CQShare?Promise.resolve():lib('../compartir.js?v=3');
 function renderShare(){const on=()=>screen==='compartir'||screen==='recibir',hd=topbar('Compartir por QR','#/cuestionarios');$('app').innerHTML=`${hd}<div class="card empty">Cargando…</div>`;loadShare().then(()=>{if(on())window.CQShare.render()}).catch(()=>{if(on())$('app').innerHTML=`${hd}<div class="card empty">No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.</div>`})}
 function showGame(g){if(!g){if(gameShown){gameShown=false;window.CQGame?.hide();renderProjection()}return}loadGame().then(()=>{if(!$('projectionShell').classList.contains('hide')){gameShown=true;window.CQGame.show($('projectionHost'),g)}}).catch(()=>{})}
 
