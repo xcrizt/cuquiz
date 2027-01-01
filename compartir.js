@@ -18,7 +18,7 @@ const nQ=n=>n===1?T('q1'):T('qn',n);
 
 /* ===== Cuestionario limpio: lo recibido viene de afuera, así que solo pasan campos conocidos ===== */
 const str=(x,n)=>(typeof x==='string'||typeof x==='number'?String(x):'').slice(0,n).trim();
-const img=x=>typeof x==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(x)?x:'';
+const img=x=>typeof x==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$|^https:\/\/[^\s"'<>`\\]{4,1000}$/.test(x)?x:'';
 function clean(z){
  if(!z||!Array.isArray(z.questions))throw Error('formato');
  const questions=z.questions.slice(0,300).filter(q=>q&&typeof q==='object').map(q=>{
@@ -30,8 +30,10 @@ function clean(z){
 
 /* ===== Dentro del QR: lista corta → comprimida → solo números (el QR guarda números con menos puntos que letras) ===== */
 const TY=['mc','tf','poll'];
-const pack=z=>[z.title,...z.questions.map(q=>{const k=Math.max(0,TY.indexOf(q.type||'mc')),c=ABC.indexOf(q.correct),tp=q.topic?[q.topic]:[];return k===1?[1,q.text,c,...tp]:k===2?[2,q.text,...q.opts.slice(0,q.n)]:[0,q.text,c,...q.opts,...tp]})];
-const unpack=a=>({title:a[0],questions:a.slice(1).map(q=>q[0]===1?{type:'tf',text:q[1],correct:ABC[q[2]],topic:q[3]}:q[0]===2?{type:'poll',text:q[1],n:q.length-2,opts:q.slice(2)}:{text:q[1],correct:ABC[q[2]],opts:q.slice(3,7),topic:q[7]})});
+const pack=z=>[z.title,...z.questions.map(q=>{const im=[q.image,...q.optImages],a=packQ(q);return im.some(Boolean)?[...a,{i:im}]:a})]; // {i}: imágenes por enlace
+const packQ=q=>{const k=Math.max(0,TY.indexOf(q.type||'mc')),c=ABC.indexOf(q.correct),tp=q.topic?[q.topic]:[];return k===1?[1,q.text,c,...tp]:k===2?[2,q.text,...q.opts.slice(0,q.n)]:[0,q.text,c,...q.opts,...tp]};
+const unpack=a=>({title:a[0],questions:a.slice(1).map(q=>{const x=q[q.length-1],im=x&&x.i?q.pop().i:[];return{...unpackQ(q),image:im[0],optImages:im.slice(1)}})});
+const unpackQ=q=>q[0]===1?{type:'tf',text:q[1],correct:ABC[q[2]],topic:q[3]}:q[0]===2?{type:'poll',text:q[1],n:q.length-2,opts:q.slice(2)}:{text:q[1],correct:ABC[q[2]],opts:q.slice(3,7),topic:q[7]};
 const DG=[0,3,5,8,10,13,15,17]; // cifras para 0 a 7 bytes
 function toDigits(b){let s='';for(let i=0;i<b.length;i+=7){const c=b.subarray(i,i+7);let v=0n;for(const x of c)v=v*256n+BigInt(x);s+=String(v).padStart(DG[c.length],'0')}return s}
 function fromDigits(s){const out=[];for(let i=0;i<s.length;i+=17){const c=s.slice(i,i+17),n=DG.indexOf(c.length);let v=BigInt(c);if(n<1||v>=1n<<BigInt(8*n))throw Error('dañado');const r=[];for(let k=0;k<n;k++){r.unshift(Number(v&255n));v>>=8n}out.push(...r)}return Uint8Array.from(out)}
@@ -76,7 +78,7 @@ async function send(byCode){
  page(T('share'),back,`<p class="muted">${T('prep')}</p>`);
  const err=()=>{if(!ok())return;stop();page(T('share'),back,`<p class="msg">${T('noNet')}</p><button class="btn" id="shR">${T('retry')}</button>`);$('shR').onclick=()=>send(byCode)};
  try{await A.loadQR()}catch(e){err();return}
- let svg='';if(!z.questions.some(q=>q.image||q.optImages.some(Boolean)))svg=qrSvg(await encode(z),true);
+ let svg='';if(!z.questions.some(q=>[q.image,...q.optImages].some(x=>x.startsWith('data:'))))svg=qrSvg(await encode(z),true);
  if(!ok())return;
  const head=`<h2>${safe(z.title)}</h2><p class="muted small" style="margin:4px 0 16px">${nQ(z.questions.length)}</p>`,only=`<p class="muted small">🔒 ${T('only')}</p>`;
  if(svg&&!byCode){page(T('share'),back,`${head}<div class="qr" id="shQr">${svg}</div><p><b>${T('how')}</b></p><p class="muted small">${T('off')}</p>${only}<button class="btn ghost sm" id="shM">${T('useCode')}</button>`);$('shM').onclick=()=>send(true);awake();return}
