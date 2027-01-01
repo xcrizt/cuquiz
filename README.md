@@ -8,6 +8,7 @@ Evaluación por tarjetas para el aula. Cada estudiante gira su tarjeta para que 
 - Modo proyector, mostrar respuesta y podio
 - Resultados en PDF, Excel (CSV) e imagen
 - Idiomas: español, inglés y portugués (se elige al registrarse y en Ajustes)
+- Compartir cuestionarios con otro docente por QR (sin estudiantes ni notas)
 - Se puede instalar como app (celular y computadora) y funciona sin internet
 
 Todo funciona en el navegador: los datos se guardan solo en el dispositivo.
@@ -18,4 +19,4 @@ Creado por eduxdi.
 
 - js-aruco2 2.0.0 (MIT): dentro de `index.html`.
 - PeerJS 1.5.5 (MIT): `vendor/peerjs.min.js`, para proyectar en otro equipo. Solo se carga cuando se usa esa función.
-- qrcode-generator 2.0.4 (MIT, Kazuhiko Arase): `vendor/qrcode.js`, para el QR de la pantalla.
+- qrcode-generator 2.0.4 (MIT, Kazuhiko Arase): `vendor/qrcode.js`, para los códigos QR.

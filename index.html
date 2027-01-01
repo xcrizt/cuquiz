@@ -2254,6 +2254,7 @@ const P={
  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
  right:'<path d="m9 18 6-6-6-6"/>',left:'<path d="m15 18-6-6 6-6"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+ qr:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3"/>',
  more:'<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
  imgplus:'<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/><path d="M16 5h6M19 2v6"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
@@ -2313,7 +2314,7 @@ function trText(n){if(!trOrig.has(n)){if(LANG==='es'||trSkip(n))return;trOrig.se
 function trAttrs(el){if(!el.getAttribute)return;for(const a of TR_ATTR){if(!el.hasAttribute(a))continue;let o=trOrigA.get(el);if(!o){if(LANG==='es')continue;o={};trOrigA.set(el,o)}if(!(a in o))o[a]=el.getAttribute(a);const v=tr(o[a]);if(v!==el.getAttribute(a)){let m=trMineA.get(el);if(!m)trMineA.set(el,m={});m[a]=v;el.setAttribute(a,v)}}}
 function trWalk(root){if(root.nodeType===3){trText(root);return}if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE)$/.test(root.nodeName))return;trAttrs(root);const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode()){if(n.nodeType===3)trText(n);else trAttrs(n)}}
 const trObs=new MutationObserver(recs=>{for(const r of recs){if(r.type==='childList')r.addedNodes.forEach(trWalk);else if(r.type==='characterData'){if(trMine.get(r.target)!==r.target.nodeValue){trOrig.delete(r.target);trText(r.target)}}else{const el=r.target,a=r.attributeName,m=trMineA.get(el);if(!m||m[a]!==el.getAttribute(a)){const o=trOrigA.get(el);if(o)delete o[a];trAttrs(el)}}}});
-let i18nP=null;const loadI18n=()=>window.CQI18N?Promise.resolve():(i18nP??=new Promise((res,rej)=>{const e=document.createElement('script');e.src='i18n.js?v=8';e.onload=res;e.onerror=()=>{i18nP=null;rej()};document.head.appendChild(e)})).then(()=>{({I18N,I18N_DEMO,I18N_RE}=window.CQI18N);trCache.clear()});
+let i18nP=null;const loadI18n=()=>window.CQI18N?Promise.resolve():(i18nP??=new Promise((res,rej)=>{const e=document.createElement('script');e.src='i18n.js?v=9';e.onload=res;e.onerror=()=>{i18nP=null;rej()};document.head.appendChild(e)})).then(()=>{({I18N,I18N_DEMO,I18N_RE}=window.CQI18N);trCache.clear()});
 function applyLang(l,persist=true){if(!LANGS[l])return;if(l!=='es'&&!window.CQI18N){loadI18n().then(()=>applyLang(l,persist),()=>toast('No se pudo cargar el idioma. Revisa tu conexión.'));return}LANG=l;if(persist)store.set('cuquiz_lang',l);document.documentElement.lang=l;trObs.disconnect();trWalk(document.documentElement);if(l!=='es')trObs.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TR_ATTR});document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l))}
 const langSeg=()=>`<div class="seg seg3" translate="no">${Object.entries(LANGS).map(([k,v])=>`<button type="button" data-lang="${k}" class="${LANG===k?'on':''}">${v}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){e.preventDefault();applyLang(b.dataset.lang)}});
@@ -2409,7 +2410,7 @@ function route(){
  const app=$('app');app.classList.toggle('wide',['pregunta','escanear','resultado','lista','clima','ruleta'].includes(screen));
  if(screen!=='clima'&&S.projView){S.projView=null;save()}
  if(!S.profile.name){renderRegister();return}
- const R={'':renderHome,clases:renderClasses,clase:renderClass,tarjetas:renderCardsScreen,cuestionarios:renderQuizzes,cuestionario:renderQuiz,pregunta:renderEditor,evaluar:renderSetup,escanear:renderScan,proyector:renderProjectorControl,resultados:()=>params[0]==='lista'?renderHistory():renderProgress(),resultado:renderResult,ajustes:renderSettings,asistencia:renderAttendance,lista:renderAttScan,'reporte-asistencia':renderAttReport,termometro:renderMood,clima:renderMoodScan,'historial-clima':renderMoodHistory,inclusion:renderInclusion,batalla:renderBattle,progreso:renderProgress,equipos:renderTeams,encuesta:renderQuickPoll,ruleta:renderWheel,juego:renderGame,puntos:renderPts};
+ const R={'':renderHome,clases:renderClasses,clase:renderClass,tarjetas:renderCardsScreen,cuestionarios:renderQuizzes,cuestionario:renderQuiz,pregunta:renderEditor,evaluar:renderSetup,escanear:renderScan,proyector:renderProjectorControl,resultados:()=>params[0]==='lista'?renderHistory():renderProgress(),resultado:renderResult,ajustes:renderSettings,asistencia:renderAttendance,lista:renderAttScan,'reporte-asistencia':renderAttReport,termometro:renderMood,clima:renderMoodScan,'historial-clima':renderMoodHistory,inclusion:renderInclusion,batalla:renderBattle,progreso:renderProgress,equipos:renderTeams,encuesta:renderQuickPoll,ruleta:renderWheel,juego:renderGame,puntos:renderPts,compartir:renderShare,recibir:renderShare};
  (R[screen]||renderHome)();
  drawNav();
  if(remote.conn?.open)sendRemote();remotePill();
@@ -2423,6 +2424,9 @@ let gameShown=false;
 function renderGame(){$('app').innerHTML=`${topbar('Modo Juego')}<div class="card empty">Cargando…</div>`;loadGame().then(()=>{if(screen==='juego')window.CQGame.setup()}).catch(()=>{if(screen==='juego')$('app').innerHTML=`${topbar('Modo Juego')}<div class="card empty">No se pudo cargar el Modo Juego. Revisa tu conexión e inténtalo de nuevo.</div>`})}
 const loadPts=()=>window.CQPts?Promise.resolve():lib('puntos.js?v=4');
 function renderPts(){$('app').innerHTML=`${topbar('Puntos y premios')}<div class="card empty">Cargando…</div>`;loadPts().then(()=>{if(screen==='puntos')window.CQPts.render()}).catch(()=>{if(screen==='puntos')$('app').innerHTML=`${topbar('Puntos y premios')}<div class="card empty">No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.</div>`})}
+// Compartir un cuestionario por QR (archivo aparte)
+const loadShare=()=>window.CQShare?Promise.resolve():lib('compartir.js?v=1');
+function renderShare(){const on=()=>screen==='compartir'||screen==='recibir',hd=topbar('Compartir por QR','#/cuestionarios');$('app').innerHTML=`${hd}<div class="card empty">Cargando…</div>`;loadShare().then(()=>{if(on())window.CQShare.render()}).catch(()=>{if(on())$('app').innerHTML=`${hd}<div class="card empty">No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.</div>`})}
 function showGame(g){if(!g){if(gameShown){gameShown=false;window.CQGame?.hide();renderProjection()}return}loadGame().then(()=>{if(!$('projectionShell').classList.contains('hide')){gameShown=true;window.CQGame.show($('projectionHost'),g)}}).catch(()=>{})}
 
 /* ===== v3: navegación inferior y clase de hoy ===== */
@@ -2443,7 +2447,7 @@ function renderRegister(){
  $('app').innerHTML=`<div class="register">${logoV()}<h1>¡Hola! ¿Cómo te llamas?</h1><p class="lead">Así te saludaremos cada vez que entres.</p>
  ${storageOk?'':'<p class="msg" style="text-align:left">Este visor no permite guardar datos: tus cambios se perderán al cerrar. Descarga el archivo y ábrelo con Chrome o Edge.</p>'}<form id="regForm"><label class="lbl" for="regName">Nombre del creador</label><input id="regName" class="field" maxlength="40" placeholder="Ej. Prof. Andrea Vera" autocomplete="name" required><p class="help">Este nombre aparecerá en tu pantalla de inicio.</p><label class="lbl" style="margin-top:22px">Idioma</label>${langSeg()}
  <div style="text-align:center;margin-top:40px"><button class="btn" style="min-width:min(100%,300px)">Continuar</button><p style="margin-top:18px"><a href="#pantalla" class="small" style="color:var(--blue);font-weight:700">Usar este dispositivo como pantalla del proyector</a></p><p class="muted" style="margin-top:14px">Solo tendrás que completar este paso una vez.</p></div></form></div>`;
- $('regForm').onsubmit=e=>{e.preventDefault();const v=$('regName').value.trim();if(!v)return;S.profile.name=v;save();go('#/')};
+ $('regForm').onsubmit=e=>{e.preventDefault();const v=$('regName').value.trim();if(!v)return;S.profile.name=v;save();go(curHash.startsWith('#/recibir/')?curHash:'#/')};
  setTimeout(()=>$('regName')?.focus(),400);
 }
 
@@ -2560,7 +2564,7 @@ function doPrint(mode){if(embedded()||!storageOk){printFallback(mode);return}doc
 function renderQuizzes(){
  $('app').innerHTML=`${topbar('Cuestionarios')}<div class="qzbtns"><button class="btn" id="newQuiz">${ic('plus')} Crear cuestionario</button><button class="btn light" data-go="#/encuesta">${ic('pie')} Encuesta rápida</button></div>
  <div class="search">${ic('search')}<input id="q" placeholder="Buscar cuestionario" aria-label="Buscar cuestionario"></div>
- <h2 class="sec">Mis cuestionarios (${S.quizzes.length})</h2><div class="stack" id="list"></div>`;
+ <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><h2 class="sec">Mis cuestionarios (${S.quizzes.length})</h2><button class="btn ghost sm" data-go="#/recibir" style="flex:none;margin-top:12px">${ic('qr')} Recibir</button></div><div class="stack" id="list"></div>`;
  const draw=()=>{const f=$('q').value.trim().toLowerCase();const items=S.quizzes.filter(q=>q.title.toLowerCase().includes(f));
   $('list').innerHTML=items.length?items.map(q=>`<button class="litem" data-go="#/cuestionario/${q.id}"><div class="ibox">${ic('clip')}</div><div class="grow"><div class="tt">${safe(q.title)}</div><div class="ss">${q.questions.length} pregunta${q.questions.length===1?'':'s'}</div></div>${ic('right','chev')}</button>`).join(''):`<div class="empty"><div class="ibox lg">${ic('clip')}</div>${S.quizzes.length?'Ningún cuestionario coincide con la búsqueda.':'Crea tu primer cuestionario con preguntas de opción múltiple A, B, C y D.'}</div>`};
  $('q').oninput=draw;draw();
@@ -2568,7 +2572,7 @@ function renderQuizzes(){
 }
 function renderQuiz(){
  const qz=getQuiz(params[0]);if(!qz){go('#/cuestionarios');return}
- $('app').innerHTML=`${topbar(qz.title,'#/cuestionarios',`${qz.questions.length} pregunta${qz.questions.length===1?'':'s'}`,`<button class="iconbtn plain" id="quizMenu" aria-label="Opciones">${ic('more')}</button>`)}
+ $('app').innerHTML=`${topbar(qz.title,'#/cuestionarios',`${qz.questions.length} pregunta${qz.questions.length===1?'':'s'}`,`${qz.questions.length?`<button class="iconbtn plain" data-go="#/compartir/${qz.id}" aria-label="Compartir por QR" title="Compartir por QR">${ic('qr')}</button>`:''}<button class="iconbtn plain" id="quizMenu" aria-label="Opciones">${ic('more')}</button>`)}
  <div class="row" style="gap:12px"><button class="btn grow" data-go="#/pregunta/${qz.id}/nueva">${ic('plus')} Agregar pregunta</button>${qz.questions.length?`<button class="btn light grow" data-go="#/evaluar//${qz.id}">${ic('scan')} Evaluar</button>`:''}</div>
  <div class="stack" style="margin-top:22px">${qz.questions.length?qz.questions.map((q,i)=>`<div class="qitem"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="num">${i+1}</div><div class="grow"><div class="qt">${safe(q.text)}</div><div class="opts">${topicOf(q)?`<span class="ty tp">${safe(topicOf(q))}</span>`:''}${qType(q)!=='mc'?`<span class="ty">${qType(q)==='tf'?'Verdadero o falso':'Encuesta'}</span>`:''}${qL(q).map((a,j)=>`<span class="${isGraded(q)&&a===q.correct?'ok':''}">${a}) ${safe(q.opts[j])}${q.optImages?.[j]?' 🖼':''}</span>`).join('')}</div></div>${q.image?`<img class="mini" src="${q.image}" alt="">`:''}</div>
   <div class="row" style="justify-content:flex-end;margin-top:10px"><div class="acts"><button class="iconbtn plain" data-up="${i}" ${i?'':'disabled'} aria-label="Subir">${ic('up')}</button><button class="iconbtn plain" data-down="${i}" ${i<qz.questions.length-1?'':'disabled'} aria-label="Bajar">${ic('down')}</button><button class="iconbtn plain" data-go="#/pregunta/${qz.id}/${i}" aria-label="Editar">${ic('edit')}</button><button class="iconbtn plain" data-del="${i}" aria-label="Eliminar" style="color:var(--red)">${ic('trash')}</button></div></div></div>`).join('')
@@ -2578,8 +2582,9 @@ function renderQuiz(){
  document.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>mv(+b.dataset.down,1));
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(await ask('¿Eliminar pregunta?','Esta acción no se puede deshacer.','Eliminar',true)){qz.questions.splice(+b.dataset.del,1);save();renderQuiz()}});
  $('demoQ')&&($('demoQ').onclick=()=>{qz.questions.push({text:t('¿Cuál es el planeta más cercano al Sol?'),opts:[t('Venus'),t('Mercurio'),t('Marte'),t('Júpiter')],optImages:['','','',''],correct:'B',image:''},{text:t('¿Qué palabra es un sustantivo?'),opts:[t('Correr'),t('Hermoso'),t('Biblioteca'),t('Rápidamente')],optImages:['','','',''],correct:'C',image:''},{text:t('¿Cuánto es 6 × 4?'),opts:[t('20'),t('24'),t('28'),t('30')],optImages:['','','',''],correct:'B',image:''});save();renderQuiz()});
- $('quizMenu').onclick=async()=>{const v=await sheet(qz.title,[{label:'Cambiar título',icon:'edit',v:'ren'},{label:'Duplicar cuestionario',icon:'clip',v:'dup'},{label:'Eliminar cuestionario',icon:'trash',v:'del',red:true}]);
+ $('quizMenu').onclick=async()=>{const v=await sheet(qz.title,[{label:'Cambiar título',icon:'edit',v:'ren'},...(qz.questions.length?[{label:'Compartir por QR',icon:'qr',v:'qr'}]:[]),{label:'Duplicar cuestionario',icon:'clip',v:'dup'},{label:'Eliminar cuestionario',icon:'trash',v:'del',red:true}]);
   if(v==='ren'){const n=await promptBox('Cambiar título','Título',qz.title);if(n){qz.title=n;save();renderQuiz()}}
+  if(v==='qr')go('#/compartir/'+qz.id);
   if(v==='dup'){const c=JSON.parse(JSON.stringify(qz));c.id=uid();c.title+=' (copia)';S.quizzes.push(c);if(save())go('#/cuestionario/'+c.id)}
   if(v==='del'&&await ask('¿Eliminar cuestionario?',`Se eliminará «${qz.title}» con sus preguntas. Los resultados guardados se conservan.`,'Eliminar',true)){S.quizzes=S.quizzes.filter(x=>x!==qz);save();go('#/cuestionarios')}};
 }
@@ -3869,7 +3874,7 @@ const CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',PEER_PREFIX='cuquiz-v2-';
 const peerOpts=()=>Object.assign({debug:0},window.CUQUIZ_PEER_OPTS||{});
 const libs={};
 function lib(src){return libs[src]??=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete libs[src];rej(Error('Sin conexión a internet'))};document.head.appendChild(s)})}
-const loadPeer=()=>window.Peer?Promise.resolve():lib('vendor/peerjs.min.js');
+const loadPeer=()=>window.Peer?Promise.resolve():lib('vendor/peerjs.min.js'),loadQR=()=>window.qrcode?Promise.resolve():lib('vendor/qrcode.js');
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>CODE_ABC[b%CODE_ABC.length]).join('');
 const TV='<svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
 function remotePayload(){const gp=window.CQGame?.payload?.();if(gp)return{game:gp,_key:'game'};const pp=window.CQPts?.payload?.();if(pp)return{pts:pp,_key:'pts'};if(wheelLive)return{wheel:wheelLive(),_key:'wheel'};const mv=moodView();if(mv)return{mood:mv,_key:'mood:'+mv.id};const s=['escanear','proyector'].includes(screen)?cur():null;if(!s)return{idle:true};const key=s.id+':'+s.active;const out={...s,_key:key};if(s.tEnd)out._tr=s.tEnd-Date.now();if(remote.liveKey!==key){const q=srcQ(s,s.active);out._live=q&&q.text===s.questions[s.active]?.text?{i:s.active,image:q.image||'',optImages:q.optImages||[]}:{i:s.active};remote.liveKey=key}return out}
@@ -3941,7 +3946,7 @@ function displayIdleHTML(){
 function displayWaitHTML(){
  const url=location.href.split('#')[0]+'#/conectar/'+disp.code;let qr='';
  if(disp.code&&window.qrcode){try{const q=qrcode(0,'M');q.addData(url);q.make();qr=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}}
- else if(disp.code)lib('vendor/qrcode.js').then(()=>{if(disp.on&&!disp.sess)renderProjection()}).catch(()=>{});
+ else if(disp.code)loadQR().then(()=>{if(disp.on&&!disp.sess)renderProjection()}).catch(()=>{});
  const ready=disp.peer&&disp.peer.open&&!disp.err;
  return `<div class="pstage dwait"><div class="ptop">${logoH()}<span class="divider"></span><span class="live-pill"><i></i>PANTALLA</span></div>
  <div class="dw"><div><p class="dw-k">Código de conexión</p><div class="dw-code">${ready?safe(disp.code):'····'}</div>
@@ -3953,7 +3958,7 @@ function displayWaitHTML(){
 window.CQ={get S(){return S},get LANG(){return LANG},get prefs(){return prefs},get remote(){return remote},get scanPrefs(){return scanPrefs},get screen(){return screen},get params(){return params},set cleanup(f){cleanup=f},
  extOpen:()=>remote.status==='on'||!!(projectorWin&&!projectorWin.closed),openProjector:()=>{projectorWin=window.open(location.href.split('#')[0]+'#projector','cuquizProyector');return !!projectorWin},
  $,safe,ic,logoH,topbar,save,uid,fdate,classSel,wireClassSel,getClass,getQuiz,qL,qType,isGraded,t,tr,audio,tone,play,buzz,toast,ask,modal,closeModal,go,isPhone,shuffled,todayClass,
- startCamera,stopCamera,pauseCamera,resumeCamera,get camLive(){return !!stream},enterFullscreen,leaveFullscreen,remoteUI,sendRemote,projectorChannel,
+ startCamera,stopCamera,pauseCamera,resumeCamera,get camLive(){return !!stream},enterFullscreen,leaveFullscreen,remoteUI,sendRemote,projectorChannel,loadPeer,loadQR,peerOpts,
  detect:id=>{if(!detector&&!initDetector())return[];enhanceContrast(id);return detector.detect(id)},answerFromCorners};
 
 /* ===== Arranque ===== */
