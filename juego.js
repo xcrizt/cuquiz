@@ -319,6 +319,7 @@ const CSS=`
 .gm-cam .cn{position:absolute;z-index:2;left:6px;bottom:6px;background:#0b0820cc;color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px}
 .gm-cam .off{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff9;text-align:center;padding:6px}
 .gm-cam.live .off{display:none}
+.gm-cam.zz video{opacity:.35}
 .gm-btns{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
 .gm-bt{min-height:48px;padding:0 18px;border-radius:999px;border:0;font-weight:800;font-size:15px;background:#ffffff1f;color:#fff;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .gm-bt:disabled{opacity:.35}
@@ -508,7 +509,7 @@ class View{
 }
 
 /* ---------- Partida (equipo del docente) ---------- */
-let G=null,view=null,camOn=false;
+let G=null,view=null,camOn=false,camNap=null;
 const later=(fn,ms)=>{const run=G?.run;const id=setTimeout(()=>{if(G&&G.run===run)fn()},ms);G?.timers.push(id);return id};
 function build(withImg){
  const q=G.qs[G.qi],L=A.qL(q),rv=G.ph==='atk'||G.ph==='res'||G.ph==='end';
@@ -526,7 +527,14 @@ function push(){
  drawCtl()}
 function payload(){if(!G)return null;const key='g:'+G.run+':'+G.qi,wi=A.remote.liveKey!==key;if(wi)A.remote.liveKey=key;return build(wi)}
 function canScan(){return !!G}
-function ensureCam(){if(!camOn){camOn=true;A.startCamera();drawCtl()}}
+/* Ahorro de cámara: solo se analiza con la pregunta abierta. Fuera de ella la cámara «duerme» (sin imágenes, se reanuda al instante)
+   y, si pasan 15 s sin pregunta, se apaga del todo. Con la app en segundo plano también se apaga. */
+function ensureCam(){clearTimeout(camNap);camNap=null;if(document.hidden)return;if(camOn&&A.resumeCamera())return;camOn=true;A.startCamera()}
+function restCam(){if(!camOn)return;A.pauseCamera();clearTimeout(camNap);camNap=setTimeout(()=>{camNap=null;if(G&&G.ph!=='ask'&&camOn){A.stopCamera();camOn=false}},15000)}
+function offCam(){clearTimeout(camNap);camNap=null;if(camOn){A.stopCamera();camOn=false}}
+function onVis(){if(!G)return;if(document.hidden)offCam();else if(G.ph==='ask')ensureCam()}
+/* Ritmo del escaneo: nada fuera de la pregunta ni cuando ya respondieron todos; sin tarjetas a la vista, ~1,5 lecturas/s. */
+function want(dt){if(!G||G.ph!=='ask'||G.order.length>=G.st.length)return false;return Date.now()-G.seenAt<4000||dt>=700}
 function register(card,ans){
  if(!G||G.ph!=='ask'||G.resp[card]||!G.byCard.has(card)||!G.L.includes(ans))return false;
  G.resp[card]=ans;G.order.push(card);A.buzz(35);if(A.prefs.sound)A.play('tick');
@@ -535,13 +543,13 @@ function register(card,ans){
 function scan(id,w,h,ctx){
  ctx.clearRect(0,0,w,h);if(!G||G.ph!=='ask')return;let ms=[];try{ms=A.detect(id)}catch(e){return}
  const need=+A.scanPrefs.confirm||3,run=++G.runs,seen=new Set();ctx.lineWidth=Math.max(4,w/160);
- for(const m of ms){if(!Number.isInteger(m.id)||!G.byCard.has(m.id)||seen.has(m.id))continue;seen.add(m.id);
+ for(const m of ms){if(!Number.isInteger(m.id)||!G.byCard.has(m.id)||seen.has(m.id))continue;seen.add(m.id);G.seenAt=Date.now();
   const a=A.answerFromCorners(m.corners),okL=G.L.includes(a),p=G.track.get(m.id),k=p&&p.a===a&&p.r>=run-2?p.k+1:1;G.track.set(m.id,{a,k,r:run});
   if(okL&&!G.resp[m.id]&&k>=need)register(m.id,a);
   const locked=!!G.resp[m.id];ctx.strokeStyle=locked?'#4ade80':okL?'#facc15':'#f87171';ctx.beginPath();m.corners.forEach((pt,j)=>j?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));ctx.closePath();ctx.stroke()}
  const cn=$('gmCn');if(cn)cn.textContent=`${G.order.length}/${G.st.length}`}
 function beginAsk(){
- const q=G.qs[G.qi];G.L=A.qL(q);G.ph='ask';G.resp={};G.order=[];G.track.clear();G.atk=null;
+ const q=G.qs[G.qi];G.L=A.qL(q);G.ph='ask';G.resp={};G.order=[];G.track.clear();G.atk=null;G.seenAt=0;
  const secs=G.qi===G.bombQi?20:G.time;G.tt=secs||0;G.tEnd=secs?Date.now()+secs*1000:0;push();ensureCam()}
 function attack(){
  if(!G||G.ph!=='ask')return;G.tEnd=0;
@@ -555,14 +563,14 @@ function attack(){
  const from=G.hp,sum=hits.reduce((x,h)=>x+h[1],0),to=Math.max(0,from-sum);G.hp=to;
  const ctr=to>0&&(n===0||hits.length/n<.5);if(ctr)G.he--;
  const rage=!G.rage&&to>0&&to<=G.mx/2&&G.he>0;if(rage)G.rage=true;
- G.atk={id:++G.aid,hits,ok:hits.length,n:Math.max(n,hits.length),ctr,from,to,rage};G.ph='atk';push();
+ G.atk={id:++G.aid,hits,ok:hits.length,n:Math.max(n,hits.length),ctr,from,to,rage};G.ph='atk';push();restCam();
  later(()=>{if(G.hp<=0||G.he<=0||G.qi>=G.nq-1)finish();else{G.ph='res';push()}},durOf(G.atk))}
 function finish(){
  const win=G.hp<=0,top=(o)=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0];const dm=top(G.dmg),bs=top(G.bestSt);
  G.end={win,mvp:dm?[+dm[0],dm[1]]:null,best:bs&&bs[1]>=2?[+bs[0],bs[1]]:null,dmg:G.mx-G.hp,acc:G.seen?Math.round(100*G.corr/G.seen):0,why:win?'':G.he<=0?'he':'q',next:null};
  if(win){const cid=G.cid,nl=G.lv+1,bi=G.bi;lsSet(d=>{d.lv=d.lv||{};d.lv[cid]=nl;d.won=d.won||{};d.won[cid]=d.won[cid]||{};d.won[cid][bi]=(d.won[cid][bi]||0)+1});const nb=nextBoss(cid,bi);lsSet(d=>{d.boss=d.boss||{};if(d.boss[cid]!=='r')d.boss[cid]=nb});G.end.next={bi:nb,lv:nl}}
- G.ph='end';push();A.stopCamera();camOn=false;drawCtl()}
-function nextQ(){if(!G||G.ph!=='res')return;G.qi++;if(G.qi===G.bombQi){G.ph='bomb';G.atk=null;push();later(beginAsk,2700)}else beginAsk()}
+ G.ph='end';push();offCam()}
+function nextQ(){if(!G||G.ph!=='res')return;G.qi++;if(G.qi===G.bombQi){G.ph='bomb';G.atk=null;push();ensureCam();later(beginAsk,2700)}else beginAsk()}
 
 function newGame(c,q,o){
  const qs0=q.questions.filter(A.isGraded),qs=o.rand?A.shuffled(qs0):qs0.slice();
@@ -578,17 +586,17 @@ function play(c,q,o){
  const root=document.createElement('div');root.id='gameRoot';root.className='gm-wrap';root.setAttribute('translate','no');
  root.innerHTML=`<div id="gmStage" style="flex:1;min-height:0;position:relative"></div><div class="gm-ctl"><div class="gm-cam" id="cam" title="${esc(T('cam'))}"><video id="video" playsinline autoplay muted></video><canvas id="overlay"></canvas><span class="off">📷 ${esc(T('cam'))}</span><span class="cn" id="gmCn"></span></div><div class="gm-btns" id="gmBtns"></div></div>`;
  document.body.appendChild(root);
- $('cam').onclick=()=>{if(!$('cam').classList.contains('live')&&G?.ph==='ask'){camOn=true;A.startCamera();return}$('cam').classList.toggle('big')};
+ $('cam').onclick=()=>{if(!$('cam').classList.contains('live')&&G?.ph==='ask'){offCam();ensureCam();return}$('cam').classList.toggle('big')};
  view=new View($('gmStage'),true);
- A.projectorChannel?.addEventListener('message',onHello);
+ A.projectorChannel?.addEventListener('message',onHello);document.addEventListener('visibilitychange',onVis);
  clock=setInterval(()=>{if(G&&G.ph==='ask'&&G.tEnd&&Date.now()>=G.tEnd)attack()},250);
  try{if(location.hash!=='#/juego/jugar')history.pushState(null,'','#/juego/jugar')}catch(e){}
  A.cleanup=()=>clearGame(true);
  push()}
 function clearGame(full){
  if(G)G.timers.forEach(clearTimeout);const had=!!G;G=null;clearInterval(clock);
- A.projectorChannel?.removeEventListener('message',onHello);
- if(camOn){A.stopCamera();camOn=false}
+ A.projectorChannel?.removeEventListener('message',onHello);document.removeEventListener('visibilitychange',onVis);
+ offCam();
  view?.destroy();view=null;$('gameRoot')?.remove();A.closeModal();
  if(had){try{A.projectorChannel?.postMessage({type:'game',g:null})}catch(e){}if(A.remote.conn?.open)A.sendRemote(true)}
  if(full)A.leaveFullscreen()}
@@ -668,5 +676,5 @@ let dview=null;
 function show(host,g){if(!dview||dview.host!==host||!dview.root?.isConnected){dview?.destroy();injectCSS();dview=new View(host,false)}dview.update(g)}
 function hide(){dview?.destroy();dview=null}
 
-window.CQGame={setup,scan,canScan,payload,show,hide,active:()=>!!G};
+window.CQGame={setup,scan,canScan,want,payload,show,hide,active:()=>!!G};
 })();
